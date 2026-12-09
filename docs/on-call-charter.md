@@ -23,8 +23,8 @@ primary rather than leave a single point of failure.
 
 | Alert | Severity | Who | First action |
 |---|---|---|---|
-| `triaged-in-time` fast burn | Page | Primary | `lab.faults list`; check `triage`/`gateway` logs |
-| `valid-triage` fast burn | Page | Primary | `llm-overloaded.md` if LLM-caused |
+| `triaged-in-time` slow drift or fast burn | Page | Primary | `lab.faults list`; `llm-overloaded.md` if the LLM is unreachable — rehearsal (2026-12-09) showed this is the SLI that actually catches that failure, not `valid-triage`/`reached-a-team` |
+| `valid-triage` fast burn | Page | Primary | Check `triage`/`llm` logs for malformed (not unreachable) responses |
 | `reached-a-team` fast burn | Page | Primary | `triage-v2.md` if routing/vocabulary-caused |
 | `answered-in-time` breach | Ticket only | Primary, next business day | Audit breached complaints; usually tail of an already-paged incident |
 | `routed-right` fast burn | Page | Primary | Check for routing-table/prompt mismatch |

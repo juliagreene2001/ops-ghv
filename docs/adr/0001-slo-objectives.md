@@ -49,4 +49,11 @@ pairing explicitly in `docs/slos.md`.
   a measured run shows one already missed in normal operation, this needs a
   follow-up ADR.
 - **To watch:** the first dated traffic measurement (`docs/slos.md`) is the
-  test of this decision.
+  test of this decision. Rehearsing `llm-overloaded` (2026-12-09,
+  `docs/runbooks/llm-overloaded.md`) found a real gap: neither
+  `valid-triage` nor `reached-a-team` moves when the LLM is unreachable —
+  `reached-a-team`'s denominator excludes the `dispatch`/`failed` outcomes
+  this failure produces, and `valid-triage` never records a failed call as
+  an attempt at all. Only `triaged-in-time` catches it, and slowly. Worth a
+  follow-up ADR on whether to add an SLI that counts `triage_failed`
+  directly, rather than relying on `triaged-in-time`'s indirect drift.

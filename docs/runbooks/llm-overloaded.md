@@ -2,11 +2,26 @@
 
 ## Detection
 
-`valid-triage` and `reached-a-team` both burn: an unreachable provider
-raises an exception in `process()` (`lab/triage.py`), caught and written as
-`status=triage_failed`, counted as `triage_outcomes_total{outcome="failed"}`
-— not `invalid`, so it looks like attempts never completing, not a
-validation error. [measure on lab: time to fast-burn alert, date.]
+Rehearsed 2026-12-09 (`lab.faults on llm-overloaded`, 2.5 minutes, normal
+traffic) — the result contradicts the obvious guess:
+
+- `valid-triage` and `reached-a-team` **stayed at 100%**. A 529 raises an
+  exception before `read_with_llm()` ever records an "invalid" attempt, and
+  `reached-a-team`'s denominator (`outcome=~"routed|unassigned|rules"`)
+  doesn't include the `dispatch` or `failed` outcomes this failure actually
+  produces — so neither headline SLI moves at all.
+- **`triaged-in-time` is the one that burns**, and slowly: 99.89% baseline
+  → 98.9% after 2.5 minutes. A `triage_failed` complaint never calls
+  `route()`, so it never reaches the 60 s histogram's numerator — it's not
+  late, it's permanently absent, which only shows up as the ratio drifting
+  down as more complaints accumulate that way.
+- 8 of ~4,046 complaints ended up stuck at `status=triage_failed` in that
+  window (visible only in Redis, not a metric): `redis-cli keys
+  "complaint:*"` then check `status`.
+
+Watch `triaged-in-time`'s slow drift, not a fast burn on `valid-triage`/
+`reached-a-team` — this is a real gap in the SLO set, worth a follow-up ADR
+(see `docs/adr/0001-slo-objectives.md`'s "to watch").
 
 ## First check
 
@@ -53,5 +68,6 @@ return to level 1.
 
 ## Last rehearsed
 
-[measure on lab: switch on, watch the dashboard, date, time to alert, count
-of `triage_failed` before degrading.]
+2026-12-09, `lab.faults on llm-overloaded`, 2.5 minutes, normal traffic:
+`triaged-in-time` drifted 99.89% → 98.9%; `valid-triage`/`reached-a-team`
+did not move (see Detection); 8 complaints stuck at `triage_failed`.
