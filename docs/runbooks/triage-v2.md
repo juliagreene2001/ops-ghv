@@ -2,12 +2,14 @@
 
 ## Detection
 
-Silent at the infra level — the LLM answers normally. Shows up in
-`reached-a-team` (the product name no longer matches the routing table, so
-the complaint goes to `unassigned`) and later in `routed-right` (a team
-sends back what slipped through as a wrong-but-valid name). [measure on lab:
-time to `reached-a-team` alert, `routed-right` drift over the next hour,
-date.]
+Rehearsed 2026-12-09 (`lab.faults on triage-v2`, 2.5 minutes, normal
+traffic): `reached-a-team` fast-burned from 100% to 85.9% (well under the
+99.9% objective) — `unassigned` outcomes jumped from 0 to ~0.27/s.
+`routed-right` barely moved (98.3%, vs. 100% baseline) in this window, as
+expected: a team sending a complaint back takes half a day to two days of
+simulated time, longer than this rehearsal ran, so that signal lags further
+behind and is the one to recheck hours later, not during the initial
+incident.
 
 ## First check
 
@@ -52,5 +54,6 @@ problem is vocabulary, not LLM availability.
 
 ## Last rehearsed
 
-[measure on lab: switch on, watch the dashboard, date, time to alert,
-`unassigned` count before rollback.]
+2026-12-09, `lab.faults on triage-v2`, 2.5 minutes, normal traffic:
+`reached-a-team` 100% → 85.9%; `unassigned` rate 0 → ~0.27/s;
+`routed-right` barely moved (98.3%) in this short a window.
