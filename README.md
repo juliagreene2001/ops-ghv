@@ -19,7 +19,7 @@ the morning.
 
 | Name | GitHub | Role |
 |---|---|---|
-| Julia Greene | [juliagreene2001](https://github.com/juliagreene2001) | |
+| Julia Greene | [juliagreene2001](https://github.com/juliagreene2001) | L01 |
 | Marouane Housni | [Marone1hooss](https://github.com/Marone1hooss) | |
 | Ali Vakof | [avakof](https://github.com/avakof) | |
 
