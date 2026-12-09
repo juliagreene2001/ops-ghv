@@ -12,11 +12,21 @@ options considered and why.
 *How many complaints, LLM attempts and deadlines per second, measured on
 which date, over how long. Every budget below is computed from these.*
 
-[measure on lab: bring the stack up, run `world` at its default rate for
-15–20 minutes, read `rate(http_requests_total{service="gateway",
-route="/complaints"}[15m])`, `rate(triage_attempts_total[15m])` and
-`rate(complaint_deadlines_total{psd2="yes"}[15m])` on Prometheus, with the
-date.]
+Measured 2026-12-09, `docker compose up -d --build`, `world` at its default
+rate, 20 minutes of normal operation (no fault switches on), read on
+Prometheus:
+
+| Series | Rate |
+|---|---|
+| Complaints arriving (`http_requests_total{service="gateway",route="/complaints"}`) | 2.05 / s |
+| Triage attempts (`triage_attempts_total`) | 2.06 / s |
+| Payment-product deadlines reached (`complaint_deadlines_total{psd2="yes"}`) | 0.361 / s |
+
+And, for context on the four headline SLIs themselves: `triaged-in-time`
+99.89% (vs. 99% objective), `valid-triage` 100% (no invalid attempts in this
+window), `reached-a-team` 100% (no `unassigned` outcomes), `answered-in-time`
+99.69% met (0.313% breached, vs. 96% objective / 4% allowed) — all
+comfortably inside objective with no fault switches on, as expected.
 
 ## Infrastructure: is it up and fast?
 
@@ -26,8 +36,10 @@ date.]
   where it ends, or a stuck complaint would never count.
 - **Objective and window:** 99%, standard burn-rate windows.
 - **Kept or changed, and why:** kept. 60 s of routing delay is negligible
-  against a 15-business-day deadline. Not yet checked against our own
-  traffic.
+  against a 15-business-day deadline. Measured 99.89% on our own lab
+  (2026-12-09, normal traffic) — close to the 99% objective, so not loose
+  enough to ignore; worth re-checking under load before trusting it has
+  margin.
 
 ## Input validity: is what reaches and leaves the model in the expected shape?
 
@@ -39,7 +51,9 @@ date.]
 - **Objective and window:** 99%, standard burn-rate windows.
 - **Kept or changed, and why:** kept. Counting at attempt level catches
   problems like `llm-malformed`/`triage-v2` before a complaint is actually
-  misrouted — the "known at once" signal this family is for.
+  misrouted — the "known at once" signal this family is for. Measured 100%
+  on our lab (2026-12-09, no fault switches on), as expected for normal
+  operation.
 
 ## Output quality: is what comes out still right?
 
@@ -55,7 +69,9 @@ date.]
   once a human notices.
 - **Objective and window:** 99.9%, standard burn-rate windows.
 - **Kept or changed, and why:** kept — the shipped set already has the
-  two-signal structure the spec asks for.
+  two-signal structure the spec asks for. Measured 100% on our lab
+  (2026-12-09, no fault switches on); the real test of this SLI is under
+  `triage-v2`, not normal operation.
 
 ## Business outcome: is the business getting what the AI is for?
 
@@ -68,23 +84,29 @@ date.]
 - **Kept or changed, and why:** kept, provisionally. The only SLI tied to a
   legal deadline rather than an internal target. 96% is PSD2's own allowance
   for a holding reply (up to 35 days), not arbitrary. Normal operation
-  measured 0.98% breaches on 2026-11-09 (per `slo/slos.py`'s comment) — about
-  a quarter of the budget already spent in a normal month. Want our own
-  measurement before deciding whether to tighten it.
+  measured 0.98% breaches on 2026-11-09 (per `slo/slos.py`'s comment); we
+  measured 0.313% over 20 minutes on 2026-12-09, a shorter and smaller
+  sample. Keeping 96% rather than tightening it until we have a longer
+  measured window to decide from.
 
 ## One error budget, in events per 30 days
 
 *Pick one SLO and show the arithmetic: events in 30 days, times one minus the
 objective.*
 
-[measure on lab: once we have `answered-in-time`'s deadline rate,
+For `answered-in-time` (objective 0.96), from the 0.361 deadlines/s measured
+above:
 
 ```
-events in 30 days = (deadlines/second) × 86,400 × 30
-error budget      = events in 30 days × (1 − 0.96)
+events in 30 days = 0.361 × 86,400 × 30  ≈ 936,767
+error budget      = 936,767 × (1 − 0.96) ≈ 37,471 breaches / 30 days
 ```
 
-with the measured rate and date filled in.]
+Measured 2026-12-09. Current breach rate (0.313%) spends a small fraction of
+this budget; `slo/slos.py`'s own comment notes 0.98% measured on 2026-11-09
+(about a quarter of budget) as a separate reference point — worth rerunning
+this measurement over a longer window before concluding which is more
+representative of normal operation.
 
 ## What pages, and what opens a ticket
 
