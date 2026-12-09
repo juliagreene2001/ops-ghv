@@ -2,12 +2,17 @@
 
 ## Detection
 
-`desk-queue-short` burns first (5-minute windows with `dispatch_queue_depth`
-≥ 50) — the desk catches every `unassigned`, every sent-back complaint, and
-(at level 4) everything. `answered-in-time` burns later, once the backlog
-is old enough to miss deadlines; by design that one only opens a ticket.
-[measure on lab: time to `desk-queue-short` alert, time to first deadline
-breach, date.]
+Rehearsed 2026-12-09 (`lab.faults on dispatch-short`, 3 minutes, normal
+traffic). The queue wasn't at a clean baseline — it was still draining from
+an earlier level-4 test (381 → 338 over the preceding ~5 minutes, full
+staff) — but the signature was still clear: within 3 minutes of switching on
+`dispatch-short`, the drain reversed into growth (338 → 390), even though
+`unassigned` traffic was unremarkable (~0.16/s, nothing else degraded).
+`desk-queue-short` was already failing throughout (queue well over the
+50-complaint threshold from the earlier test), so a clean run from a
+drained queue is still needed to time how fast the threshold alert itself
+fires from a cold start — what's confirmed is the growth reversal, not yet
+the alert's own latency.
 
 ## First check
 
@@ -48,5 +53,6 @@ resolve within a shift, given the 15-day deadline this backlog eats into.
 
 ## Last rehearsed
 
-[measure on lab: switch on, watch the dashboard, date, time to alert, queue
-depth reached before rollback.]
+2026-12-09, `lab.faults on dispatch-short`, 3 minutes: queue depth reversed
+from draining (381 → 338) to growing (338 → 390). Alert-latency-from-cold
+measurement still outstanding (see Detection).
