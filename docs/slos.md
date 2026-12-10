@@ -4,138 +4,246 @@
 family. The lab starts with the lecture's four: keep each one or change it,
 with a reason either way. `slo/slos.py` must say the same thing.*
 
-See [`docs/adr/0001-slo-objectives.md`](adr/0001-slo-objectives.md) for the
-options considered and why.
+Decision history and alternatives: [ADR 0001](adr/0001-slo-objectives.md).
 
 ## Traffic measured on our lab
+
+### Haj Ali's baseline measurement
+
+- Measurement date and time: 2026-12-10, 10:34 CET (Europe/Paris).
+- Operating conditions: degradation level 1, all six fault switches OFF,  laptop and lab running continuously without sleep for approximately 25 minutes before measurement.
+
+
+| Measurement | Events per second |
+| --- | ---: |
+| Incoming complaints | 2.0610239356743585 |
+| Recorded triage attempts | 2.061009962678093 |
+| Payment-product deadlines reached | 1.0338877909716173 |
+
+Prometheus queries:
+
+- Incoming complaints: `sum(rate(http_requests_total{service="gateway",route="/complaints"}[5m]))`
+- Recorded triage attempts: `sum(rate(triage_attempts_total[5m]))`
+- Payment-product deadlines reached: `sum(rate(complaint_deadlines_total{psd2="yes"}[5m]))`
+
+Each result is an average rate per second over its five-minute window.
+The deadline rate includes both met and breached payment-product deadlines.
+
+The earlier dashboard percentages cited below were recorded separately
+from this traffic sample. Their exact observation times and windows were
+not all preserved; they are contextual observations, not proof of sustained
+performance or the source of the event-budget calculation.
 
 *How many complaints, LLM attempts and deadlines per second, measured on
 which date, over how long. Every budget below is computed from these.*
 
-Measured 2026-12-09, `docker compose up -d --build`, `world` at its default
-rate, 20 minutes of normal operation (no fault switches on), read on
-Prometheus:
-
-| Series | Rate |
-|---|---|
-| Complaints arriving (`http_requests_total{service="gateway",route="/complaints"}`) | 2.05 / s |
-| Triage attempts (`triage_attempts_total`) | 2.06 / s |
-| Payment-product deadlines reached (`complaint_deadlines_total{psd2="yes"}`) | 0.361 / s |
-
-And, for context on the four headline SLIs themselves: `triaged-in-time`
-99.89% (vs. 99% objective), `valid-triage` 100% (no invalid attempts in this
-window), `reached-a-team` 100% (no `unassigned` outcomes), `answered-in-time`
-99.69% met (0.313% breached, vs. 96% objective / 4% allowed) — all
-comfortably inside objective with no fault switches on, as expected.
-
 ## Infrastructure: is it up and fast?
 
-- **SLI (good events / total events):** complaints routed to a queue within
-  60 s, over complaints that started at the gateway (`triaged-in-time`).
-- **Where it is counted:** at the gateway, where a complaint starts — not
-  where it ends, or a stuck complaint would never count.
-- **Objective and window:** 99% over a rolling 30-day objective window.
-  Separately, burn-rate alerts evaluate shorter paired windows (`14.4x`
-  page over `1h`/`5m`, `6x` page over `6h`/`30m`, `1x` ticket over `3d`/`6h`).
-- **Kept or changed, and why:** kept. 60 s of routing delay is negligible
-  against a 15-business-day deadline. Measured 99.89% on our own lab
-  (2026-12-09, normal traffic) — close to the 99% objective, so not loose
-  enough to ignore; worth re-checking under load before trusting it has
-  margin.
+- **SLI (good events / total events):** `triaged-in-time`.
+  Complaints routed to a queue within 60 seconds of receipt,
+  divided by incoming complaints measured at the gateway.
 
+- **Where it is counted:** The numerator uses
+  `complaint_triage_seconds_bucket{le="60.0"}`, recorded in
+  `lab/triage.py` when routing finishes. It includes queue waiting
+  and processing time. The denominator uses
+  `http_requests_total{service="gateway",route="/complaints"}`,
+  recorded by the gateway's HTTP instrumentation in `lab/common.py`.
+  The existing denominator includes all response status codes.
+  The lab calculates the indicator using rates over the selected window.
+
+- **Objective and window:** At least 99% within 60 seconds,
+  evaluated over a rolling 30-day window.
+
+- **Kept or changed, and why:** i retain 99% as an initial target because our earlier dashboard readings of 99.72% and 99.85% exceeded it. These observations do not prove 30-day performance. We will reassess the target using evidence from sustained operation and fault recovery:
+- Measuring from receipt includes time spent waiting in the queue.
+- Using arrivals as the denominator exposes work that never finishes.
+- A 60-second threshold provides an early indication of processing delays.
+limitation: routing quickly does not guarantee routing correctly.
 ## Input validity: is what reaches and leaves the model in the expected shape?
 
-- **SLI (good events / total events):** LLM triage attempts returning a
-  complete, valid answer, over all attempts (`valid-triage`).
-- **Where it is counted:** per attempt, not per complaint — triage retries,
-  so a bad attempt rarely fails a complaint outright, but is an early sign of
-  trouble before it compounds.
-- **Objective and window:** 99% over a rolling 30-day objective window.
-  Separately, burn-rate alerts evaluate shorter paired windows (`14.4x`
-  page over `1h`/`5m`, `6x` page over `6h`/`30m`, `1x` ticket over `3d`/`6h`).
-- **Kept or changed, and why:** kept. Counting at attempt level catches
-  malformed or truncated LLM output such as `llm-malformed` before retries
-  exhaust or a complaint is misrouted — the "known at once" validity signal
-  this family is for. (It does not catch `triage-v2`: `read_with_llm()`
-  validates against whichever prompt vocabulary is active, so the 2023
-  product names pass validation cleanly and are caught downstream by
-  `reached-a-team`.) Measured 100% on our lab (2026-12-09, 20 minutes,
-  level 1, no fault switches on), as expected for normal operation.
+- **SLI (good events / total events):** `valid-triage`.
+  Recorded LLM triage attempts that pass JSON parsing and the
+  application's validation checks, divided by all recorded valid
+  and invalid triage attempts. Validation retries count separately.
 
+- **Where it is counted:** In `lab/triage.py`, inside
+  `read_with_llm()`. The counter `triage_attempts_total` is
+  incremented with `result="valid"` when validation passes and
+  `result="invalid"` when parsing or validation fails.
+
+- **Objective and window:** At least 99% valid recorded attempts
+  over a rolling 30-day window.
+
+- **Kept or changed, and why:** i agree with keeping the current 99% target. my earlier dashboard showed 100% validity during baseline operation, and i think measuring attempts exposes malformed responses even when retries eventually succeed.
+limitation : provider connection failures are not counted as invalid responses by this counter.
 ## Output quality: is what comes out still right?
 
-- **SLI (good events / total events):** triaged complaints whose product
-  leads to a team, not left unassigned (`reached-a-team`).
-- **Where it is counted:** from the triage routing outcome
-  (`triage_outcomes_total`, comparing `outcome="unassigned"` against
-  `routed|unassigned|rules`), recorded after `lab/triage.py` looks the
-  validated product up in `ROUTING`. Because `read_with_llm()` validates
-  against the prompt's own product list rather than `ROUTING`, this routing
-  lookup is what detects a prompt/routing-table vocabulary mismatch such as
-  `triage-v2` (`docs/runbooks/triage-v2.md`).
-- **Known at once, or later?** Known at once. `routed-right` (secondary,
-  unchanged) is the known-later signal: a complaint can reach a team and
-  still be wrong, surfacing only when that team sends it back. We keep both:
-  one catches "triage broke" immediately, the other "triage picked wrong"
-  once a human notices.
-- **Objective and window:** 99.9% over a rolling 30-day objective window.
-  Separately, burn-rate alerts evaluate shorter paired windows (`14.4x`
-  page over `1h`/`5m`, `6x` page over `6h`/`30m`, `1x` ticket over `3d`/`6h`).
-- **Kept or changed, and why:** kept — the shipped set already has the
-  two-signal structure the spec asks for. Measured 100% on our lab
-  (2026-12-09, no fault switches on); the real test of this SLI is under
-  `triage-v2`, not normal operation.
+- **SLI (good events / total events):** `reached-a-team`.
+  Good events are triage outcomes labelled `routed` or `rules`.
+  Total eligible events are outcomes labelled `routed`, `rules`,
+  or `unassigned`.
+
+  SLI = (routed + rules) / (routed + rules + unassigned)
+
+  The existing indicator excludes `failed` and `dispatch` outcomes.
+  It measures whether routing found a recognized team, not whether
+  that team was correct.
+
+- **Where it is counted:** The counter `triage_outcomes_total`,
+  recorded in `lab/triage.py` when a complaint is routed.
+
+- **Known at once, or later? And what the other kind of signal
+  would catch:** This indicator is known immediately at routing.
+  It detects product names that do not map to a team.
+
+  It misses complaints assigned to a recognized but incorrect team.
+  The secondary indicator `routed-right` uses delayed feedback:
+  `routing_sent_back_total` in `lab/world.py` counts complaints
+  that simulated receiving teams reject as belonging elsewhere.
+
+- **Objective and window:** At least 99.9% of eligible outcomes
+  reach a recognized team over a rolling 30-day window.
+  The existing secondary `routed-right` objective is 98% over
+  a rolling 30-day window.
+
+- **Kept or changed, and why:** i keep the current setting:
+- A product that cannot map to a team creates work requiring recovery.
+- Immediate monitoring can detect a mismatch between the model’s vocabulary and the routing table.
+- Delayed feedback is still necessary because a recognized team can be the wrong team.
+- my earlier baseline showed 100% reaching a team, which supports trying a strict initial target. 99.9% means at most one unassigned outcome per 1,000 eligible outcomes within that target.
+- The secondary 98% target needs justification too: We initially retain the secondary 98% target to limit the extra work created by incorrect assignments. Our observed baseline of approximately 98.83% exceeded this target. We will reassess it after measuring the effects of failures and recovery.
 
 ## Business outcome: is the business getting what the AI is for?
+- **SLI (good events / total events):** `answered-in-time`.
+  Payment-product complaints answered by their deadline, divided by
+  all payment-product complaints whose deadline has been reached.
 
-- **SLI (good events / total events):** payment-product complaints answered
-  within 15 business days (PSD2 Art. 101), over all with a deadline
-  (`answered-in-time`).
-- **Where it is counted:** at each deadline, not at answer time — early
-  answers don't change the SLI, only whether that deadline was met.
-- **Objective and window:** 96% over a rolling 30-day objective window.
-  Separately, alerting is ticket-only (`1x` burn rate over `3d`/`6h`;
-  `pages: False` in `slo/slos.py`).
-- **Kept or changed, and why:** kept, provisionally, as our group's own
-  operational target. PSD2 Article 101 sets the 15-business-day response
-  deadline for payment-service complaints (with an exceptional extension up
-  to 35 business days when a holding reply is sent), but it does **not**
-  prescribe a 96% target or a 4% breach allowance — the 96% objective is our
-  internal operational error budget, not a legal quota. We keep 96% for now
-  based on observed baseline headroom: we measured a 0.313% breach rate on
-  2026-12-09 (20 minutes, level 1, no fault switches), compared with the
-  0.98% reference in `slo/slos.py` (2026-11-09). Both sit comfortably inside
-  a 4% operational budget, so we are holding 96% provisionally rather than
-  tightening it until we have a longer measured window to decide from.
+  SLI = met payment-product deadlines /
+        (met + breached payment-product deadlines)
+
+  Only events labelled `psd2="yes"` are included. Counting deadlines
+  rather than completed answers ensures that unanswered complaints
+  are represented when their deadlines are processed.
+
+- **Where it is counted:** The counter `complaint_deadlines_total`
+  in `lab/world.py`, inside the deadline-checking loop.
+  Good events have `result="met"` and `psd2="yes"`.
+  Total events include both `met` and `breached` results with
+  `psd2="yes"`.
+
+- **Objective and window:** At least 96% of eligible complaints
+  answered by their deadline, evaluated over a rolling 30-day window.
+  The lab's deadline is 15 simulated business days, equivalent to
+  15 real minutes under the default configuration.
+
+- **Kept or changed, and why:** We propose keeping this indicator
+  because it measures the customer outcome: receiving an answer
+  on time. Fast processing, valid model responses and successful
+  routing do not guarantee that this outcome is achieved.
+
+  We initially retain the 96% target while gathering evidence about
+  fault impact and recovery. Our observed five-minute result of
+  approximately 99.01% exceeded this target, but a short baseline
+  does not establish sustained performance.
+
+  This target provides a 4% operational error budget. It is more
+  tolerant than a 98% target, which would halve that budget.
+  We will review whether this tolerance remains justified after
+  the fault experiments, considering missed deadlines and the
+  effort required to recover affected complaints.
+
+  This SLO is delayed: results appear when deadlines are reached.
+  Earlier infrastructure and quality indicators are therefore
+  needed to detect problems before customer deadlines are missed.
 
 ## One error budget, in events per 30 days
+[HAJ ALi] Selected SLO: answered-in-time
+Objective: 96% over 30 days
+Measured eligible-event rate: 1.0338877909716173 deadlines/second
+
+Projected events in 30 days:
+1.0338877909716173 × 86,400 × 30 ≈ 2,679,837.15 events
+
+Error-budget fraction:
+1 − 0.96 = 0.04 = 4%
+
+Projected error budget:
+2,679,837.15 × 0.04 ≈ 107,193 missed deadlines
+
+This projection assumes the sampled rate of 1.0338877909716173 eligible
+deadlines per second remains constant for 30 real days. It is an estimate
+from a five-minute rate, not a measured 30-day event count or permission
+to miss individual deadlines.
+
 
 *Pick one SLO and show the arithmetic: events in 30 days, times one minus the
 objective.*
 
-For `answered-in-time` (objective 0.96), projecting from the 0.361
-deadlines/s measured above (2026-12-09, 20 minutes, level 1, no fault
-switches):
-
-```
-events in 30 days = 0.361 × 86,400 × 30  = 935,712
-error budget      = 935,712 × (1 − 0.96) = 37,428.48 ≈ 37,428 breaches / 30 days
-```
-
-This projection assumes the sampled traffic rate (0.361 payment-product
-deadlines/s) holds steady for the full 30 days. Measured 2026-12-09 (20
-minutes, level 1, no fault switches), the current breach rate (0.313%)
-spends a small fraction of this budget; `slo/slos.py`'s own comment notes
-0.98% measured on 2026-11-09 (about a quarter of budget) as a separate
-reference point — worth rerunning this measurement over a longer window
-before concluding which is more representative of normal operation.
-
 ## What pages, and what opens a ticket
+Burn rate is the observed bad-event fraction divided by
+(1 - the SLO objective).
 
-*For each SLO: the burn rates and windows that wake someone, and those that
-only open a ticket.*
+We retain the following multiwindow alert rules:
 
-Full table in `docs/on-call-charter.md`. In short: all four headline SLIs
-page on a fast burn-rate window except `answered-in-time`, which only opens
-a ticket — it's a lagging signal, 15 business days downstream of its cause,
-which has already been paging by the time it fires.
+- Fast page: burn rate strictly above 14.4 in both the
+  one-hour and five-minute windows.
+- Slower page: burn rate strictly above 6 in both the
+  six-hour and thirty-minute windows.
+- Ticket: burn rate strictly above 1 in both the
+  three-day and six-hour windows.
+
+Both windows must satisfy the condition for the same SLO.
+The longer window establishes sustained impact; the shorter
+window checks that the problem is still active.
+
+| SLO | Page rules | Ticket rule |
+| --- | --- | --- |
+| triaged-in-time | Both | Yes |
+| valid-triage | Both | Yes |
+| reached-a-team | Both | Yes |
+| answered-in-time | None | Yes |
+| routed-right | Both | Yes |
+| gateway-available | Both | Yes |
+| drafts-fast | Both | Yes |
+| report-on-time | Both | Yes |
+| desk-queue-short | Both | Yes |
+
+answered-in-time has ticket alerts only because deadline
+outcomes lag their causes. Earlier infrastructure and quality
+alerts provide the urgent signals.
+
+A page calls for immediate on-call attention. A ticket calls
+for tracked investigation. These rules classify Prometheus
+alerts; notification delivery and ticket creation require
+separate integrations.
+
+## Julia's separate baseline and budget observation
+
+Measured 2026-12-09 after 20 minutes of normal operation at the default
+world rate, with no fault switches on. The original observation did not
+record an exact clock time or PromQL averaging window.
+
+| Series | Rate |
+|---|---|
+| Incoming complaints | 2.05 / s |
+| Triage attempts | 2.06 / s |
+| Payment-product deadlines reached | 0.361 / s |
+
+Julia's headline readings were triaged-in-time 99.89%, valid-triage 100%,
+reached-a-team 100%, and answered-in-time 99.69% (reported breach rate
+0.313%, with rounding). These are her dated observations, separate from
+Ali's 2026-12-10 sample.
+
+Using Julia's sampled eligible-deadline rate:
+
+```text
+Projected events = 0.361 × 86,400 × 30 = 935,712
+Projected 4% budget = 935,712 × 0.04 = 37,428.48 events
+```
+
+This projection assumes her sampled rate remains constant for 30 real
+days. The two samples produce different projected event counts; neither
+is a full 30-day observation, and their rates must not be mixed into one
+calculation. The 96% objective is an internal operational target, not a
+legal allowance to miss 4% of deadlines.

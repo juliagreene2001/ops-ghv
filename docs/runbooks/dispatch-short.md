@@ -28,14 +28,21 @@ the alert's own latency.
 docker compose exec gateway python -m lab.faults off dispatch-short
 ```
 
-In production there's no command — pull in the secondary, or borrow people
-from a team queue if urgent. Verify: queue depth falls, `desk-queue-short`
-stops burning.
+In production there's no command — pull in the secondary and the operations
+lead to arrange available desk capacity. Do not assume people can be
+borrowed from another team without checking its work and deadlines. Verify
+that queue depth falls and actual desk throughput recovers. The five-minute
+queue window can remain bad after the raw queue drops below 50.
 
 ## The work done wrong in between
 
-Nothing lost — every complaint is still queued, just older. Triage by
-deadline once staffing is restored, not first-in-first-out. During the
+Inspect the desk IDs and original deadlines, then follow affected records
+through to an answer; an empty desk does not establish completion. The
+lab's desk uses FIFO `LPOP`, not deadline-priority processing. A deadline
+review can identify urgent work but does not change that implementation;
+escalate it to the incident owner without silently reordering or resubmitting
+complaints. Missing or expired records are unresolved evidence. Use the
+[read-only fallback checks](../fallback-checks.md). During the
 2026-12-09 rehearsal (`lab.faults on dispatch-short`, 3 minutes, level 1,
 normal traffic, starting from a queue draining after an earlier level-4
 test), desk queue depth grew from 338 to 390 (+52 complaints in 3 minutes).
@@ -53,8 +60,13 @@ traffic), not just the average?
 
 **Avoid level 4** — it sends the desk even more volume while short-staffed,
 making this worse. Prefer whatever level keeps automated routing working.
-On-call decides whether to escalate to the secondary or borrow staff;
-resolve within a shift, given the 15-day deadline this backlog eats into.
+Escalate immediately to the secondary when the queue/deadline guards in
+[the degradation policy](../degradation.md) are reached; involve the
+scenario's operations lead for capacity. The queue guard is **50 or more**,
+or projected arrival there before the next check and intervention. Do not
+wait for a shift change or an alert window while the lab's original
+15-minute deadlines keep approaching. No fallback duration is authorized
+by this runbook; a separate level change follows the degradation policy.
 
 ## Last rehearsed
 
