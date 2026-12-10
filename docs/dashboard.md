@@ -31,7 +31,7 @@ These panels put our four headline SLIs first, with the unchanged objectives fro
 | Calls by outcome/s | `sum by (service, outcome) (rate(llm_requests_total[1m]))` | Distinguish outcomes; links to triage/drafter logs in Loki. |
 | Call duration, p95 | `histogram_quantile(0.95, sum by (service, le) (rate(llm_request_duration_seconds_bucket[1m])))` | See call latency including retries. |
 | Stop reasons/s | `sum by (service, reason) (rate(llm_stop_reasons_total[1m]))` | Explain how completed replies ended. |
-| Invalid attempts share | `((sum(rate(triage_attempts_total{result="invalid"}[5m])) or (0 * sum(rate(triage_attempts_total[5m])))) / sum(rate(triage_attempts_total[5m]))) and on() (max(up{job="workers",instance="triage:9100"}) == 1)` | Count invalid attempts, including retries; no data if triage cannot be scraped. |
+| Invalid attempts share | `((sum(rate(triage_attempts_total{result="invalid"}[5m])) or (0 * sum(rate(triage_attempts_total[5m])))) / sum(rate(triage_attempts_total[5m]))) and on() (max(up{job="workers",instance="triage:9100"}) == 1)` | Count invalid attempts, including retries; links to semantically invalid triage attempts in Tempo; no data if triage cannot be scraped. |
 | Drafts by source/min | `sum by (source) (rate(drafts_total[5m])) * 60` | Reveal template use as well as model drafts. |
 | Token-cost estimate, USD/hour | `sum(rate(llm_cost_usd_total[15m])) * 3600` | Project observed token counts at the fixed prices in `lab/llm.py`. Stub tokens/cost are simulated with no provider bill; real-model values still estimate cost, not an invoice. |
 
@@ -55,7 +55,7 @@ The candidate comes from the L01 recovery gap. It counts new failure outcomes, *
 | Prometheus active series | `prometheus_tsdb_head_series` | Track cardinality and its resource cost. |
 | Scrape health | `up` | Identify failed scrapes before trusting apparently quiet panels. |
 
-Panel links preserve the selected time range: Tempo uses `{ span.triage.seconds_since_receipt > 30.0 }`; Loki uses `{service_name=~"triage|drafter"}` for service logs, or `{service_name="triage"} |= "triage failed"` for failures. Loki's provisioned `trace_id` link opens the complaint trace. Empty slow/failure searches can be normal; do not inject faults merely to populate a panel.
+Panel links preserve the selected time range. The invalid-attempt panel uses `{ span.triage.result = "invalid" }`: a successful LLM/HTTP call can yield an invalid answer while the span status is unset, so an error-status search can miss it. An invalid attempt can subsequently be retried and routed successfully; it is not automatically a failed complaint. The routing-latency panel uses `{ span.triage.seconds_since_receipt > 30.0 }`; Loki uses `{service_name=~"triage|drafter"}` for service logs, or `{service_name="triage"} |= "triage failed"` for failures. Loki's provisioned `trace_id` link opens the complaint trace. Empty slow/failure searches can be normal; do not inject faults merely to populate a panel.
 
 This dashboard cannot prove individual complaint recovery, routing/content quality, deadline causality or the fraction of complete traces retained: follow the linked trace/log evidence, original complaint deadlines and the captured-record recovery procedure, and measure trace retention against a defined complaint population.
 
