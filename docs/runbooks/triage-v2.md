@@ -131,40 +131,37 @@ mismatch.
 
 ## Degradation
 
-Rollback is the first action for this fault. If rollback is
-unavailable or new complaints continue receiving unmapped
-categories, the fallback to evaluate is level 3:
+For this vocabulary mismatch, stay at level 1 and roll back
+the incompatible prompt:
 
 ```bash
-docker compose exec gateway python -m lab.faults level 3
+docker compose exec gateway python -m lab.faults off triage-v2
 ```
 
-Level 3 uses keyword rules for triage and fixed templates for
-drafts. It bypasses the incompatible LLM vocabulary, but keyword
-rules can still choose the wrong team. Level 2 changes drafts
-only and does not resolve this triage problem.
+Level 2 changes drafts only, so it does not fix this routing
+problem. Do not use level 3 for this fault. The course reserves
+keyword triage for provider outages; its routing quality can
+be worse than the vocabulary incident.
 
-Proposed decision process: the primary on-call coordinates the
-fallback with the secondary on-call and records the start time.
-Review its effect within 10 real minutes, checking continuing
-routing traffic, wrong-team returns, dispatch backlog and
-deadline outcomes. Escalate sooner if these worsen.
+Proposed responsibility: the primary on-call performs the
+rollback and checks recovery. If rollback is unavailable or
+routing does not recover, involve the secondary on-call and
+investigate the prompt, validation vocabulary and routing
+table. A permanent compatibility fix must go through review
+before release.
 
-The 10-minute checkpoint is a proposed review interval, not a
-maximum safe operating duration. The group must agree the
-decision authority and maximum permitted duration before this
-policy is final.
+This runbook does not authorize switching to a degraded level,
+so no degraded operating period applies. Any separate emergency
+fallback must follow the agreed authority and maximum duration
+in docs/degradation.md.
 
-Restore level 1 only when the vocabulary mismatch has been
-resolved and normal routing can be verified:
+Verify that normal routing continues, unassigned outcomes stop
+increasing, and the routing alert clears. Continue following
+the existing dispatch backlog and affected complaints through
+to their answers. Restoring new routing does not complete work
+already delayed or undo a missed deadline.
 
-```bash
-docker compose exec gateway python -m lab.faults level 1
-```
-
-Continue checking the existing backlog after restoring level 1.
-Our recorded rehearsal stayed at level 1 throughout; level 3
-was not tested in that rehearsal.
+Our recorded rehearsal stayed at level 1 throughout.
 
 ## Last rehearsed
 
