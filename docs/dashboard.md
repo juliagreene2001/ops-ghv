@@ -1,6 +1,6 @@
 # Observability dashboard
 
-Open **Complaint platform: observability** in Grafana's **Lab** folder (`/d/platform-observability`; the isolated L02 stack uses port 3300). Grafana provisions [the JSON](../grafana/dashboards/observability.json) from disk. Changes made in the UI must be exported back to this file. This is a framework: the original panel remains a candidate until our L02 postmortem supplies its finding.
+Open **Complaint platform: observability** in Grafana's **Lab** folder (`/d/platform-observability`; the isolated L02 stack uses port 3300). Grafana provisions [the JSON](../grafana/dashboards/observability.json) from disk. Changes made in the UI must be exported back to this file. The report-freshness panel addresses the observed reporting incident on 10 December 2026.
 
 The five rows follow the incident investigation order. Queries below use the existing Prometheus datasource. Short windows describe current behaviour; they do not prove attainment over the SLO's 30-day period. An empty result, undefined ratio or unavailable scrape is not a successful outcome.
 
@@ -23,6 +23,9 @@ These panels put our four headline SLIs first, with the unchanged objectives fro
 | Receipt to routing, p95 | `histogram_quantile(0.95, sum by (le) (rate(complaint_triage_seconds_bucket[1m])))` | Separate routing latency from HTTP response latency; links to Tempo complaints routed after 30 s. |
 | HTTP traffic/s | `sum by (service) (rate(http_requests_total{route!="unmatched"}[1m]))` | Compare service workload rates. |
 | HTTP 5xx share | `(sum by (service) (rate(http_requests_total{code=~"5..",route!="unmatched"}[1m])) or (0 * sum by (service) (rate(http_requests_total{route!="unmatched"}[1m])))) / sum by (service) (rate(http_requests_total{route!="unmatched"}[1m]))` | Matched routes in both numerator and denominator; zero errors only against an observed denominator, and zero traffic stays undefined. |
+| Report freshness: age of last successful output | `(time() - max(batch_last_success_timestamp_seconds{job="workers",instance="report:9100"})) and on() (max(up{job="workers",instance="report:9100"}) == 1) and on() (sum(batch_runs_total{job="workers",instance="report:9100",outcome="success"}) > 0)` | Show stale batch output even when the worker is up; links to report traces and logs. A real success counter is required because the timestamp gauge initializes at startup. |
+
+During the report-fails drill, the scheduled run failed at **20:04:23 CET** while the worker remained up. The last successful output aged past 420 seconds, and the five-minute report ratio was temporarily undefined before showing failures. HTTP service panels could not answer whether a fresh batch output existed. This is the original panel's observed use case; see the [report post-mortem](postmortems/2026-12-10-report-fails.md). Its **420-second guide** combines the verified 300-second schedule and 120-second execution allowance. It is not a new SLO or the execution deadline; update it if those settings change. Missing health or a genuine success gives No data, not zero age.
 
 ## 3. Is the LLM causing latency, invalid answers or fallback?
 
@@ -42,9 +45,9 @@ These panels put our four headline SLIs first, with the unchanged objectives fro
 | Triage queue | `max(triage_queue_depth)` | Show work waiting for triage. |
 | Dispatch queue | `max(dispatch_queue_depth)` | Show work waiting for manual routing. |
 | Team sendbacks/min | `sum(rate(routing_sent_back_total[5m])) * 60` | Expose delayed routing-quality feedback. |
-| New failed triages/min — candidate | `((sum(rate(triage_outcomes_total{outcome="failed"}[5m])) or (0 * sum(rate(triage_outcomes_total[5m])))) * 60) and on() (max(up{job="workers",instance="triage:9100"}) == 1)` | Show new failures that queue depth can miss; links to failed-triage logs and their trace IDs. |
+| New failed triages/min | `((sum(rate(triage_outcomes_total{outcome="failed"}[5m])) or (0 * sum(rate(triage_outcomes_total[5m])))) * 60) and on() (max(up{job="workers",instance="triage:9100"}) == 1)` | Show new failures that queue depth can miss; links to failed-triage logs and their trace IDs. |
 
-The candidate comes from the L01 recovery gap. It counts new failure outcomes, **not outstanding failed complaints**; confirm or replace it after an actual L02 postmortem, and link that finding here. No new metric or claimed incident result has been introduced.
+The failed-triage panel comes from the L01 recovery gap. It counts new failure outcomes, **not outstanding failed complaints**. The report-freshness panel separately supplies the L02 post-mortem finding.
 
 ## 5. Is telemetry arriving, and what does it cost?
 
@@ -59,4 +62,4 @@ Panel links preserve the selected time range. The invalid-attempt panel uses `{ 
 
 This dashboard cannot prove individual complaint recovery, routing/content quality, deadline causality or the fraction of complete traces retained: follow the linked trace/log evidence, original complaint deadlines and the captured-record recovery procedure, and measure trace retention against a defined complaint population.
 
-Queries follow the course demo guide, section 2, with explicit missing-event handling and scrape health added; the original panel must still earn its place from the project postmortem.
+Queries follow the course demo guide, section 2, with explicit missing-event handling and scrape health added. The original report-freshness query uses existing instrumentation; no new metric was needed.

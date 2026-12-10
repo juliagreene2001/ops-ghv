@@ -70,6 +70,18 @@ repair, replay or alter individual complaint records.
 
 ## Rehearsal status
 
-Prepared from `lab/report.py` before the planned 2026-12-10 report-fails
-incident. Execution and recovery results are pending; no successful
-rehearsal is claimed in this pre-run version.
+2026-12-10: rehearsed for a measured 600.009–600.285 seconds at level 1
+in the isolated L02 stub lab. Two scheduled reports failed; all faults
+were verified OFF at 20:10:27.318 CET. The next normal report completed
+at 20:14:23.409 CET in 0.135s. Its 12 aggregate rows counted 1,794 complaints, matching the exact
+answered-ID count for its stored bounds; the prior output stayed
+unchanged and the worker did not restart. The cumulative missed reporting
+window contained 1,217 answered complaints; the remaining 577 belonged
+to the subsequent normal interval.
+
+The run confirmed that worker health and the previous duration gauge do
+not establish batch completion. Check the new freshness panel alongside
+run outcomes. Its 420s guide combines the verified 300s cadence and 120s
+execution allowance, and must change if those settings change. Preserve
+undefined short-window ratios and allow trace-ingestion grace before
+declaring missing evidence. See the [post-mortem and receipt](../postmortems/2026-12-10-report-fails.md).

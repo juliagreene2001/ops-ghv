@@ -1,0 +1,425 @@
+{
+  "scope": "Reviewed aggregate receipt: isolated report-only incident; no complaint narratives, prompts or model replies",
+  "created_utc": "2026-12-10T19:16:13.024355+00:00",
+  "plan_commit": "a279b10",
+  "project": "ops-ghv-l02-upgrade",
+  "on_ack": {
+    "epoch": 1796929227.03048,
+    "utc": "2026-12-10T19:00:27.030484+00:00",
+    "monotonic": 457608.518429
+  },
+  "off_requested": {
+    "epoch": 1796929827.041591,
+    "utc": "2026-12-10T19:10:27.041594+00:00",
+    "monotonic": 458208.526960125
+  },
+  "off_verified": {
+    "epoch": 1796929827.318042,
+    "utc": "2026-12-10T19:10:27.318043+00:00",
+    "monotonic": 458208.803395416
+  },
+  "exposure_seconds_lower_bound": 600.0085311250295,
+  "exposure_seconds_upper_bound": 600.2849664160167,
+  "full600s": true,
+  "settings": {
+    "interval": 300,
+    "deadline": 120,
+    "report_source_sha256": "20be6171bc156a61540e4d52c02f8c9fa8f9fc6d603c9740edbc7205f1885c42"
+  },
+  "baseline_containers": [
+    {
+      "name": "/ops-ghv-l02-upgrade-gateway-1",
+      "id": "b69ebb10dccb5ce77090632072674f03ad1549af54a1298fe25ad28a3dc3c087",
+      "started_at": "2026-12-10T17:24:22.217474295Z",
+      "running": true,
+      "service": "gateway"
+    },
+    {
+      "name": "/ops-ghv-l02-upgrade-report-1",
+      "id": "37e88011654fa644343402448c22dc825918b1dbd8c9c8e61494aaa79a573247",
+      "started_at": "2026-12-10T17:24:22.292040712Z",
+      "running": true,
+      "service": "report"
+    }
+  ],
+  "baseline_alerts": [
+    {
+      "metric": {
+        "__name__": "ALERTS",
+        "alertname": "SLOBurn1x",
+        "alertstate": "firing",
+        "family": "infrastructure",
+        "severity": "ticket",
+        "slo": "triaged-in-time",
+        "window": "3d"
+      },
+      "value": [
+        1796929226.777,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ALERTS",
+        "alertname": "SLOBurn1x",
+        "alertstate": "firing",
+        "family": "infrastructure",
+        "severity": "ticket",
+        "slo": "drafts-fast",
+        "window": "3d"
+      },
+      "value": [
+        1796929226.777,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ALERTS",
+        "alertname": "SLOBurn6x",
+        "alertstate": "firing",
+        "family": "infrastructure",
+        "severity": "page",
+        "slo": "triaged-in-time",
+        "window": "6h"
+      },
+      "value": [
+        1796929226.777,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "ALERTS",
+        "alertname": "SLOBurn6x",
+        "alertstate": "firing",
+        "family": "infrastructure",
+        "severity": "page",
+        "slo": "drafts-fast",
+        "window": "6h"
+      },
+      "value": [
+        1796929226.777,
+        "1"
+      ]
+    }
+  ],
+  "baseline_customer_outcome_sli_note": "Prior mystery outcomes remained in rolling windows; report-only attribution does not reassign those outcomes.",
+  "fault_period": {
+    "samples": 120,
+    "sample_period_seconds": 5,
+    "triage_queue_max": 0.0,
+    "desk_queue_max": 0.0,
+    "traffic_per_second_min": 1.5454545454545454,
+    "report_up_min": 1.0,
+    "guard_reasons": [],
+    "observed_failed_runs": 2,
+    "all_stored_output_checks_unchanged": true,
+    "stored_output_checks": 34
+  },
+  "batch_counters_before": {
+    "success": 20.0
+  },
+  "batch_counters_after_fault": {
+    "success": 20.0,
+    "failed": 2.0
+  },
+  "batch_counters_after_catchup": {
+    "success": 21.0,
+    "failed": 2.0
+  },
+  "report_row_counter_before": 10426.0,
+  "report_row_counter_after_catchup": 12220.0,
+  "freshness": {
+    "guide_seconds": 420,
+    "guide_meaning": "300s cadence +120s execution allowance after a genuine prior success, not a separately configured SLO",
+    "first_sample_over_guide_utc": "2026-12-10T19:06:27.052140+00:00",
+    "first_nan_sample": {
+      "observed_utc": "2026-12-10T19:04:22.044336+00:00",
+      "value": "NaN"
+    },
+    "nan_or_absent_samples": 63,
+    "first_zero_sample": {
+      "observed_utc": "2026-12-10T19:09:37.057035+00:00",
+      "value": "0"
+    },
+    "fault_max_observed_age_seconds": 658.724858045578,
+    "including_recovery_max_observed_age_seconds": 898.0680480003357,
+    "report_alert_first_observations": {
+      "SLOBurn1x": "2026-12-10T19:09:37.057035+00:00"
+    }
+  },
+  "report_events": [
+    {
+      "timestamp_ns": "1796929463298605312",
+      "utc": "2026-12-10T19:04:23.298605+00:00",
+      "cet": "2026-12-10T20:04:23.298605+01:00",
+      "body": "report failed",
+      "trace_id": "3fa6a95bbe6167731cf0fd3085ac10f8"
+    },
+    {
+      "timestamp_ns": "1796929763326547456",
+      "utc": "2026-12-10T19:09:23.326547+00:00",
+      "cet": "2026-12-10T20:09:23.326547+01:00",
+      "body": "report failed",
+      "trace_id": "fc49552f681d9978b32d67972e5809a0"
+    },
+    {
+      "timestamp_ns": "1796930063408744192",
+      "utc": "2026-12-10T19:14:23.408744+00:00",
+      "cet": "2026-12-10T20:14:23.408744+01:00",
+      "body": "report written",
+      "trace_id": "151f24e6c02dfb0ad553c457ae0a7870"
+    }
+  ],
+  "trace_checks": [
+    {
+      "trace_id": "3fa6a95bbe6167731cf0fd3085ac10f8",
+      "log_body": "report failed",
+      "report_spans": [
+        {
+          "status": {
+            "message": "crashed half-way through the report",
+            "code": "STATUS_CODE_ERROR"
+          },
+          "start_ns": "1796929463267899378",
+          "end_ns": "1796929463298881295",
+          "duration_seconds": 0.030981917
+        }
+      ]
+    },
+    {
+      "trace_id": "fc49552f681d9978b32d67972e5809a0",
+      "log_body": "report failed",
+      "report_spans": [
+        {
+          "status": {
+            "message": "crashed half-way through the report",
+            "code": "STATUS_CODE_ERROR"
+          },
+          "start_ns": "1796929763271311920",
+          "end_ns": "1796929763326767420",
+          "duration_seconds": 0.0554555
+        }
+      ]
+    },
+    {
+      "trace_id": "151f24e6c02dfb0ad553c457ae0a7870",
+      "log_body": "report written",
+      "report_spans": [
+        {
+          "status": {},
+          "start_ns": "1796930063273634711",
+          "end_ns": "1796930063408918420",
+          "duration_seconds": 0.135283709
+        }
+      ]
+    }
+  ],
+  "old_output": {
+    "key": "report:1796929163",
+    "from": 1796928863.2646043,
+    "to": 1796929163.2661953,
+    "aggregate_count": 779,
+    "answered_zcount": 779,
+    "sha256": "b26bbefb17831677d118c9b747b0c6ac2167eaf94f565e83382489046157c9bd",
+    "raw_file": "reports/report-1796929163-b26bbefb17831677d118c9b747b0c6ac2167eaf94f565e83382489046157c9bd.json"
+  },
+  "catchup_output": {
+    "key": "report:1796930063",
+    "from": 1796929163.2661126,
+    "to": 1796930063.2737067,
+    "aggregate_count": 1794,
+    "answered_zcount": 1794,
+    "sha256": "e44a8574abb00965266921b8f29bc8cc14966b8fa4c992a415572a40464646bd",
+    "raw_file": "reports/report-1796930063-e44a8574abb00965266921b8f29bc8cc14966b8fa4c992a415572a40464646bd.json"
+  },
+  "catchup": {
+    "observed": {
+      "epoch": 1796930067.221897,
+      "utc": "2026-12-10T19:14:27.221897+00:00",
+      "monotonic": 458448.706220833
+    },
+    "checks": {
+      "new_success": true,
+      "watermark_no_gap": true,
+      "watermark_near_previous_end": true,
+      "count_matches": true,
+      "old_output_unchanged": true,
+      "on_time": true,
+      "no_restart": true
+    },
+    "watermark_overlap_seconds": 8.273124694824219e-05,
+    "unknown_aggregate_fields": false,
+    "scope": "Counts available answered IDs in exact inclusive stored bounds; not proof that all customer complaints were timely."
+  },
+  "budget_projection": {
+    "objective": 0.95,
+    "period_days": 30,
+    "assumed_interval_seconds": 300,
+    "projected_runs": 8640,
+    "projected_bad_run_allowance": 432,
+    "observed_bad_runs": 2,
+    "share_of_projected_allowance_percent": 0.4629629629629629,
+    "limit": "Assumes uninterrupted default cadence; not measured 30-day attainment. Failed/attempted runs in exposure are event counts, not a missing 5m ratio."
+  },
+  "missed_report_window_counts": {
+    "observed": {
+      "epoch": 1796930125.5346181,
+      "utc": "2026-12-10T19:15:25.534619+00:00",
+      "monotonic": 458507.018690208
+    },
+    "method": "Read-only Redis ZCOUNT of unique answered IDs. Exact failed inner run_once start is not recorded; bounded by report-span start and failure-log time. Since is read from the recovered output preserved across both crashes. Counts are cumulative, not additive.",
+    "events": [
+      {
+        "trace_id": "3fa6a95bbe6167731cf0fd3085ac10f8",
+        "report_span_start_ns": "1796929463267899378",
+        "failed_log_ns": "1796929463298605312",
+        "retained_since": 1796929163.2661126,
+        "inner_run_start_lower_bound": "1796929463.267899378",
+        "inner_run_start_upper_bound": "1796929463.298605312",
+        "available_answered_count_lower_bound": 608,
+        "available_answered_count_upper_bound": 608
+      },
+      {
+        "trace_id": "fc49552f681d9978b32d67972e5809a0",
+        "report_span_start_ns": "1796929763271311920",
+        "failed_log_ns": "1796929763326547456",
+        "retained_since": 1796929163.2661126,
+        "inner_run_start_lower_bound": "1796929763.27131192",
+        "inner_run_start_upper_bound": "1796929763.326547456",
+        "available_answered_count_lower_bound": 1217,
+        "available_answered_count_upper_bound": 1217
+      }
+    ],
+    "catchup_total": 1794,
+    "normal_after_last_failure_count_bounds": [
+      577,
+      577
+    ]
+  },
+  "final_runtime": {
+    "observed": {
+      "epoch": 1796930125.06775,
+      "utc": "2026-12-10T19:15:25.067752+00:00",
+      "monotonic": 458506.552024166
+    },
+    "runtime": {
+      "containers": [
+        {
+          "name": "/ops-ghv-l02-upgrade-gateway-1",
+          "id": "b69ebb10dccb5ce77090632072674f03ad1549af54a1298fe25ad28a3dc3c087",
+          "started_at": "2026-12-10T17:24:22.217474295Z",
+          "running": true,
+          "service": "gateway"
+        },
+        {
+          "name": "/ops-ghv-l02-upgrade-report-1",
+          "id": "37e88011654fa644343402448c22dc825918b1dbd8c9c8e61494aaa79a573247",
+          "started_at": "2026-12-10T17:24:22.292040712Z",
+          "running": true,
+          "service": "report"
+        }
+      ],
+      "report_settings": {
+        "interval": 300,
+        "deadline": 120,
+        "report_source_sha256": "20be6171bc156a61540e4d52c02f8c9fa8f9fc6d603c9740edbc7205f1885c42"
+      }
+    },
+    "controls": {
+      "started": {
+        "epoch": 1796930125.154649,
+        "utc": "2026-12-10T19:15:25.154650+00:00",
+        "monotonic": 458506.638723416
+      },
+      "finished": {
+        "epoch": 1796930125.397449,
+        "utc": "2026-12-10T19:15:25.397453+00:00",
+        "monotonic": 458506.881540458
+      },
+      "args": [
+        "docker",
+        "exec",
+        "ops-ghv-l02-upgrade-gateway-1",
+        "python",
+        "-m",
+        "lab.faults",
+        "list"
+      ],
+      "returncode": 0,
+      "stdout": "  [off] triage-v2           I1: a new triage prompt uses the regulator's 2023 category names\n  [off] llm-malformed       I2: the LLM returns broken JSON on 4% of triage attempts\n  [off] llm-overloaded      the LLM provider answers 529 'overloaded' to 30% of calls\n  [off] llm-slow            the LLM provider answers eight times slower\n  [off] dispatch-short      the dispatch desk loses half its staff\n  [off] report-fails        the nightly regulatory report crashes half-way\n  [off] trace-context-lost  I3: a gateway release stops passing the trace context to the triage queue\n  [off] label-per-complaint I4: a debugging metric labelled with each complaint's id\n\n  degradation level 1: full service\n",
+      "stderr": "",
+      "active": [],
+      "level": 1
+    }
+  },
+  "watchdog_final_state": {
+    "observed": {
+      "epoch": 1796930125.399828,
+      "utc": "2026-12-10T19:15:25.399829+00:00",
+      "monotonic": 458506.883912916
+    },
+    "pid": 70810,
+    "process_running": false,
+    "exit_code": null,
+    "exit_code_note": "Primary waited for watchdog after verified OFF; return code was not separately persisted. Final PID-presence check is recorded.",
+    "cleanup_reason": "completed600s"
+  },
+  "additional_trace_retrievals": [
+    {
+      "observed_utc": "2026-12-10T19:16:01.880178+00:00",
+      "trace_id": "151f24e6c02dfb0ad553c457ae0a7870",
+      "url": "http://127.0.0.1:3300/api/datasources/proxy/uid/tempo/api/traces/151f24e6c02dfb0ad553c457ae0a7870",
+      "result": "nonempty trace",
+      "note": "The immediate post-recovery Tempo search did not return this newly completed trace; direct retrieval after additional grace succeeded."
+    }
+  ],
+  "queries": {
+    "up": "up",
+    "traffic": "sum(rate(http_requests_total{service=\"gateway\",route=\"/complaints\"}[1m]))",
+    "received": "sum(http_requests_total{service=\"gateway\",route=\"/complaints\"})",
+    "triage_queue": "max(triage_queue_depth)",
+    "desk_queue": "max(dispatch_queue_depth)",
+    "failed_triage": "sum(triage_outcomes_total{outcome=\"failed\"})",
+    "llm_p95": "histogram_quantile(0.95,sum by(service,le)(rate(llm_request_duration_seconds_bucket[1m])))",
+    "routing_p95": "histogram_quantile(0.95,sum by(le)(rate(complaint_triage_seconds_bucket[1m])))",
+    "batch_runs": "sum by(outcome)(batch_runs_total)",
+    "last_success": "max(batch_last_success_timestamp_seconds)",
+    "batch_duration": "max(batch_duration_seconds)",
+    "report_rows": "sum(report_complaints_total)",
+    "sli": "1 - slo:error_ratio{window=\"5m\"}",
+    "pages": "ALERTS{alertstate=\"firing\",severity=\"page\"}",
+    "all_alerts": "ALERTS{alertstate=\"firing\"}"
+  },
+  "loki_query": "{service_name=\"report\"}",
+  "evidence_sha256": {
+    "baseline.json": "759a32db4a39c34fe684c268166d28bce4913d5b88a3fbe4400fa8191ca12f95",
+    "final-runtime.json": "1bdcac356745bcd37bca2cf8b9b6b8cda00eeb11e4aafc75fd5a0f9710d4c0d7",
+    "guard-checks.json": "9569ee38db56fecf6032278f2c13ab20045e6458b884ef1f72d383742518f58c",
+    "incident-result.json": "dcca13c880dbaa810fbd6fdc520978177b8793e290a7c7223668b47a0f0c7cc7",
+    "missed-report-window-counts.json": "5ac6402c6cdef73d6837123b778b0e1de9039d1a54af749b009d6f88c9d244ce",
+    "off-verified.json": "c6e0c919ebdae3ff95a82de0bc7b4d88f2e9c0ff43f3e5899238ed749eba9b27",
+    "on.json": "9b3d2d73edc43e620db958ded9c116114fa9f616a71363e760c847ab4d0e9eb3",
+    "recovery-result.json": "9590e3ea594fb6223e9f1b6407702d6606ae7412f2dba466f2999de21cf7c22b",
+    "recovery-samples.jsonl": "f9e3953a20ba28a0c31013b3cf0c8dbe76aa73e89aad9b5f94ac655af4f234ff",
+    "report-logs-final.json": "8594f63557a52fd0240bfa5932b48cf89f0ecbe9dd9d904db85c9a8eebd4f15e",
+    "reports/report-1796929163-b26bbefb17831677d118c9b747b0c6ac2167eaf94f565e83382489046157c9bd.json": "b26bbefb17831677d118c9b747b0c6ac2167eaf94f565e83382489046157c9bd",
+    "reports/report-1796930063-e44a8574abb00965266921b8f29bc8cc14966b8fa4c992a415572a40464646bd.json": "e44a8574abb00965266921b8f29bc8cc14966b8fa4c992a415572a40464646bd",
+    "run_report.py": "5e13a0508493ed22355a0d3ee82ac39a45576b8ec5c701ee5ffe6ee38c158454",
+    "samples.jsonl": "40af29a525aba1da79e5715c75ccbbe61ebb18719d7c6499f1b8d2e0c65975a5",
+    "trace-151f24e6c02dfb0ad553c457ae0a7870.json": "0bca1674f52b9520f03ebe6ab483d6b30a7c055275f31fea8901d7695363c2fb",
+    "trace-3fa6a95bbe6167731cf0fd3085ac10f8.json": "a875e84db32be1e13ebd3c560c234737f9bf2ce7b6c9f6f4e75a7908c1b1637c",
+    "trace-fc49552f681d9978b32d67972e5809a0.json": "53dd2356d3e42f64243a963dbad1e7955927e994b26148ed40972c03e00b9a1f",
+    "trace-fetch-151f24e6c02dfb0ad553c457ae0a7870.json": "0665dbede759d1098072ba203593e4e0684dacd0c583067105c726f4e3f2e4dc",
+    "watchdog-final-state.json": "57d7f86682dc87ea3637228aa9b2d0e54915931c07d359fd880a0f79136e7008"
+  },
+  "limitations": [
+    "Five-second samples cannot exclude brief excursions.",
+    "The newly completed recovery trace was absent from the immediate search and was fetched directly after additional grace; absence from an early search is not proof of trace loss.",
+    "The first NaN sample preceded the first failed run; sparse cadence/window-edge behaviour is not solely caused by the injected failure.",
+    "Missing/undefined ratios were preserved, not relabelled as zero or healthy.",
+    "The prior mystery cohort and inherited alerts retain separate attribution.",
+    "The next scheduled recovery was observed without restart, manual report execution, fallback or policy changes."
+  ]
+}

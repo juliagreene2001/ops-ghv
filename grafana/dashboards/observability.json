@@ -622,13 +622,106 @@
       }
     },
     {
+      "id": 28,
+      "type": "timeseries",
+      "title": "Report freshness \u00b7 age of last successful output",
+      "description": "How old is the latest successful scheduled report output? A healthy worker or HTTP service does not prove a report was written. Requires a successful report counter and a healthy report scrape; No data means unverified, not zero age. The 420-second guide is the verified 300-second schedule plus 120-second run allowance, not a separate SLO or the 120-second execution deadline. Update that guide if report settings change.",
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 24,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(time() - max(batch_last_success_timestamp_seconds{job=\"workers\",instance=\"report:9100\"})) and on() (max(up{job=\"workers\",instance=\"report:9100\"}) == 1) and on() (sum(batch_runs_total{job=\"workers\",instance=\"report:9100\",outcome=\"success\"}) > 0)",
+          "legendFormat": "last successful report age",
+          "editorMode": "code",
+          "range": true,
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "decimals": 0,
+          "noValue": "No data",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": false,
+            "axisCenteredZero": false,
+            "hideFrom": {
+              "tooltip": false,
+              "viz": false,
+              "legend": false
+            },
+            "thresholdsStyle": {
+              "mode": "line"
+            }
+          },
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 420
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "links": [
+        {
+          "title": "Failed report traces",
+          "url": "/explore?schemaVersion=1&panes={%22a%22%3A{%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B{%22refId%22%3A%22A%22%2C%22datasource%22%3A{%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22}%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22{%20resource.service.name%20%3D%20%5C%22report%5C%22%20%26%26%20status%20%3D%20error%20}%22}%5D%2C%22range%22%3A{%22from%22%3A%22${__from}%22%2C%22to%22%3A%22${__to}%22}}}&orgId=1",
+          "targetBlank": true
+        },
+        {
+          "title": "Report completion and failure logs",
+          "url": "/explore?schemaVersion=1&panes={%22a%22%3A{%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B{%22refId%22%3A%22A%22%2C%22datasource%22%3A{%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22}%2C%22queryType%22%3A%22range%22%2C%22expr%22%3A%22{service_name%3D%5C%22report%5C%22}%22}%5D%2C%22range%22%3A{%22from%22%3A%22${__from}%22%2C%22to%22%3A%22${__to}%22}}}&orgId=1",
+          "targetBlank": true
+        }
+      ]
+    },
+    {
       "id": 11,
       "type": "row",
       "title": "3. Is the LLM causing latency, invalid answers or fallback?",
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 14,
+        "y": 21,
         "w": 24,
         "h": 1
       },
@@ -641,7 +734,7 @@
       "description": "LLM calls by service and outcome. Outcomes distinguish application-visible failures; use logs and traces for a particular complaint.",
       "gridPos": {
         "x": 0,
-        "y": 15,
+        "y": 22,
         "w": 8,
         "h": 7
       },
@@ -715,7 +808,7 @@
       "description": "95th percentile of application LLM call duration, including retries.",
       "gridPos": {
         "x": 8,
-        "y": 15,
+        "y": 22,
         "w": 8,
         "h": 7
       },
@@ -782,7 +875,7 @@
       "description": "Stop reasons by service: explains how completed model replies ended, not why a request failed before a reply.",
       "gridPos": {
         "x": 16,
-        "y": 15,
+        "y": 22,
         "w": 8,
         "h": 7
       },
@@ -849,7 +942,7 @@
       "description": "Invalid attempts divided by all attempts, including retries. No invalid event yields zero only with a measured denominator and a healthy triage scrape; no attempts is undefined. The Tempo link filters triage.result=\"invalid\": model/HTTP success or unset span status can still contain a semantically invalid answer, so an error-status search alone can miss it.",
       "gridPos": {
         "x": 0,
-        "y": 22,
+        "y": 29,
         "w": 8,
         "h": 7
       },
@@ -925,7 +1018,7 @@
       "description": "Drafts written by each source, including templates. Template speed does not establish usefulness or content quality.",
       "gridPos": {
         "x": 8,
-        "y": 22,
+        "y": 29,
         "w": 8,
         "h": 7
       },
@@ -992,7 +1085,7 @@
       "description": "Hourly projection from observed token counts and the fixed price table in lab/llm.py. In local stand-in mode the tokens and cost are simulated; no provider is billed. In real-model mode this remains a token-cost estimate, not the provider invoice or a verification of current prices.",
       "gridPos": {
         "x": 16,
-        "y": 22,
+        "y": 29,
         "w": 8,
         "h": 7
       },
@@ -1059,7 +1152,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 29,
+        "y": 36,
         "w": 24,
         "h": 1
       },
@@ -1072,7 +1165,7 @@
       "description": "Current queue depth. This does not include records that have failed and left all queues.",
       "gridPos": {
         "x": 0,
-        "y": 30,
+        "y": 37,
         "w": 6,
         "h": 7
       },
@@ -1139,7 +1232,7 @@
       "description": "Current dispatch queue depth. Compare with the L01 queue guard and original complaint deadlines; an empty queue alone is not proof every complaint was answered.",
       "gridPos": {
         "x": 6,
-        "y": 30,
+        "y": 37,
         "w": 6,
         "h": 7
       },
@@ -1206,7 +1299,7 @@
       "description": "Delayed routing-quality signal: teams send complaints back after opening them. Current sendbacks can come from an earlier routing population.",
       "gridPos": {
         "x": 12,
-        "y": 30,
+        "y": 37,
         "w": 6,
         "h": 7
       },
@@ -1269,11 +1362,11 @@
     {
       "id": 22,
       "type": "timeseries",
-      "title": "New failed triages/min \u00b7 candidate",
-      "description": "PROVISIONAL original panel: triage_outcomes_total{outcome=\"failed\"} counts new failures, not outstanding failed records or unique affected complaints. Motivated by the L01 recovery gap; confirm or replace it using an actual L02 postmortem finding before claiming the project requirement complete. No-event zero requires observed outcome telemetry and a healthy triage scrape.",
+      "title": "New failed triages/min",
+      "description": "PROVISIONAL original panel: triage_outcomes_total{outcome=\"failed\"} counts new failures, not outstanding failed records or unique affected complaints. Motivated by the L01 recovery gap; confirm or replace it using an actual L02 postmortem finding before claiming the project requirement complete. No-event zero requires observed outcome telemetry and a healthy triage scrape. This supporting panel comes from the earlier L01 recovery work; the report freshness panel addresses the L02 post-mortem finding.",
       "gridPos": {
         "x": 18,
-        "y": 30,
+        "y": 37,
         "w": 6,
         "h": 7
       },
@@ -1347,7 +1440,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 37,
+        "y": 44,
         "w": 24,
         "h": 1
       },
@@ -1360,7 +1453,7 @@
       "description": "Collector span rates, with exporters kept separate. Tempo receives all spans; Phoenix receives only LLM spans. Spans are not traces; adding exporter counts does not measure trace retention.",
       "gridPos": {
         "x": 0,
-        "y": 38,
+        "y": 45,
         "w": 6,
         "h": 7
       },
@@ -1435,7 +1528,7 @@
       "description": "Projected daily intake from the measured 15-minute rate. This is neither a day-long observation nor stored size after compression or retention.",
       "gridPos": {
         "x": 6,
-        "y": 38,
+        "y": 45,
         "w": 6,
         "h": 7
       },
@@ -1502,7 +1595,7 @@
       "description": "Series held in the Prometheus head block: a signal of metric cardinality and memory cost, not the number of users or requests.",
       "gridPos": {
         "x": 12,
-        "y": 38,
+        "y": 45,
         "w": 6,
         "h": 7
       },
@@ -1569,7 +1662,7 @@
       "description": "Prometheus scrape health for each target. Zero means the latest scrape failed; a disappeared target can be absent, so also check the expected target inventory. Healthy scraping alone does not establish successful trace delivery.",
       "gridPos": {
         "x": 18,
-        "y": 38,
+        "y": 45,
         "w": 6,
         "h": 7
       },
