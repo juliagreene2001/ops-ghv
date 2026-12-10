@@ -225,15 +225,22 @@ migrate or erase a populated book. Verify that compatibility and the audit
 formats before rollout, and verify actual model versions rather than
 inferring the served model from the numeric level alone.
 
-The prepared classroom inventory drill is level 3 for at most **60 seconds**,
-with five-second observations and mandatory return to level 1; it has not
-been performed at the time this section was added. The course specifies no
-minimum drill duration; its demo uses about three and a half minutes.
-A fresh twenty-minute baseline warm-up and a reviewed experiment record
-precede the drill. This bounded classroom exposure is not a permanent credit
-operating limit or a transferred complaint-platform allowance. End earlier
-for observation loss, failed audit writes, pipeline errors or the agreed
-queue guard, and keep inherited startup alerts separate from new effects.
+The [dated baseline inventory drill](operating-model/evidence/2026-12-10-credit-baseline-drill/README.md)
+completed on 10 December 2026 after a verified twenty-minute warm-up.
+Level 3 was requested at **21:08:47.770938 CET** and level 1 restoration
+was acknowledged at **21:09:48.073460 CET**; the request-to-restore-request
+interval was 60.001068 seconds. These command bounds are not exact served
+model times. The course specifies no minimum drill duration; its demo uses
+about three and a half minutes. The bounded run produced **113 baseline
+scorecard audit rows**, restored level 1 with all faults off, verified the
+audit chain and observed the GBM counter increasing afterward. This used
+the original baseline, not promotion of the exclusion candidate. Sampled
+queue and error counters stayed zero; that does not prove all accepted
+applications or future loan outcomes completed. This classroom exposure
+is not a permanent credit operating limit or a transferred complaint-platform
+allowance. Future drills still end earlier for observation loss, failed
+audit writes, pipeline errors or the agreed queue guard, and keep inherited
+startup alerts separate from new effects.
 
 Model retraining approval belongs to the AI risk and governance lead;
 normal serving release approval belongs to the AI product owner. The Model

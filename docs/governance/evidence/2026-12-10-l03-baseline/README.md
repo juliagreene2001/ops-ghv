@@ -11,4 +11,4 @@ Measured from clean teaching commit `400414178990b847684656d30f862d2da3fcb8af` i
 - `build.log`: fresh dependency installation and executed training evidence.
 - `uci-source-check-2026-12-10.md`: metadata check for UCI record 573 / DOI C5QG88; not a new byte-for-byte data download.
 
-The raw dataset and fitted model binaries remain outside the group repository. The OOF metrics and loaded-model all-row decisions have different evaluation meanings; see the model card. The selected roles are recorded in the governance documents; member acceptance, peer review and final sensitive-attribute policy acceptance are still pending.
+The raw dataset and fitted model binaries remain outside the group repository. The OOF metrics and loaded-model all-row decisions have different evaluation meanings; see the model card. The selected roles are recorded in the governance documents. The later project policy is accepted in [ADR 0003](../../../adr/0003-sensitive-attributes.md), with candidate measurements and runtime checks recorded separately; this historical baseline evidence is unchanged. Member acceptance, independent review and serving promotion remain open.

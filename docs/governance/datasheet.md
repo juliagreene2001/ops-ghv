@@ -1,6 +1,6 @@
 # Datasheet: South German Credit
 
-Dataset/source facts checked on **2026-12-10**, with the bundled file hashes preserved alongside the measured baseline. The [selected role map](../operating-model/team.md) assigns responsibility; member acceptance and group review remain pending. Dataset counts below describe the pinned file; they are not model-performance measures. No sensitive-attribute policy is selected here.
+Dataset/source facts checked on **2026-12-10**, with the bundled file hashes preserved alongside the measured baseline. The [selected role map](../operating-model/team.md) assigns responsibility; member acceptance and group review remain pending. Dataset counts below describe the pinned file; they are not model-performance measures. [ADR 0003](../adr/0003-sensitive-attributes.md) separately records the accepted project policy: exclude age, combined personal status/sex and foreign-worker fields from scoring while retaining audit-only fields. That policy does not change the original dataset facts documented here.
 
 Dataset citation: **South German Credit [Dataset]. (2020). UCI Machine Learning Repository. https://doi.org/10.24432/C5QG88.** The official record was checked for this work and is also recorded in [the source-check note](evidence/2026-12-10-l03-baseline/uci-source-check-2026-12-10.md). The teaching copy is pinned to `ops-course-labs` commit `400414178990b847684656d30f862d2da3fcb8af`.
 
@@ -48,7 +48,7 @@ The lab's training split and model-specific encodings belong in the model card; 
 
 For this project, the dataset supports an offline educational comparison of the baseline GBM, its scorecard fallback, group outcomes and explanation behaviour. Preserve the code table and target polarity when reusing it. Treat approval and bad-among-approved rates as sample-conditional results, and report subgroup sizes and unavailable estimates.
 
-The evidence does not support using this dataset/model alone to make real contemporary lending decisions, calibrate current repayment probabilities, estimate population default rates, identify individuals or claim a clean comparison between women and men. These are scope limitations of this documentation, not a selection of the group's age/status treatment. Changes to feature use, reason disclosure, measurement-only storage or constraints remain for ADR 0003.
+The evidence does not support using this dataset/model alone to make real contemporary lending decisions, calibrate current repayment probabilities, estimate population default rates, identify individuals or claim a clean comparison between women and men. These dataset limitations still apply after the accepted scoring-feature policy. See [ADR 0003](../adr/0003-sensitive-attributes.md), the [candidate comparison](sensitive-exclusion-comparison.md) and [isolated runtime check](evidence/2026-12-10-sensitive-exclusion/runtime-receipt.json) for the later implementation and its limits; those checks do not create a contemporary dataset or supply independent release approval.
 
 Other downstream users, previous deployments and a complete inventory of earlier uses are **not documented here**. That history would help identify known failure modes and how apparently comparable benchmarks differ. Removing an explicit attribute would not by itself establish the absence of proxies or unfair outcomes.
 

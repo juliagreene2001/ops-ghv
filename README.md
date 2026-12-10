@@ -42,6 +42,21 @@ acceptance and actual reviews are recorded separately. See the
 Starter files for later lessons arrive as **pull requests** opened by the
 teaching team. Review and merge them like any other change.
 
+## Project documents
+
+Start with the [completion checklist](docs/project-completion.md). It
+separates recorded technical work from unfinished runtime checks and actual
+group reviews; a linked document is not a claim that every gate is closed.
+
+| Area | Documents and evidence |
+|---|---|
+| Reliability | [SLOs and measured budgets](docs/slos.md), [SLO definitions](slo/slos.py), [runbook choices](docs/runbooks/README.md), [triage-v2](docs/runbooks/triage-v2.md), [provider failure](docs/runbooks/llm-overloaded.md), [dispatch capacity](docs/runbooks/dispatch-short.md), [report failure](docs/runbooks/report-fails.md), [degradation levels](docs/degradation.md), [fallback checks](docs/fallback-checks.md), [on-call charter](docs/on-call-charter.md) |
+| Observability | [Dashboard guide](docs/dashboard.md), [dashboard JSON](grafana/dashboards/observability.json), [L02 exercise and follow-up](docs/exercises/2026-12-10-l02-ex1.md), [report-failure post-mortem](docs/postmortems/2026-12-10-report-fails.md), [chaos experiment](docs/chaos/001-dispatch-short.md), [retention policy and activation](docs/retention.md) |
+| Governance | [Model card](docs/governance/model-card.md), [datasheet](docs/governance/datasheet.md), [classification](docs/governance/classification.md), [gap analysis](docs/governance/gap-analysis.md), [baseline evidence](docs/governance/evidence/2026-12-10-l03-baseline/README.md), [sensitive-input comparison](docs/governance/sensitive-exclusion-comparison.md), [candidate provenance and tests](docs/governance/evidence/2026-12-10-sensitive-exclusion/README.md) |
+| Operating model | [Inventory](docs/operating-model/inventory.md), [team](docs/operating-model/team.md), [RACI](docs/operating-model/raci.md), [change workflow](docs/operating-model/change-workflow.md), [portfolio review](docs/operating-model/reviews/2026-12-10-quarterly.md), [maturity assessment](docs/operating-model/maturity.md) |
+| Decision records | [0001: SLO objectives](docs/adr/0001-slo-objectives.md), [0002: telemetry](docs/adr/0002-telemetry.md), [0003: sensitive attributes](docs/adr/0003-sensitive-attributes.md), [0004: credit-scorecard replacement](docs/adr/0004-replace-credit-scorecard.md) |
+| Defence | [Ten-minute presentation PDF](docs/defence/defence.pdf), [presentation guide and evidence](docs/defence/README.md) |
+
 ## How we work
 
 - **Every change goes through a pull request,** reviewed by another member
