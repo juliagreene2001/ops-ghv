@@ -2,28 +2,169 @@
 
 ## Detection
 
-*Which alert fires, on which SLO, after how long: measured on our lab.*
+Watch out the output-quality SLO `reached-a-team`. Its fast-page alert is:
+
+```promql
+ALERTS{alertname="SLOBurn14_4x",slo="reached-a-team",alertstate="firing"}
+```
+
+It fires BANG BANG when the burn rate exceeds 14.4 in both the one-hour
+and five-minute windows.
+
+In my 2026-12-10 rehearsal, the fault started at 13:07:47 CET. and i was eating lunch . The alert was observed firing around 13:15 BOOOOM! The exact first firing
+time was not recorded, so precise detection latency is unknown. becasue it sounds wierd if for exact time i refresh and aexecute query each second! 
+
+Supporting symptoms:
+- `reached-a-team` falls and unassigned outcomes increase.
+- The dispatch queue grows.
+- `valid-triage` can remain at 100% because the new category names
+  pass validation even though the routing table cannot handle them.
 
 ## First check
 
-*What was released or changed, and where to look.*
+Check the active fault switches and degradation level:
+
+```bash
+docker compose exec gateway python -m lab.faults list
+```
+
+Check whether the prompt vocabulary changed without a corresponding
+routing-table update.
+
+In `lab/triage.py`, `read_with_llm()` selects the prompt and validation
+vocabulary together. Routing then independently looks up the returned
+product in `ROUTING`, defined in `lab/data.py`.
+
+For example, the v2 vocabulary accepts "Credit card", while the routing
+table expects "Credit card or prepaid card". The answer passes validation
+but is routed to `unassigned`.
+
+Check the five-minute unassigned outcome rate:
+
+```promql
+sum(rate(triage_outcomes_total{outcome="unassigned"}[5m]))
+```
+
+Compare its rise with the release time and dispatch queue growth.
+An empty result must not be interpreted as confirmed zero without
+checking that telemetry is healthy.
 
 ## Rollback
 
-*The exact command, and how to verify that it worked.*
+Restore the compatible prompt:
+
+```bash
+docker compose exec gateway python -m lab.faults off triage-v2
+```
+
+Record the rollback time and confirm the switch is OFF:
+
+```bash
+date "+%Y-%m-%d %H:%M:%S %Z"
+docker compose exec gateway python -m lab.faults list
+```
+
+Verify recovery with current telemetry and continuing routing traffic:
+
+1. Confirm Prometheus targets are healthy and routing is still processing
+   complaints. Zero errors with no processing is not recovery.
+2. Check that the five-minute unassigned rate returns to zero and
+   `reached-a-team` recovers. Allow fault-period observations to leave
+   the rolling window.
+3. Confirm the selected fast-page query returns no firing series.
+4. Follow `dispatch_queue_depth` until the accumulated backlog drains.
+5. Continue checking answers and deadline outcomes: clearing the routing
+   alert and emptying dispatch do not establish that all affected
+   complaints have been answered.
+
+During our rehearsal, routing and the fast page had recovered by the
+13:25 observation, but 154 complaints still awaited dispatch.
+The queue was first observed empty around 13:44.
 
 ## The work done wrong in between
 
-*What happens to the complaints already misrouted, unassigned or failed, and
-who handles them.*
+Turning the fault OFF restores normal routing for new complaints.
+Complaints already waiting at dispatch still need to be handled.
+The simulated dispatch worker automatically assigns them to the appropriate team and it's better than being unappropriate , which then handles the answer.
+They do not all go to the cards team, and we should not submit
+duplicate complaints to restart the process.
+
+Haj Ali is responsible for checking recovery through to completion. Becasue he's our hero whay better than Batman!
+This includes watching the dispatch backlog, following affected
+complaint IDs, and checking `status`, `answered_at` and
+`within_deadline`. Complaints that remain unfinished need
+investigation and escalation to the secondary on-call. if you pay enough he will cook for you too.
+
+An empty dispatch queue only means nobody is waiting at dispatch.
+Some complaints may still be with a team. An answer received late
+completes the work but does not undo the missed deadline.
+
+In our rehearsal, the queue contained 154 complaints around 13:25
+and was first observed empty around 13:44. We later inspected one
+complaint that was answered by the cards team within its deadline.
+We did not establish that this complaint belonged to the incident
+or verify completion of every affected complaint.
+
+For future rehearsals, record affected IDs and their outcomes
+before the lab's complaint records expire after two hours.
+A missing record must not be treated as proof of completion.
 
 ## Re-evaluation or retraining trigger
 
-*When the answer is new data or a new vocabulary rather than old code.*
+A change to the product vocabulary must trigger a compatibility
+check across the prompt, validation rules and routing table.
+A response can pass validation while its product name has no
+matching destination.
+
+Before enabling a new vocabulary again, test both the new names
+and existing categories with complaints whose correct teams are
+known. Check that they reach the correct team, not just any
+recognised team. Also check delayed signals such as complaints
+sent back by the receiving team.
+
+If the vocabulary is compatible but classification still sends
+complaints to the wrong teams, evaluate those failures using
+labelled examples. The results should determine whether we need
+better examples, revised prompts, different rules or a model change.
+Retraining is not automatically the answer to a routing-table
+mismatch.
 
 ## Degradation
 
-*Which level to move to, who decides, and for how long at most.*
+Rollback is the first action for this fault. If rollback is
+unavailable or new complaints continue receiving unmapped
+categories, the fallback to evaluate is level 3:
+
+```bash
+docker compose exec gateway python -m lab.faults level 3
+```
+
+Level 3 uses keyword rules for triage and fixed templates for
+drafts. It bypasses the incompatible LLM vocabulary, but keyword
+rules can still choose the wrong team. Level 2 changes drafts
+only and does not resolve this triage problem.
+
+Proposed decision process: the primary on-call coordinates the
+fallback with the secondary on-call and records the start time.
+Review its effect within 10 real minutes, checking continuing
+routing traffic, wrong-team returns, dispatch backlog and
+deadline outcomes. Escalate sooner if these worsen.
+
+The 10-minute checkpoint is a proposed review interval, not a
+maximum safe operating duration. The group must agree the
+decision authority and maximum permitted duration before this
+policy is final.
+
+Restore level 1 only when the vocabulary mismatch has been
+resolved and normal routing can be verified:
+
+```bash
+docker compose exec gateway python -m lab.faults level 1
+```
+
+Continue checking the existing backlog after restoring level 1.
+Our recorded rehearsal stayed at level 1 throughout; level 3
+was not tested in that rehearsal.
 
 ## Last rehearsed
 
