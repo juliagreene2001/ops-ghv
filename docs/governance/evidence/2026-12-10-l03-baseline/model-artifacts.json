@@ -1,0 +1,21 @@
+{
+  "models": {
+    "gbm": {
+      "version": "gbm-2026.11.0",
+      "holdout_auc": 0.826,
+      "train_rows": 800,
+      "test_rows": 200
+    },
+    "scorecard": {
+      "version": "scorecard-2026.11.0",
+      "holdout_auc": 0.81,
+      "train_rows": 800,
+      "test_rows": 200
+    }
+  },
+  "sha256": {
+    "gbm.joblib": "f6d8958b3a262e246c4c46ece63a3a3892fe7a6abd2e67d3af0b24a64431e6d6",
+    "models.json": "0e5281009d1ffdbcb67d689d30615f8e279790f3d05dd727dfbbc66e61dd61fb",
+    "scorecard.joblib": "e0eaa3c0ac0d1e497f416af9cb0bebed4c12f27974bb4df58f6d441c2e9bef9b"
+  }
+}
