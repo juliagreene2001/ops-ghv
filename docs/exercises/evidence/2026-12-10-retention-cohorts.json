@@ -1,0 +1,130 @@
+{
+  "observed_at_utc": "2026-12-10T19:59:55.836437+00:00",
+  "scope": "Pending at each frozen maintenance checkpoint; overlapping cohorts, not all platform traffic.",
+  "cohorts": [
+    {
+      "attempt": "retention-migration-20261210T192420Z",
+      "count": 871,
+      "statuses": {
+        "answered": 871
+      },
+      "deadline_results": {
+        "yes": 824,
+        "no": 47
+      },
+      "dataset_late_strata": {
+        "false": {
+          "yes": 824
+        },
+        "true": {
+          "no": 47
+        }
+      },
+      "first_observed_complete_utc": "2026-12-10T19:48:07.208628+00:00",
+      "last_answered_utc": "2026-12-10T19:47:59.979459+00:00",
+      "issues": {
+        "deadline_flag_mismatch": [],
+        "missing": [],
+        "new_failure": [],
+        "timestamps_changed": [],
+        "truth_lost": []
+      },
+      "evidence_sha256": {
+        "pending-frozen.json": "0868895eef3ac7d31ba99b7a32627ef50a4f164a940a47c987adc728d1623665",
+        "pending-followup-latest.json": "50275887670751abcc8f3e909e9223f78ece7e03b1d869c069a5a0c3daac7fdc",
+        "followup-first-complete.json": "06aea42d9bccb2606e00b94c3b072f9c1e32a2898b0291c88a3d1840454e917f"
+      }
+    },
+    {
+      "attempt": "retention-migration-20261210T193211Z",
+      "count": 868,
+      "statuses": {
+        "answered": 868
+      },
+      "deadline_results": {
+        "yes": 819,
+        "no": 49
+      },
+      "dataset_late_strata": {
+        "false": {
+          "yes": 819
+        },
+        "true": {
+          "no": 49
+        }
+      },
+      "first_observed_complete_utc": "2026-12-10T19:54:39.912550+00:00",
+      "last_answered_utc": "2026-12-10T19:54:39.621756+00:00",
+      "issues": {
+        "deadline_flag_mismatch": [],
+        "missing": [],
+        "new_failure": [],
+        "timestamps_changed": [],
+        "truth_lost": []
+      },
+      "evidence_sha256": {
+        "pending-frozen.json": "8885e5be13969e19f2c227c6a8ed99fc75098e5512dc3c2d361be6db98486406",
+        "pending-followup-latest.json": "9efd5d6830419b2b804c62e07bbee0523b65a8806acb059ea30b93d2dcb63d47",
+        "followup-first-complete.json": "0780b09093ae2732adc64ba3b4119640d188bd42379c8ecef385b8495e3a15c5"
+      }
+    },
+    {
+      "attempt": "retention-migration-20261210T193902Z",
+      "count": 876,
+      "statuses": {
+        "answered": 876
+      },
+      "deadline_results": {
+        "yes": 833,
+        "no": 43
+      },
+      "dataset_late_strata": {
+        "false": {
+          "yes": 833
+        },
+        "true": {
+          "no": 43
+        }
+      },
+      "first_observed_complete_utc": "2026-12-10T19:59:11.926246+00:00",
+      "last_answered_utc": "2026-12-10T19:58:43.793012+00:00",
+      "issues": {
+        "deadline_flag_mismatch": [],
+        "missing": [],
+        "new_failure": [],
+        "timestamps_changed": [],
+        "truth_lost": []
+      },
+      "evidence_sha256": {
+        "pending-frozen.json": "7d517b5bc264819718ef46562a4ed03aee2374da30883c5c5d52f62512c5fdb7",
+        "pending-followup-latest.json": "4ad42bea50eb2fdabea75a576b0616cb516d8258a255b181c339ad5f6ab00130",
+        "followup-first-complete.json": "ef48f7cec33f8f2218b5e8784d91b1c27ee5c9ced4e46feae21cea945f49ea43"
+      }
+    }
+  ],
+  "unique_union": {
+    "count": 2324,
+    "statuses": {
+      "answered": 2324
+    },
+    "deadline_results": {
+      "yes": 2245,
+      "no": 79
+    },
+    "dataset_late_strata": {
+      "false": {
+        "yes": 2245
+      },
+      "true": {
+        "no": 79
+      }
+    }
+  },
+  "limitations": [
+    "Overlapping cohort counts must not be added as distinct complaints.",
+    "Observed late outcomes are not causal attribution to maintenance.",
+    "Dataset lateness stratification is descriptive, not a counterfactual.",
+    "No claim that these counts equal the PSD2 SLI denominator."
+  ],
+  "truth_flags_sha256": "52c4f44c0d0cc7a6220c804dcf0eaa7dd59b0fc6cf07deb408f3cbdeb277904a"
+}

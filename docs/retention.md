@@ -148,3 +148,34 @@ this initial check is not a claim of no customer impact. The earlier
 attempts' cohorts overlap, so their counts must not be added as distinct
 complaints. See the [reviewed activation receipt](exercises/evidence/2026-12-10-retention-activation.json)
 and the [fresh telemetry check](exercises/evidence/2026-12-10-retention-telemetry.json).
+
+The selected post-maintenance complaint later answered at **20:49:16.517
+CET**, within its original deadline. The independent capture at
+20:49:24.704 found eleven connected Tempo spans including the answer,
+linked logs for all four stages, and both LLM spans in Phoenix. This is
+one verified lifecycle, not coverage of every complaint. This later check
+ran while the separate credit lab was active; it is distinct from the
+frozen light-workload snapshot. [Reviewed answer receipt](exercises/evidence/2026-12-10-retention-answer.json).
+
+## Maintenance cohort follow-up completed
+
+All three captured cohorts were followed to an answer without changing
+receipt or deadline timestamps. They overlap; their union contains **2,324
+distinct complaints**, all answered: **2,245 within deadline and 79 late**.
+No missing record, lost truth metadata, new failed state or inconsistent
+deadline flag was found in the captured cohorts.
+
+| Maintenance attempt | Pending cohort | Within deadline | Late | First observed fully answered, CET |
+|---|---:|---:|---:|---|
+| First, restored original stores | 871 | 824 | 47 | 20:48:07.209 |
+| Second, restored original stores | 868 | 819 | 49 | 20:54:39.913 |
+| Third, retention activated | 876 | 833 | 43 | 20:59:11.926 |
+
+All 79 late complaints in the distinct union carried the dataset's
+pre-existing `late=true` flag; all 2,245 with `late=false` answered within
+their deadlines. This is a descriptive observation, not a counterfactual
+proof that maintenance had no effect. These cohorts cover work pending
+at the frozen checkpoints, not every platform receipt or the PSD2 SLI
+denominator. The last answer in the final cohort occurred at 20:58:43.793
+CET; 20:59:11.926 is the observation time, not the exact recovery time.
+[Reviewed cohort counts, checks and raw-file hashes](exercises/evidence/2026-12-10-retention-cohorts.json).
