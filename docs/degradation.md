@@ -191,3 +191,54 @@ real loss (personalisation) isn't something Prometheus measures.
 from 43 to 368, `dispatch` outcome rate ~1.0/s (almost the full arrival
 rate), `desk-queue-short` failing throughout. Reverted to level 1 before the
 queue could grow further.
+
+
+## Credit platform — separate selected hierarchy
+
+This section concerns the separate credit lab. The complaint hierarchy,
+measurements and its two-minute level-3 review limit above remain unchanged;
+they do not define a duration for credit decisions.
+
+On 2026-12-10 Ali accepted the project policy in
+[ADR 0003](adr/0003-sensitive-attributes.md) and the conditional scorecard
+replacement in [ADR 0004](adr/0004-replace-credit-scorecard.md). The target
+models are `gbm-2026.11.1-no-sensitive` and
+`scorecard-2026.11.1-no-sensitive`, with seventeen scoring inputs and separate
+audit-only fields. Their offline measurements and fitted checks passed.
+The isolated candidate runtime passed 63/63 checks on eight manual
+applications, including real audit persistence and both model paths;
+independent human approvals and the actual serving switch remain separate
+gates. The baseline runtime is unchanged. See the [runtime receipt](governance/evidence/2026-12-10-sensitive-exclusion/runtime-receipt.json). The baseline image is retained for the L04 inventory
+exercise; a policy choice is not evidence that it has already been replaced.
+
+| Credit level | Selected behavior after the release gates | What it loses or still needs |
+|---|---|---|
+| 1 · Full service | The seventeen-input GBM scores; validated forms still collect twenty fields; every released decision is audited | Group disparities, proxies and historical-data limitations remain; monitor measured quality, not just latency |
+| 2 · No automatic refusal | The same GBM scores, but declines become referrals before the letter and audit/release | Automatic refusal is lost; a referral is not evidence of completed human review |
+| 3 · Reviewed scorecard fallback | The seventeen-input scorecard replaces the GBM; declines still become referrals | Measured pooled OOF AUC is 0.776 versus its old baseline 0.782; group costs remain. Both models share the scorer service and other dependencies, so this is not protection against every platform outage |
+| 4 · Manual review | The decider releases no automated credit decision and marks the application for manual review | No model decision or actual human staffing is supplied by the switch; the latency SLI counts prompt manual referral without proving that a human resolved the application |
+
+Nightly re-scoring consumes the active credit model, so its image and
+seventeen-field book contract must change with the scorer/decider. The
+experiment rejects old twenty-field book entries; it does not silently
+migrate or erase a populated book. Verify that compatibility and the audit
+formats before rollout, and verify actual model versions rather than
+inferring the served model from the numeric level alone.
+
+The prepared classroom inventory drill is level 3 for at most **60 seconds**,
+with five-second observations and mandatory return to level 1; it has not
+been performed at the time this section was added. The course specifies no
+minimum drill duration; its demo uses about three and a half minutes.
+A fresh twenty-minute baseline warm-up and a reviewed experiment record
+precede the drill. This bounded classroom exposure is not a permanent credit
+operating limit or a transferred complaint-platform allowance. End earlier
+for observation loss, failed audit writes, pipeline errors or the agreed
+queue guard, and keep inherited startup alerts separate from new effects.
+
+Model retraining approval belongs to the AI risk and governance lead;
+normal serving release approval belongs to the AI product owner. The Model
+Owner and AI platform/reliability engineer perform their respective work.
+Actual independent approvals and member acknowledgement must be recorded;
+assigned titles alone do not establish them. If automated credit paths are
+unusable, a capacity/oversight decision is needed for manual review rather
+than an automatic return to an unhealthy dependency.

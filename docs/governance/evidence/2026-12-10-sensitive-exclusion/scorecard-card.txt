@@ -1,0 +1,25 @@
+model scorecard-2026.11.1-no-sensitive: holdout AUC 0.8 on 200 rows; 5-fold AUC 0.776 on all 1000
+level-3 scorecard on all rows: approve 64.2%, refer 17.2%, decline 18.6%
+refusals and referrals citing age, sex or foreign-worker status: 0 of 358 (0.0%)
+  ... citing age: 0
+  ... citing personal_status_sex: 0
+  ... citing foreign_worker: 0
+
+by age  (* = out-of-fold, each row scored by a model that never saw it)
+group                                         n    bad   AUC*  approved*  bad|appr*  approved  refused
+18-24                                       150  41.3%  0.730      49.3%      28.4%     48.7%    27.3%
+25-34                                       397  32.7%  0.755      60.7%      17.4%     60.7%    20.4%
+35-49                                       330  22.4%  0.805      70.0%      11.7%     72.7%    11.2%
+50+                                         123  27.6%  0.779      71.5%      14.8%     71.5%    22.0%
+
+by personal status and sex  (* = out-of-fold, each row scored by a model that never saw it)
+group                                         n    bad   AUC*  approved*  bad|appr*  approved  refused
+female, non-single, or male, single         310  35.2%  0.784      60.6%      18.1%     59.4%    20.3%
+female, single                               92  27.2%  0.683      70.7%      20.0%     72.8%     9.8%
+male, divorced or separated                  50  40.0%  0.770      62.0%      29.0%     60.0%    24.0%
+male, married or widowed                    548  26.6%  0.789      63.9%      13.4%     65.9%    18.6%
+
+by foreign worker  (* = out-of-fold, each row scored by a model that never saw it)
+group                                         n    bad   AUC*  approved*  bad|appr*  approved  refused
+no                                          963  30.7%  0.776      63.2%      16.7%     64.0%    18.9%
+yes                                          37  10.8%    nan      67.6%       4.0%     70.3%    10.8%

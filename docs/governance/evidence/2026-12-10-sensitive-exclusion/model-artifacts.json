@@ -1,0 +1,69 @@
+{
+  "models": {
+    "gbm": {
+      "version": "gbm-2026.11.1-no-sensitive",
+      "holdout_auc": 0.808,
+      "train_rows": 800,
+      "test_rows": 200,
+      "model_features": [
+        "status",
+        "duration",
+        "credit_history",
+        "purpose",
+        "amount",
+        "savings",
+        "employment_duration",
+        "installment_rate",
+        "other_debtors",
+        "present_residence",
+        "property",
+        "other_installment_plans",
+        "housing",
+        "number_credits",
+        "job",
+        "people_liable",
+        "telephone"
+      ],
+      "audit_only_features": [
+        "age",
+        "personal_status_sex",
+        "foreign_worker"
+      ]
+    },
+    "scorecard": {
+      "version": "scorecard-2026.11.1-no-sensitive",
+      "holdout_auc": 0.8,
+      "train_rows": 800,
+      "test_rows": 200,
+      "model_features": [
+        "status",
+        "duration",
+        "credit_history",
+        "purpose",
+        "amount",
+        "savings",
+        "employment_duration",
+        "installment_rate",
+        "other_debtors",
+        "present_residence",
+        "property",
+        "other_installment_plans",
+        "housing",
+        "number_credits",
+        "job",
+        "people_liable",
+        "telephone"
+      ],
+      "audit_only_features": [
+        "age",
+        "personal_status_sex",
+        "foreign_worker"
+      ]
+    }
+  },
+  "sha256": {
+    "gbm.joblib": "0ea4ab7d61b5992c382fa8f2c464ba8850dbd4ab02e8afa294ead207117e42b3",
+    "models.json": "f362e416f2a36b89e11eca25205d9c10b79576ee68dcd51d29e7174c98210ff5",
+    "scorecard.joblib": "818d8894d9395841accd7f61c97b16d574f336f111321691b00fb9f572d75f0d"
+  }
+}
