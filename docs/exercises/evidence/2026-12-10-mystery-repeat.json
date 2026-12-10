@@ -1,0 +1,173 @@
+{
+  "any_guard_reason": false,
+  "degradation_level_after_off": 1,
+  "diagnosis_frozen": {
+    "frozen_at_utc": "2026-12-10T18:43:09.107720+00:00",
+    "latest_metric_file": "snapshot-184235Z.json",
+    "latest_route_file": "followup-routes-settled-184300Z.json",
+    "no_reveal_read": true,
+    "report": "diagnosis-before-reveal.md",
+    "reveal_not_before_utc": "2026-12-10T18:44:52.916000+00:00",
+    "sha256": "7738382f038661d4ce40462442ddf99d15bc6422e840cec2a7ed74d48252ef15"
+  },
+  "diagnostic_duration_seconds_monotonic": 1800.0082599999732,
+  "diagnostics_finished": {
+    "cet": "2026-12-10T19:44:52.930948+01:00",
+    "epoch": 1796928292.930948,
+    "utc": "2026-12-10T18:44:52.930948+00:00"
+  },
+  "diagnostics_started": {
+    "cet": "2026-12-10T19:14:52.916151+01:00",
+    "epoch": 1796926492.916151,
+    "utc": "2026-12-10T18:14:52.916151+00:00"
+  },
+  "first_alert_observations": [
+    {
+      "alert": "SLOBurn1x",
+      "first_observed_cet": "2026-12-10T19:14:52.922022+01:00",
+      "first_observed_utc": "2026-12-10T18:14:52.922022+00:00",
+      "present_at_baseline": true,
+      "slo": "valid-triage"
+    },
+    {
+      "alert": "SLOBurn1x",
+      "first_observed_cet": "2026-12-10T19:18:22.934450+01:00",
+      "first_observed_utc": "2026-12-10T18:18:22.934450+00:00",
+      "present_at_baseline": false,
+      "slo": "drafts-fast"
+    },
+    {
+      "alert": "SLOBurn1x",
+      "first_observed_cet": "2026-12-10T19:19:52.936642+01:00",
+      "first_observed_utc": "2026-12-10T18:19:52.936642+00:00",
+      "present_at_baseline": false,
+      "slo": "triaged-in-time"
+    },
+    {
+      "alert": "SLOBurn6x",
+      "first_observed_cet": "2026-12-10T19:26:07.931233+01:00",
+      "first_observed_utc": "2026-12-10T18:26:07.931233+00:00",
+      "present_at_baseline": false,
+      "slo": "triaged-in-time"
+    },
+    {
+      "alert": "SLOBurn6x",
+      "first_observed_cet": "2026-12-10T19:28:07.935722+01:00",
+      "first_observed_utc": "2026-12-10T18:28:07.935722+00:00",
+      "present_at_baseline": false,
+      "slo": "drafts-fast"
+    },
+    {
+      "alert": "SLOBurn14_4x",
+      "first_observed_cet": "2026-12-10T19:30:52.942206+01:00",
+      "first_observed_utc": "2026-12-10T18:30:52.942206+00:00",
+      "present_at_baseline": false,
+      "slo": "triaged-in-time"
+    },
+    {
+      "alert": "SLOBurn14_4x",
+      "first_observed_cet": "2026-12-10T19:41:22.938215+01:00",
+      "first_observed_utc": "2026-12-10T18:41:22.938215+00:00",
+      "present_at_baseline": false,
+      "slo": "drafts-fast"
+    }
+  ],
+  "first_sample_utc": "2026-12-10T18:14:52.922022+00:00",
+  "full_window_completed": true,
+  "interpretation_limits": [
+    "Diagnostic clock started before scheduled hidden fault onset; thirty-minute observation is not thirty-minute fault exposure.",
+    "A last sample at 29m55s is part of the five-second schedule; the runner waited until30m before reveal.",
+    "Five-second samples cannot prove absence of all brief excursions.",
+    "SLI ratios compare asynchronous events and are not counts of the received cohort exceeding60s.",
+    "Prior invalid attempts and valid-triage ticket were inherited history.",
+    "Queue empty or a cleared alert does not establish that all complaints were answered.",
+    "No paired student participation or secondary acknowledgement is claimed."
+  ],
+  "invalid_attempt_counter": {
+    "baseline": 107,
+    "delta": 0,
+    "last": 107
+  },
+  "last_sample_utc": "2026-12-10T18:44:47.948971+00:00",
+  "max_between_sample_starts_seconds": 5.009781122207642,
+  "observed_queue_peaks": {
+    "desk_queue": 0.0,
+    "triage_queue": 612.0
+  },
+  "off_verified": true,
+  "off_verified_utc": "2026-12-10T18:44:53.544802+00:00",
+  "reveal_output": "  llm-slow + trace-context-lost, started at 18:16:11 UTC\n    llm-slow: the LLM provider answers eight times slower\n    trace-context-lost: I3: a gateway release stops passing the trace context to the triage queue\n",
+  "reveal_requested_utc": "2026-12-10T18:44:52.933309+00:00",
+  "revealed_onset_utc": "2026-12-10T18:16:11Z",
+  "revealed_scenario": "llm-slow + trace-context-lost",
+  "sample_count": 360,
+  "sample_period_seconds": 5,
+  "scope": "Reviewed aggregate receipt of completed diagnostic repeat; final receipt-cohort recovery tracked separately",
+  "sli_5m_percent": {
+    "answered-in-time": {
+      "first": 99.00990099009901,
+      "last": 98.70550161812298,
+      "max": 99.68944099378882,
+      "min": 96.5986394557823
+    },
+    "desk-queue-short": {
+      "first": 100.0,
+      "last": 100.0,
+      "max": 100.0,
+      "min": 100.0
+    },
+    "drafts-fast": {
+      "first": 100.0,
+      "last": 55.94989561586638,
+      "max": 100.0,
+      "min": 55.94989561586638
+    },
+    "gateway-available": {
+      "first": 100.0,
+      "last": 100.0,
+      "max": 100.0,
+      "min": 100.0
+    },
+    "reached-a-team": {
+      "first": 100.0,
+      "last": 100.0,
+      "max": 100.0,
+      "min": 100.0
+    },
+    "report-on-time": {
+      "first": 100.0,
+      "last": 100.0,
+      "max": 100.0,
+      "min": 100.0
+    },
+    "routed-right": {
+      "first": 98.28178694158075,
+      "last": 98.52322176918946,
+      "max": 98.95616220230431,
+      "min": 97.21035716883684
+    },
+    "triaged-in-time": {
+      "first": 100.0,
+      "last": 0.0,
+      "max": 100.0,
+      "min": 0.0
+    },
+    "valid-triage": {
+      "first": 98.1450252951096,
+      "last": 100.0,
+      "max": 100.0,
+      "min": 98.1450252951096
+    }
+  },
+  "source_directory": "rehearsal-evidence/l02-upgrade/exercise1-mystery/repeat-20261210T181451Z",
+  "source_sha256": {
+    "baseline.json": "9c8301a18b82ef32d8e654deb66932fe0a534133785c69396a23a6a82ffac356",
+    "failed-baseline.json": "a2e54d365b502deacce749daf01a6d747476ac2ad6154b566562980f1658bf01",
+    "independent-pr-review/diagnosis-before-reveal.md": "7738382f038661d4ce40462442ddf99d15bc6422e840cec2a7ed74d48252ef15",
+    "independent-pr-review/diagnosis-freeze-receipt.json": "f18caefebbd65a6256c9819e8487b9ae5aaf24866ab6789c7cb4168236e51d16",
+    "off-verified.json": "904b14171cb09f0d3d71d76009457def61bba8fc99d0522eb321ebbd19a198d2",
+    "result.json": "b6c19bbd4bbf00fc4c8c38c5a47648148d8c6b83342e839a2e32b521f6eb396a",
+    "reveal.json": "9baba457fbfb2a3526cff2cc575f1c32ab482cb5868996e60290dbca28e5f95b",
+    "samples.jsonl": "bef49edebfb9927f403155084815d0516ed93d9ae58adc6087fd6966f39f565a"
+  }
+}

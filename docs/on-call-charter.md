@@ -10,6 +10,12 @@ scenario's operations lead, represented by the group in the lab, owns
 staffing and capacity decisions; the response cannot assume extra people
 are available just because the queue is growing.
 
+For the L02 lab, the same scope also covers `collector`, `tempo`, `loki`
+and `phoenix`, bringing the isolated stack to thirteen services. A healthy
+application with missing traces or logs still needs observability diagnosis;
+check collection and storage before interpreting absent telemetry as no
+incident. The original L01 stack remains separate.
+
 The company scenario proposes 24/7 operational coverage. Its complaint
 deadlines are counted in business days; this coverage choice does not make
 the legal clock a continuous wall-clock timer.

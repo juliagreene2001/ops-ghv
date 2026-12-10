@@ -115,8 +115,8 @@
     "Same trace ID does not prove complete workflow; split IDs indicate context discontinuity separately from retention",
     "Logs and span latency attributes round to milliseconds; boundary cases near 30 seconds can disagree",
     "Receipt lookup has finite lookback; older or unavailable receipt logs leave continuity unknown",
-    "This run does not verify the effective sampler/content environment, other exporters, or future retention",
-    "Repeat this collector for the same fixed window after more ingestion grace; compare denominators and missing/partial traces"
+    "The trace-collection script alone does not verify effective sampler/content environment, other exporters, or future retention. Separate selected runtime observations are included in this receipt.",
+    "This receipt includes two collections of the same fixed window after more ingestion grace; category counts and fixed-time metrics matched."
   ],
   "llm_content_attribute_counts_in_retrieved_traces": {
     "llm_spans": 1109,
