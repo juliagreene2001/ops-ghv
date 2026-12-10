@@ -122,15 +122,26 @@ themselves.
 
 ## Degradation
 
-Level 3 as soon as confirmed and expected to last past a few minutes — level
-2 still calls the same LLM and would keep failing. Primary on-call decides
-alone (group review required past 4 hours, 12-hour hard cap per
-`docs/degradation.md`). Per `docs/on-call-charter.md`, spending >20% of the
-30-day `triaged-in-time` error budget — or any missed PSD2 deadline —
-triggers a post-mortem regardless (how long `llm-overloaded` takes to spend
-20% of the 30-day budget was not measured in the 2.5-minute 2026-12-09 run
-and remains explicitly unmeasured). Hold level 3 until the provider is
-confirmed healthy, then return to level 1.
+Use level 3 for a confirmed provider availability failure that cannot
+promptly be rolled back; level 2 still calls the same LLM for triage.
+Primary on-call decides within [the degradation policy](../degradation.md).
+The initial lab limit is **2 real minutes**, with earlier intervention for
+budget, queue, deadline or telemetry risk. It ends a planned drill's
+exposure; during an unresolved outage it requires immediate secondary
+review, not automatic restoration of the broken provider. Any continuation
+follows the policy's group authorization and recorded next-review rule.
+
+Watch new failed work, delayed sendbacks, desk growth and the original
+deadlines of affected complaints. A green `reached-a-team` result under
+rules does not prove correct routing, and the business outcome arrives
+later. Follow the [read-only checks](../fallback-checks.md), and track
+existing `triage_failed` IDs separately: switching levels does not recover
+them. Return to level 1 only after provider health is verified.
+
+Spending >20% of any SLO's budget, or a platform-caused missed legal
+deadline, triggers a post-mortem under [the charter](../on-call-charter.md).
+Twenty percent is not permission to continue the fallback. Time to consume
+that share was not measured in the 2026-12-09 rehearsal and remains unknown.
 
 ## Last rehearsed
 
