@@ -32,7 +32,7 @@ Access and storage duration are separate criteria. Loopback access limits networ
 
 ## Decision
 
-Keep all locally generated complaint traces, with the full LLM inputs and outputs for **both triage and drafting**, using the default collector pipeline rather than the tail-sampling configuration. Keep the LLM stand-in and the attended lab interfaces local; complete the measurements and group review before accepting this ADR.
+Keep all locally generated complaint traces, with the full LLM inputs and outputs for **both triage and drafting**, using the default collector pipeline rather than the tail-sampling configuration. Ali approved 24-hour local raw trace/log retention, seven days for raw diagnostic exports, and keeping reviewed hand-in evidence. Keep the LLM stand-in and attended interfaces local; complete activation, measurements and group review before accepting this ADR.
 
 ### Configuration and access boundary
 
@@ -42,17 +42,19 @@ Keep all locally generated complaint traces, with the full LLM inputs and output
 - Intended readers are the lab operator and group members participating in the exercise or review. Actual controls are weaker than individual accounts: Grafana permits anonymous Admin access, Phoenix authentication is disabled, and local processes or people with access to the machine can reach the interfaces. Do not describe this as role-based access control or production-ready access management.
 - Phoenix usage telemetry is disabled in Compose. No hosted model is selected. If the deployment or model changes, review the data destinations and access boundary again.
 
-### Configured storage duration and unresolved limits
+### Approved storage duration and enforcement status
 
-| Store | What this repository configures | Limit of that statement |
+| Store | Policy and prepared enforcement | Limit of that statement |
 |---|---|---|
 | Tempo | `block_retention: 24h`; named `tempo-data` volume | A configured trace retention period, not proof of exact deletion timing or of deletion from exports/backups. |
 | Prometheus | `--storage.tsdb.retention.time=7d`; named `prometheus-data` volume | Applies to metrics, not logs or LLM content in other stores. |
-| Loki | Image's local configuration; no explicit TTL or persistent volume declared in Compose | No group-approved deletion period or guaranteed persistence across recreation has been established. |
-| Phoenix | No explicit TTL or persistent volume declared in Compose | Do not claim permanent storage, a 24-hour limit, or guaranteed persistence across recreation. |
-| Exported evidence and container logs | No retention rule established here | Store only the evidence needed for review; agree its owner and deletion process separately. |
+| Loki | 24h retention with Compactor and filesystem storage; proposal staged externally while the exercise runs | Not activated. Chunk removal follows retention scans and a configured 2h delay after marking; lookback limits are not physical erasure. |
+| Phoenix | One-day Default policy with hourly UTC sweeps, applied through a preview-first helper | Not activated. In pinned 21.1.0, the environment variable alone does not update an existing policy or change its weekly schedule. Hourly sweep delay, SQL storage remnants and backups remain limitations. |
+| Raw diagnostic exports | Seven-day cleanup of a marked, dedicated lab `raw/` directory; preview first, explicit apply | Existing mixed-directory exports are excluded until inventoried. File mtime determines eligibility; no scheduler or secure erasure is claimed. |
+| Reviewed hand-in evidence | Retained outside the raw-export cleanup root | Review/minimise content before retaining it. |
+| Container stdout/stderr logs | Keep logging enabled for diagnosis and the planned measurement | Docker's standard drivers have size/count rotation, not an age TTL. The 24h policy is not yet enforced for these copies. |
 
-The group still needs to choose and enforce a bounded retention/deletion policy for Loki, Phoenix and exported evidence. Container shutdown is not evidence that every copy was deleted. These unresolved limits are reasons for keeping this ADR proposed.
+The durations are now selected. [The retention procedure](../retention.md) records exact-version sources, the prepared config/helper changes, their later activation and the Docker-log limitation. Runtime config proposals remain outside the repository so the active incident's rollback configuration is unchanged. Planned Loki/Phoenix volumes do not migrate current ephemeral data automatically. Container shutdown is not evidence that every copy was deleted; activation and deletion verification remain pending.
 
 ## Consequences
 

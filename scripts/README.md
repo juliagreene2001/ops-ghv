@@ -173,3 +173,14 @@ timestamps and exact expiry preservation, write-free previews/rejections,
 manifest selection and integrity checks, baseline/capture privacy and file
 handling, and unresolved/late status semantics. This is isolated verification,
 not evidence of successful processing in the running lab.
+
+## Retention helpers
+
+`phoenix_retention.py` previews the local lab's policy, then changes it only with
+`--apply` and the reviewed plan ID. `cleanup_raw_exports.py` previews seven-day
+cleanup in a marked, dedicated raw-export root; apply requires its unchanged
+plan ID. Neither helper is a background scheduler. See
+[the retention procedure](../docs/retention.md) for scope, activation timing,
+physical-deletion limits and the unresolved Docker stdout age limit.
+
+Their isolated standard-library tests are `python3 tests/test_retention_helpers.py`.
