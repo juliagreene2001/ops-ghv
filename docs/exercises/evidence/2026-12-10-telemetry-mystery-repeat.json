@@ -1,0 +1,252 @@
+{
+  "categories": {
+    "slow_routing": {
+      "complaints_with_all_event_traces_404": 0,
+      "complaints_with_all_logged_event_trace_ids_present": 1020,
+      "complaints_with_category_span_verified": 1020,
+      "complaints_with_trace_present": 1020,
+      "complaints_with_unknown_presence": 0,
+      "logged_events": 1020,
+      "observed_retention_lower_bound_percent": 100.0,
+      "observed_retention_upper_bound_percent": 100.0,
+      "observed_unique_complaints": 1020,
+      "receipt_context_counts": {
+        "split": 1020
+      },
+      "zero_denominator_interpretation": null
+    },
+    "template_draft": {
+      "complaints_with_all_event_traces_404": 0,
+      "complaints_with_all_logged_event_trace_ids_present": 78,
+      "complaints_with_category_span_verified": 78,
+      "complaints_with_trace_present": 78,
+      "complaints_with_unknown_presence": 0,
+      "logged_events": 78,
+      "observed_retention_lower_bound_percent": 100.0,
+      "observed_retention_upper_bound_percent": 100.0,
+      "observed_unique_complaints": 78,
+      "receipt_context_counts": {
+        "same_trace_id": 11,
+        "split": 67
+      },
+      "zero_denominator_interpretation": null
+    },
+    "triage_failed": {
+      "complaints_with_all_event_traces_404": 0,
+      "complaints_with_all_logged_event_trace_ids_present": 0,
+      "complaints_with_category_span_verified": 0,
+      "complaints_with_trace_present": 0,
+      "complaints_with_unknown_presence": 0,
+      "logged_events": 0,
+      "observed_retention_lower_bound_percent": null,
+      "observed_retention_upper_bound_percent": null,
+      "observed_unique_complaints": 0,
+      "receipt_context_counts": {},
+      "zero_denominator_interpretation": "N/A, not 100%; no eligible observed event"
+    }
+  },
+  "collections": [
+    {
+      "finished_utc": "2026-12-10T18:33:41.186526Z",
+      "grace_elapsed_seconds": 206.763,
+      "quality_findings": [],
+      "started_utc": "2026-12-10T18:33:19.678654Z"
+    },
+    {
+      "finished_utc": "2026-12-10T18:35:47.337228Z",
+      "grace_elapsed_seconds": 333.274,
+      "quality_findings": [],
+      "started_utc": "2026-12-10T18:35:26.190039Z"
+    }
+  ],
+  "content_count_limit": "Output attribute absence can accompany a failed call; no claim that a response existed for every LLM span. Counts do not reproduce the content.",
+  "declared_plan": {
+    "baseline": "Fresh mysteryrepeat; prior valid-triage ticket and107invalidattempts preserved. Hypothesis diagnosis not revealed.",
+    "collection_not_before": "2026-12-10T18:32:52.916Z",
+    "definitions": {
+      "failed": "Unique complaint IDs with triage failed log in fixed window",
+      "slow_routing": "Unique complaint IDs with complaint routed log latency>30s in fixed window"
+    },
+    "denominator": "Container stdout logs independent of Tempo export. Outcomes in window, not arrival cohort.",
+    "end": "2026-12-10T18:29:52.916Z",
+    "note": "Additional read-only observation of the scheduledexercise; no newfault or timingextension.",
+    "recorded_utc": "2026-12-10T18:17:07.129994+00:00",
+    "repeat_collection_not_before": "2026-12-10T18:34:52.916Z",
+    "runtime": "ops-ghv-l02-upgrade, stub, fulltrace+content, no retention activation during window",
+    "seconds": 900,
+    "start": "2026-12-10T18:14:52.916Z",
+    "zero_denominator": "N/A, never100%"
+  },
+  "definitions": {
+    "continuity": "Category event trace ID compared with receipt log for same complaint ID; split is not sampling loss",
+    "failure": "terminal triage failed log; template drafts scored separately",
+    "population": "Unique complaint IDs with category event logged in [start,end); stdout logs independent of sampling; not arrival cohort",
+    "retention": "At least one nonempty Tempo response for a category event's logged trace ID; not proof of complete end-to-end trace",
+    "slow": "completed routing latency >30 seconds, distinct from 60-second routing SLO"
+  },
+  "duration_seconds": 900,
+  "evidence_sha256": {
+    "measure_telemetry.py": "92766141b4ad56aa8c7cbcdb1a8b07cb92cde665438d04a6bdb43c8c5c2bf5cf",
+    "mystery-repeat-plan.json": "6ff40e1ad4c51e21125bdddcfe5b60c9257ed2230472a8c6667a0f6dd59d94ff",
+    "repeat-runtime-settings-1828.json": "bd136f829b2cf82485a3e10ff61d839fb205184ca5734c485c472a69f43aac56",
+    "repeat-runtime-settings-root-collector.json": "5de83e93756767f2a2e4b345f37773ec73e4f25b203481b0608715331d3e0334",
+    "repeat-window-grace180/complaint-retention.json": "30dcf2e887a86b0c6861f22529598a3b71042bd4eb83bacbefb7dae44b2f1094",
+    "repeat-window-grace180/log-collection.json": "83537e7791daafeefa912bcc47c24c893df7207f75e0b959328bba674153d54f",
+    "repeat-window-grace180/observed-events.jsonl": "b59cddb7e56fd89ca750036679fc4cba7813b01070b79148d862a36b29748ac1",
+    "repeat-window-grace180/prometheus-queries.json": "27fb22453054e717f5f9ad7d27466545383fe34c16bb014a7edd3b1af533e3ef",
+    "repeat-window-grace180/summary.json": "f7fc374b4afec13f9e46427ab8be8012e432dba0408d737ea377469b676f09d5",
+    "repeat-window-grace180/trace-probes.json": "9cab440e471583f6a75c923d1a79d872ad2f86fbec71a3271abdd57db0fce41a",
+    "repeat-window-grace300/complaint-retention.json": "30dcf2e887a86b0c6861f22529598a3b71042bd4eb83bacbefb7dae44b2f1094",
+    "repeat-window-grace300/log-collection.json": "83537e7791daafeefa912bcc47c24c893df7207f75e0b959328bba674153d54f",
+    "repeat-window-grace300/observed-events.jsonl": "b59cddb7e56fd89ca750036679fc4cba7813b01070b79148d862a36b29748ac1",
+    "repeat-window-grace300/prometheus-queries.json": "e72fd5eea43252b734beaec78b67c6122f7c7de7894ba32f2905627b8e6237bb",
+    "repeat-window-grace300/summary.json": "73fee2a59da5de2146447aa3675a466c0873e66bee385fabbb77e549f947fa82",
+    "repeat-window-grace300/trace-probes.json": "cff6b16135707e73db5bb949ad8de33a830bb55015b86d3679ac7bf73d4c0cb1"
+  },
+  "external_evidence_directory": "rehearsal-evidence/l02-upgrade/telemetry-measurement",
+  "intake_GB_per_day": 1.9872134184875152,
+  "intake_GiB_per_day": 1.850736717216219,
+  "intake_meaning": "Tempo distributor received bytes at the observed 15-minute pace projected over 86400 seconds; not actual daily disk use or exporter-sum volume",
+  "limitations": [
+    "Container recreation/log rotation may remove eligible stdout; missing IDs cannot be recovered from counters",
+    "Events ending after the fixed window are excluded; unfinished work has no qualifying outcome yet",
+    "Template drafts include intentional fallback levels as well as LLM failures; do not call every template an LLM failure",
+    "404 means not observed at query time; it does not identify sampling, ingestion failure, or expiry as the cause",
+    "Same trace ID does not prove complete workflow; split IDs indicate context discontinuity separately from retention",
+    "Logs and span latency attributes round to milliseconds; boundary cases near 30 seconds can disagree",
+    "Receipt lookup has finite lookback; older or unavailable receipt logs leave continuity unknown",
+    "This run does not verify the effective sampler/content environment, other exporters, or future retention",
+    "Repeat this collector for the same fixed window after more ingestion grace; compare denominators and missing/partial traces"
+  ],
+  "llm_content_attribute_counts_in_retrieved_traces": {
+    "llm_spans": 1109,
+    "with_input_attribute": 1109,
+    "with_output_attribute": 1031
+  },
+  "metrics": {
+    "collector_up_min": 1.0,
+    "failed_triage_events_estimate": null,
+    "slow_routing_events_estimate": 1018.6512507723403,
+    "tempo_counter_resets": 0.0,
+    "tempo_intake_bytes_per_day": 1987213418.4875152,
+    "tempo_intake_bytes_window_estimate": 20700139.775911618,
+    "tempo_up_min": 1.0,
+    "tempo_up_samples": 180.0
+  },
+  "prometheus_queries_at_window_end": {
+    "collector_up_min": "min(min_over_time(up{job=\"collector\"}[900s]))",
+    "failed_triage_events_estimate": "sum(increase(triage_outcomes_total{outcome=\"failed\"}[900s]))",
+    "slow_routing_events_estimate": "sum(increase(complaint_triage_seconds_count[900s])) - sum(increase(complaint_triage_seconds_bucket{le=\"30.0\"}[900s]))",
+    "tempo_counter_resets": "sum(resets(tempo_distributor_bytes_received_total{job=\"tempo\",instance=\"tempo:3200\"}[900s]))",
+    "tempo_intake_bytes_per_day": "sum(rate(tempo_distributor_bytes_received_total{job=\"tempo\",instance=\"tempo:3200\"}[900s])) * 86400",
+    "tempo_intake_bytes_window_estimate": "sum(increase(tempo_distributor_bytes_received_total{job=\"tempo\",instance=\"tempo:3200\"}[900s]))",
+    "tempo_up_min": "min(min_over_time(up{job=\"tempo\",instance=\"tempo:3200\"}[900s]))",
+    "tempo_up_samples": "min(count_over_time(up{job=\"tempo\",instance=\"tempo:3200\"}[900s]))"
+  },
+  "runtime_settings_observations": [
+    {
+      "observed_utc": "2026-12-10T18:27:26.890650+00:00",
+      "services": [
+        {
+          "created": "2026-12-10T17:24:16.37846575Z",
+          "image_id": "sha256:7f565954165d93c6047b7c5e76048971b0e542afee2baf0ec9cdd98302aa38a7",
+          "running": true,
+          "selected_environment": {
+            "COLLECTOR_CONFIG": "config.yaml",
+            "LLM_MODE": "stub",
+            "OPENINFERENCE_HIDE_INPUTS": "false",
+            "OPENINFERENCE_HIDE_OUTPUTS": "false",
+            "OTEL_TRACES_SAMPLER": "parentbased_always_on",
+            "OTEL_TRACES_SAMPLER_ARG": "1.0"
+          },
+          "service": "triage",
+          "started_at": "2026-12-10T17:24:27.645814006Z"
+        },
+        {
+          "created": "2026-12-10T17:24:16.305841917Z",
+          "image_id": "sha256:7f565954165d93c6047b7c5e76048971b0e542afee2baf0ec9cdd98302aa38a7",
+          "running": true,
+          "selected_environment": {
+            "COLLECTOR_CONFIG": "config.yaml",
+            "LLM_MODE": "stub",
+            "OPENINFERENCE_HIDE_INPUTS": "false",
+            "OPENINFERENCE_HIDE_OUTPUTS": "false",
+            "OTEL_TRACES_SAMPLER": "parentbased_always_on",
+            "OTEL_TRACES_SAMPLER_ARG": "1.0"
+          },
+          "service": "drafter",
+          "started_at": "2026-12-10T17:24:22.14619642Z"
+        },
+        {
+          "created": "2026-12-10T17:24:16.2952485Z",
+          "image_id": "sha256:19b524dc61144cb50e9dccc9469605706db48e3302ddccda404a0aaf0a99a73f",
+          "running": true,
+          "selected_environment": {},
+          "service": "collector",
+          "started_at": "2026-12-10T17:24:16.894001209Z"
+        },
+        {
+          "created": "2026-12-10T17:24:16.224852459Z",
+          "image_id": "sha256:2c83eaca29ec658a3077f34ae5de67f4793ff210d09b4c55335376d2c8a457f9",
+          "running": true,
+          "selected_environment": {},
+          "service": "tempo",
+          "started_at": "2026-12-10T17:24:16.735541376Z"
+        },
+        {
+          "created": "2026-12-10T17:24:16.305667084Z",
+          "image_id": "sha256:7f565954165d93c6047b7c5e76048971b0e542afee2baf0ec9cdd98302aa38a7",
+          "running": true,
+          "selected_environment": {
+            "OTEL_TRACES_SAMPLER": "parentbased_always_on",
+            "OTEL_TRACES_SAMPLER_ARG": "1.0"
+          },
+          "service": "gateway",
+          "started_at": "2026-12-10T17:24:22.217474295Z"
+        }
+      ]
+    },
+    {
+      "observed_utc": "2026-12-10T18:28:35.963596+00:00",
+      "services": [
+        {
+          "command": [
+            "python",
+            "-m",
+            "lab.world"
+          ],
+          "image_id": "sha256:7f565954165d93c6047b7c5e76048971b0e542afee2baf0ec9cdd98302aa38a7",
+          "running": true,
+          "selected_environment": {
+            "OTEL_TRACES_SAMPLER": "parentbased_always_on",
+            "OTEL_TRACES_SAMPLER_ARG": "1.0"
+          },
+          "service": "world",
+          "started_at": "2026-12-10T17:24:27.789572797Z"
+        },
+        {
+          "command": [
+            "--config=/etc/otelcol/config.yaml"
+          ],
+          "image_id": "sha256:19b524dc61144cb50e9dccc9469605706db48e3302ddccda404a0aaf0a99a73f",
+          "running": true,
+          "selected_environment": {},
+          "service": "collector",
+          "started_at": "2026-12-10T17:24:16.894001209Z"
+        }
+      ]
+    }
+  ],
+  "same_category_results": true,
+  "same_fixed_time_metrics": true,
+  "same_selected_stdout_events": true,
+  "scope": "Reviewed aggregate receipt; no complaint text, prompt or model reply",
+  "source_file_sha256": {
+    "collector/config.yaml": "de3f4f95b6dea6e3b79b1eb7c32b4a77bad99e7f17d73b9e02a8004d11762609",
+    "lab/telemetry.py": "4e64a7e1469960d9f4a13177ac6b7a16f3bdb7d71a5a6abb8a379e1d6da1a439",
+    "prometheus/prometheus.yml": "cc1dc840b73b9c23638772f8e6b72027fc1f2486f065cfd5f4f8247adcdf5093",
+    "tempo/tempo.yaml": "5bdbf1269b87c832792b5365dcbf3f471a8d3e68c23d963fc0af7f63f785b387"
+  },
+  "window_end_utc": "2026-12-10T18:29:52.916000Z",
+  "window_start_utc": "2026-12-10T18:14:52.916000Z"
+}
