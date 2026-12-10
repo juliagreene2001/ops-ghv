@@ -4,11 +4,13 @@
 family. The lab starts with the lecture's four: keep each one or change it,
 with a reason either way. `slo/slos.py` must say the same thing.*
 
+Decision history and alternatives: [ADR 0001](adr/0001-slo-objectives.md).
+
 ## Traffic measured on our lab
 
 ### Haj Ali's baseline measurement
 
-- Measurement date and time: 10/dec - 10:34
+- Measurement date and time: 2026-12-10, 10:34 CET (Europe/Paris).
 - Operating conditions: degradation level 1, all six fault switches OFF,  laptop and lab running continuously without sleep for approximately 25 minutes before measurement.
 
 
@@ -26,6 +28,11 @@ Prometheus queries:
 
 Each result is an average rate per second over its five-minute window.
 The deadline rate includes both met and breached payment-product deadlines.
+
+The earlier dashboard percentages cited below were recorded separately
+from this traffic sample. Their exact observation times and windows were
+not all preserved; they are contextual observations, not proof of sustained
+performance or the source of the event-budget calculation.
 
 *How many complaints, LLM attempts and deadlines per second, measured on
 which date, over how long. Every budget below is computed from these.*
@@ -164,6 +171,11 @@ Error-budget fraction:
 Projected error budget:
 2,679,837.15 × 0.04 ≈ 107,193 missed deadlines
 
+This projection assumes the sampled rate of 1.0338877909716173 eligible
+deadlines per second remains constant for 30 real days. It is an estimate
+from a five-minute rate, not a measured 30-day event count or permission
+to miss individual deadlines.
+
 
 *Pick one SLO and show the arithmetic: events in 30 days, times one minus the
 objective.*
@@ -205,3 +217,33 @@ A page calls for immediate on-call attention. A ticket calls
 for tracked investigation. These rules classify Prometheus
 alerts; notification delivery and ticket creation require
 separate integrations.
+
+## Julia's separate baseline and budget observation
+
+Measured 2026-12-09 after 20 minutes of normal operation at the default
+world rate, with no fault switches on. The original observation did not
+record an exact clock time or PromQL averaging window.
+
+| Series | Rate |
+|---|---|
+| Incoming complaints | 2.05 / s |
+| Triage attempts | 2.06 / s |
+| Payment-product deadlines reached | 0.361 / s |
+
+Julia's headline readings were triaged-in-time 99.89%, valid-triage 100%,
+reached-a-team 100%, and answered-in-time 99.69% (reported breach rate
+0.313%, with rounding). These are her dated observations, separate from
+Ali's 2026-12-10 sample.
+
+Using Julia's sampled eligible-deadline rate:
+
+```text
+Projected events = 0.361 × 86,400 × 30 = 935,712
+Projected 4% budget = 935,712 × 0.04 = 37,428.48 events
+```
+
+This projection assumes her sampled rate remains constant for 30 real
+days. The two samples produce different projected event counts; neither
+is a full 30-day observation, and their rates must not be mixed into one
+calculation. The 96% objective is an internal operational target, not a
+legal allowance to miss 4% of deadlines.

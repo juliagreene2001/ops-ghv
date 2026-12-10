@@ -191,3 +191,21 @@ Customer deadline impact remained visible after the routing alert cleared.
 An empty dispatch queue does not prove that every affected complaint
 has been answered, and later processing cannot undo a missed deadline.
 These observations do not establish attainment of the full 30-day SLO.
+
+### Earlier rehearsal by Julia — 2026-12-09
+
+Julia rehearsed `triage-v2` for 2.5 minutes at level 1 with normal traffic.
+Her recorded `reached-a-team` result fell from 100% to 85.9%; unassigned
+outcomes rose from zero to approximately 0.27/s. `routed-right` remained
+at 98.3%. These are separate observations from Ali's 2026-12-10 run above.
+
+At the lab's default clock, team pickup takes 30–120 real seconds, so
+sendbacks can occur within a 150-second rehearsal. Unmapped vocabulary
+produces unassigned complaints rather than a recognised but incorrect
+team, which explains why reached-a-team is the immediate signal here.
+
+The estimate of roughly 40 unassigned complaints comes from multiplying
+0.27/s by 150 seconds; it is not an exact Redis count. Julia did not record
+the exact unassigned count or the post-rollback sent-back counter delta.
+The level-1 rollback procedure in this runbook supersedes the earlier
+level-3 fallback proposal for this quality fault.

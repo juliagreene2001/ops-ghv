@@ -1,0 +1,5 @@
+# Isolated helper-test environment only; do not install into the lab containers.
+fakeredis[lua]==2.41.0
+lupa==2.8
+redis==8.2.0
+sortedcontainers==2.4.0
