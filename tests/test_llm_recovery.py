@@ -109,6 +109,44 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(self.values(), before)
         self.assertEqual(self.redis.pexpiretime(self.key), expiry)
 
+    def test_mystery_blocks_preview_and_apply_but_allows_read_only_status(self):
+        cases = (
+            ("scheduled", lambda r: (r.sadd("mystery:faults", "HIDDEN_SCENARIO_TEST_SENTINEL"),
+                                    r.set("mystery:at", time.time() + 120))),
+            ("active", lambda r: (r.sadd("mystery:faults", "HIDDEN_SCENARIO_TEST_SENTINEL"),
+                                 r.set("mystery:at", time.time() - 120))),
+            ("faults_only", lambda r: r.sadd("mystery:faults", "HIDDEN_SCENARIO_TEST_SENTINEL")),
+            ("time_only", lambda r: r.set("mystery:at", "")),
+            ("unexpected_type", lambda r: r.hset("mystery:faults", "hidden", "value")),
+        )
+        for name, configure in cases:
+            with self.subTest(state=name):
+                self.setUp()
+                configure(self.redis)
+                before, expiry = self.values(), self.redis.pexpiretime(self.key)
+                for apply in (False, True):
+                    result = self.replay(apply=apply)
+                    self.assertEqual(self.result(result), "mystery_present")
+                    self.assertNotIn("HIDDEN_SCENARIO", json.dumps(result))
+                    self.assertEqual(self.values(), before)
+                    self.assertEqual(self.redis.pexpiretime(self.key), expiry)
+                status = helper.inspect_status(self.redis, self.document)
+                self.assertEqual(status["counts"], {"triage_failed": 1})
+                self.assertNotIn("HIDDEN_SCENARIO", json.dumps(status))
+                self.assertEqual(self.values(), before)
+                self.assertEqual(self.redis.pexpiretime(self.key), expiry)
+
+    def test_mystery_scheduled_after_preview_blocks_apply(self):
+        self.assertEqual(self.result(self.replay(apply=False)), "eligible")
+        self.redis.sadd("mystery:faults", "HIDDEN_SCENARIO_TEST_SENTINEL")
+        self.redis.set("mystery:at", time.time() + 120)
+        before, expiry = self.values(), self.redis.pexpiretime(self.key)
+        self.assertEqual(self.result(self.replay(apply=True)), "mystery_present")
+        self.assertEqual(self.values(), before)
+        self.assertEqual(self.redis.pexpiretime(self.key), expiry)
+        self.assertFalse(self.redis.hexists(self.key, "llm_recovery_queued_at"))
+        self.assertEqual(self.redis.llen("queue:triage"), 0)
+
     def test_rejections_do_not_write(self):
         cases = [
             ("fault_active", lambda r: r.sadd("faults", "llm-overloaded")),
@@ -280,6 +318,61 @@ class RecoveryTests(unittest.TestCase):
                 self.assertFalse(output_path.exists())
                 self.assertEqual(self.values(), before)
                 self.assertEqual(self.redis.pexpiretime(self.key), expiry)
+
+    def test_mystery_blocks_baseline_and_capture_before_scan(self):
+        with tempfile.TemporaryDirectory() as folder:
+            baseline_path = Path(folder) / "baseline.json"
+            baseline_path.write_text(json.dumps({
+                "captured_at": time.time() - 600, "llm_mode": "stub", "failed": {}}))
+            output_path = Path(folder) / "output.json"
+            for offset in (-120, 120):
+                self.setUp()
+                self.redis.sadd("mystery:faults", "HIDDEN_SCENARIO_TEST_SENTINEL")
+                self.redis.set("mystery:at", time.time() + offset)
+                before, expiry = self.values(), self.redis.pexpiretime(self.key)
+                for operation in (lambda: helper.capture_baseline(self.redis, output_path),
+                                  lambda: helper.capture(self.redis, baseline_path, output_path)):
+                    with self.subTest(offset=offset), patch.object(helper, "failed_records") as scan:
+                        with self.assertRaisesRegex(ValueError, "Mystery incident state") as error:
+                            operation()
+                        scan.assert_not_called()
+                    self.assertNotIn("HIDDEN_SCENARIO", str(error.exception))
+                    self.assertFalse(output_path.exists())
+                    self.assertEqual(self.values(), before)
+                    self.assertEqual(self.redis.pexpiretime(self.key), expiry)
+
+    def test_mystery_appearing_during_scan_blocks_file_creation(self):
+        with tempfile.TemporaryDirectory() as folder:
+            baseline_path = Path(folder) / "baseline.json"
+            baseline_path.write_text(json.dumps({
+                "captured_at": time.time() - 600, "llm_mode": "stub", "failed": {}}))
+            output_path = Path(folder) / "output.json"
+            for offset in (-120, 120):
+                for command in ("baseline", "capture"):
+                    self.setUp()
+                    original_read = self.redis.hmget
+                    expiry = self.redis.pexpiretime(self.key)
+                    expected = {}
+
+                    def read_and_start_mystery(*args, **kwargs):
+                        result = original_read(*args, **kwargs)
+                        # The fixture simulates an operator changing controls mid-scan.
+                        self.redis.sadd("mystery:faults", "HIDDEN_SCENARIO_TEST_SENTINEL")
+                        self.redis.set("mystery:at", time.time() + offset)
+                        expected.update(self.values())
+                        return result
+
+                    with self.subTest(offset=offset, command=command), \
+                            patch.object(self.redis, "hmget", side_effect=read_and_start_mystery):
+                        with self.assertRaisesRegex(ValueError, "Mystery incident state") as error:
+                            if command == "baseline":
+                                helper.capture_baseline(self.redis, output_path)
+                            else:
+                                helper.capture(self.redis, baseline_path, output_path)
+                    self.assertNotIn("HIDDEN_SCENARIO", str(error.exception))
+                    self.assertFalse(output_path.exists())
+                    self.assertEqual(self.values(), expected)
+                    self.assertEqual(self.redis.pexpiretime(self.key), expiry)
 
     def test_stub_environment_guard(self):
         with patch.dict(os.environ, {}, clear=True):

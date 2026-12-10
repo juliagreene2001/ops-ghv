@@ -24,6 +24,9 @@ MIN_TTL_MS = 30 * 60 * 1000  # observation reserve, not an SLO or a safe fallbac
 # protection, not an application-level exactly-once processing guarantee.
 REPLAY_LUA = r'''
 local function keytype(key) return redis.call('TYPE', key).ok end
+-- A scheduled mystery can become active after a preview. Reject any state,
+-- including incomplete state, without reading or revealing its chosen fault.
+if redis.call('EXISTS', KEYS[5], KEYS[6]) ~= 0 then return 'mystery_present' end
 local ft = keytype(KEYS[3])
 if ft ~= 'none' and ft ~= 'set' then return 'invalid_faults_key' end
 if ft == 'set' and redis.call('SCARD', KEYS[3]) ~= 0 then return 'fault_active' end
@@ -80,6 +83,8 @@ def check_environment():
 
 
 def require_normal_controls(connection):
+    if connection.exists("mystery:faults", "mystery:at"):
+        raise ValueError("Mystery incident state is present; end it through the lab procedure before capture.")
     if connection.smembers("faults") or connection.get("degradation_level") not in (None, "1"):
         raise ValueError("All faults must be OFF and level 1 restored before capture.")
 
@@ -184,7 +189,8 @@ def replay(connection, document, complaint_id=None, batch_size=None, apply=False
     selected = 0
     for item_id, record in selected_records(document, complaint_id).items():
         outcome = connection.eval(
-            REPLAY_LUA, 4, f"complaint:{item_id}", "queue:triage", "faults", "degradation_level",
+            REPLAY_LUA, 6, f"complaint:{item_id}", "queue:triage", "faults", "degradation_level",
+            "mystery:faults", "mystery:at",
             item_id, record["received_at"], record["due_at"], str(time.time()),
             str(MIN_TTL_MS), "apply" if apply else "preview", document["sha256"])
         results[item_id] = outcome

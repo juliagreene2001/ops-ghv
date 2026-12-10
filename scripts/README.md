@@ -18,15 +18,22 @@ a new complaint or extends a deadline to make an outcome appear timely.
   `http://llm:8000` stub endpoint. The helper checks these environment settings;
   they are configuration guards, not independent proof of provider health.
 - Baseline/capture require all lab faults off and degradation level 1. Replay
-  checks both controls atomically with every attempted enqueue. Confirm actual
-  provider recovery and ongoing traffic before applying a replay.
+  checks the controls atomically with every attempted enqueue. Lesson 2's
+  mystery incident must also be ended: baseline/capture and replay previews or
+  applies reject the presence of either `mystery:faults` or `mystery:at`, including
+  a future scheduled incident or incomplete state. The helper does not reveal
+  which scenario was chosen or clear its state. Finish the exercise and use its
+  normal fault-off procedure before recovery. `status` remains read-only and
+  available during the incident. Confirm actual provider recovery and ongoing
+  traffic before applying a replay.
 - An eligible record must exist as a hash, still be `triage_failed`, match both
   original timestamps in the manifest, have at least **30 minutes remaining TTL**,
   have no recovery marker, and not already be in the triage queue. The 30 minutes
   is an **observation reserve**, not an allowed incident duration or a guarantee
   that processing will finish. Expired deadlines remain expired.
 - Baseline/capture use `SCAN`: they are observations over an interval, not an
-  atomic incident census. Capture excludes IDs already failed in the baseline.
+  atomic incident census. Controls, including mystery state, are checked before
+  and after each scan. Capture excludes IDs already failed in the baseline.
   Other failures during the interval can be included; failures arriving later
   can be missed. After in-flight calls settle, review a new capture if needed.
   Reuse the original pre-fault baseline and a new filename; do not edit a manifest.
