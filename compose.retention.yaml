@@ -1,0 +1,18 @@
+# Settings used for the attended migration on 2026-12-10.
+# Now also present in compose.yaml; this overlay is retained as migration evidence.
+# Existing ephemeral stores require a verified copy before adopting new volumes.
+services:
+  loki:
+    command: ["-config.file=/etc/loki/retention.yaml"]
+    volumes:
+      - ./loki/retention.yaml:/etc/loki/retention.yaml:ro
+      - loki-data:/tmp/loki
+  phoenix:
+    environment:
+      PHOENIX_WORKING_DIR: /phoenix-data
+      PHOENIX_DEFAULT_RETENTION_POLICY_DAYS: "1"
+    volumes:
+      - phoenix-data:/phoenix-data
+volumes:
+  loki-data:
+  phoenix-data:

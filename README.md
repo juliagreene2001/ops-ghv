@@ -19,9 +19,14 @@ the morning.
 
 | Name | GitHub | Role |
 |---|---|---|
-| Julia Greene | [juliagreene2001](https://github.com/juliagreene2001) | L01 |
-| Marouane Housni | [Marone1hooss](https://github.com/Marone1hooss) | |
-| Ali Vakof | [avakof](https://github.com/avakof) | |
+| Julia Greene | [juliagreene2001](https://github.com/juliagreene2001) | Product owner; normal-release approval |
+| Marouane Housni | [Marone1hooss](https://github.com/Marone1hooss) | Risk and governance; retraining approval |
+| Ali Vakof | [avakof](https://github.com/avakof) | Model owner; platform and reliability |
+
+Ali selected this proposed arrangement on 10 December 2026. Member
+acceptance and actual reviews are recorded separately. See the
+[team proposal](docs/operating-model/team.md) and
+[RACI](docs/operating-model/raci.md).
 
 ## How this repo grows
 
@@ -53,21 +58,31 @@ teaching team. Review and merge them like any other change.
 
 ## Start the lab
 
-Docker Desktop running, then in a terminal, in this folder:
+For a fresh lab, start Docker Desktop, then in a terminal in this folder:
 
 ```bash
 docker compose up -d --build
+python3 scripts/phoenix_retention.py --endpoint http://127.0.0.1:6006
 ```
 
+The second command previews Phoenix's one-day, hourly cleanup policy.
+Apply the returned plan with the command in [retention.md](docs/retention.md#preview-and-apply-the-phoenix-policy),
+using the same endpoint, then verify its readback. The environment variable
+alone does not select the hourly schedule. If you already have an ephemeral
+L02 installation, follow that document's migration procedure before adopting
+the new storage volumes. Fresh volume declarations do not copy old data.
+
 Grafana's dashboard is at http://localhost:3000, Prometheus's alerts at
-http://localhost:9090/alerts. Everything else (changing a port, the fault
+http://localhost:9090/alerts and Phoenix is at http://localhost:6006.
+Published ports default to loopback; keep the address when overriding them
+as shown in [.env.example](.env.example). Everything else (changing a port, the fault
 switches, the degradation levels, regenerating the SLOs, the optional real
 model) is in [`LAB.md`](LAB.md).
 
 ## Layout
 
 ```
-compose.yaml, Dockerfile   the lab: nine containers
+compose.yaml, Dockerfile   the L02 lab: thirteen containers
 lab/                       the platform's services and the simulated world
 slo/slos.py                your SLOs: the one file to edit (slo/build.py writes the rest)
 prometheus/, grafana/      generated rules and dashboard, and their settings

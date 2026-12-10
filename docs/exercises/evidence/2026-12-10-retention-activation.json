@@ -1,0 +1,257 @@
+{
+  "recorded_at_utc": "2026-12-10T19:44:40.203038+00:00",
+  "project": "ops-ghv-l02-upgrade",
+  "attempts": [
+    {
+      "attempt": "retention-migration-20261210T192420Z",
+      "started_unix": 1796930661.380105,
+      "resumed_unix": 1796930690.682355,
+      "pause_seconds_wall_clock": 29.302249908447266,
+      "activated": false,
+      "evidence_sha256": {
+        "maintenance-start.json": "f7ffb1e895bb50d2309c002033e56ce63c7acb11a085c01f2202292d2db605c6",
+        "maintenance-end.json": "6d83cb32b9a5d36f87ce904a371aafb898a53b0636b7f7975238f8536fa5b8d8",
+        "plan.json": "6a5732304b6b9bd6dcd15f51c706d644baca0120b8967e7c44846affbbccc69a",
+        "failure.json": "932505ec8904e465fa6807d4a09ffd0630dd161040fcdb5e082d61d1c3398637",
+        "rollback.json": "d00cbf0d51d3ca62d432396a8dc9f1ef35676e04a858f92292c38903362b471a",
+        "phoenix-sample-before.json": "13f3f3cda0583ded3ba6fb0921dde87d287bb560742bcee0fb119b80c389f62b",
+        "empty-volume-cleanup.json": "a7f0ec0d79e69b57e07e6c164997e6d61473e0a4820b6e6f4cb31e0b87045cef"
+      },
+      "status": "Restored original stores before volume restore or policy change"
+    },
+    {
+      "attempt": "retention-migration-20261210T193211Z",
+      "started_unix": 1796931132.3221262,
+      "resumed_unix": 1796931160.687168,
+      "pause_seconds_wall_clock": 28.365041732788086,
+      "activated": false,
+      "evidence_sha256": {
+        "maintenance-start.json": "955ae38402fa6c365aac610c29fd1b1ecb928e66a000ad6f920de566a422be31",
+        "maintenance-end.json": "955fa87a293c78f76278354a3c1d2dc5560894eb7cc88da5dec8918a489dddfa",
+        "plan.json": "9b9574e5a834b854cef0d45f938d9e8d01a76529dcccfe7e93511d9773624ffa",
+        "failure.json": "91b1f7ee11f2dc8b78f69bb7b11a2537e12fa8e518953587a9bbc20b8bd83bcd",
+        "rollback.json": "b9bc5c2d64e5a6c56164c12156dcdf5a59f3495c45bcbf529c9d4c7daeebf36c",
+        "loki-cold-manifest.json": "b4029d926bb51eaa93c1509151b5e59f377a0baacf8aac2082358ee299409a47",
+        "phoenix-cold-manifest.json": "13b8d23cab6177b6a844b766516dd3fc3f9c7f7175478fafb2e89bd0cb5aa8bf",
+        "phoenix-sample-before.json": "13f3f3cda0583ded3ba6fb0921dde87d287bb560742bcee0fb119b80c389f62b",
+        "empty-volume-cleanup.json": "f67d7b7c1a685949dc63cb01b8aeb760dc7c55f5b9be2fff7b7b53c7d0ea1aac"
+      },
+      "status": "Restored original stores before volume restore or policy change"
+    },
+    {
+      "attempt": "retention-migration-20261210T193902Z",
+      "started_unix": 1796931543.7408829,
+      "resumed_unix": 1796931591.853236,
+      "pause_seconds_wall_clock": 48.11235308647156,
+      "activated": true,
+      "evidence_sha256": {
+        "maintenance-start.json": "569aa9e55a88d0b8b8ea3f6b1dbcfa195080ebc6f997e65004448a5889718f9b",
+        "maintenance-end.json": "ae5e48928e53f3190ef0b01137bd1ee90bd207212a7bed615bfd4309da094040",
+        "plan.json": "3933d9e5f4f6c0374105a26694751d9c8475100f06811c8364a6ffd48be6f09e",
+        "receipt.json": "f54e4a57e97a579a85d9b078dcb46f5a10bd73b7c5cef05d28f16b00e67e6402",
+        "loki-cold-manifest.json": "feca588ec6f0b2c9cc05a291daae651016ce703711112e84c1a8f5254012349a",
+        "phoenix-cold-manifest.json": "c2bffd9b82718176411a688797547d99dee489c58f44869612605cc238872a30",
+        "loki-restored.json": "feca588ec6f0b2c9cc05a291daae651016ce703711112e84c1a8f5254012349a",
+        "phoenix-restored.json": "c2bffd9b82718176411a688797547d99dee489c58f44869612605cc238872a30",
+        "phoenix-before.json": "a7234581e2c4211b172366b4107c5e8ba1edf22a3ae6892c1af8abc4ff966053",
+        "phoenix-after-start.json": "63d632313fc4f5f0015d5ebd08770270a1d512d5f8c4dfe43710604fb90f97ae",
+        "phoenix-policy-applied.json": "8b7e25db5fe3cec1a4066d91b20719603d4ff7643fcc19237532a2eab3de928a",
+        "phoenix-sample-before.json": "13f3f3cda0583ded3ba6fb0921dde87d287bb560742bcee0fb119b80c389f62b",
+        "phoenix-sample-after.json": "13f3f3cda0583ded3ba6fb0921dde87d287bb560742bcee0fb119b80c389f62b"
+      },
+      "receipt": {
+        "configuration_activated": true,
+        "followup_issues": {
+          "missing": [],
+          "new_failure": [],
+          "new_receipt_without_truth": [],
+          "timestamps_changed": [],
+          "truth_lost": []
+        },
+        "maintenance_seconds": 48.112152833957225,
+        "note": "Expiry, complete cohort answers and fresh end-to-end trace/log verification remain separate checks.",
+        "pending_cohort_size": 876,
+        "preexisting_unresolved": {
+          "failed_still_failed": [],
+          "missing_truth_still_missing": []
+        },
+        "unix": 1796931602.251783
+      },
+      "phoenix_tables_before": {
+        "project_trace_retention_policies": {
+          "count": 1,
+          "sample_ids": [
+            0
+          ]
+        },
+        "projects": {
+          "count": 1,
+          "sample_ids": [
+            1
+          ]
+        },
+        "spans": {
+          "count": 31635,
+          "sample_ids": [
+            31635,
+            31634,
+            31633,
+            31632,
+            31631
+          ]
+        },
+        "traces": {
+          "count": 19231,
+          "sample_ids": [
+            19231,
+            19230,
+            19229,
+            19228,
+            19227
+          ]
+        }
+      },
+      "phoenix_tables_after": {
+        "project_trace_retention_policies": {
+          "count": 1,
+          "sample_ids": [
+            0
+          ]
+        },
+        "projects": {
+          "count": 1,
+          "sample_ids": [
+            1
+          ]
+        },
+        "spans": {
+          "count": 31635,
+          "sample_ids": [
+            31635,
+            31634,
+            31633,
+            31632,
+            31631
+          ]
+        },
+        "traces": {
+          "count": 19231,
+          "sample_ids": [
+            19231,
+            19230,
+            19229,
+            19228,
+            19227
+          ]
+        }
+      },
+      "policy": {
+        "cronExpression": "0 * * * *",
+        "id": "UHJvamVjdFRyYWNlUmV0ZW50aW9uUG9saWN5OjA=",
+        "name": "Default",
+        "rule": {
+          "__typename": "TraceRetentionRuleMaxDays",
+          "maxDays": 1.0
+        }
+      },
+      "historical_loki": {
+        "entries": 1,
+        "sha256": "72b4f7540c9062d25fcea7e39153ebf8bf7bf04a72255cd8a0f171a52deae0a4"
+      }
+    }
+  ],
+  "process_preservation": {
+    "preserved": {
+      "collector": {
+        "same_id": true,
+        "same_start": true,
+        "running": true,
+        "paused": false
+      },
+      "drafter": {
+        "same_id": true,
+        "same_start": true,
+        "running": true,
+        "paused": false
+      },
+      "gateway": {
+        "same_id": true,
+        "same_start": true,
+        "running": true,
+        "paused": false
+      },
+      "grafana": {
+        "same_id": true,
+        "same_start": true,
+        "running": true,
+        "paused": false
+      },
+      "llm": {
+        "same_id": true,
+        "same_start": true,
+        "running": true,
+        "paused": false
+      },
+      "prometheus": {
+        "same_id": true,
+        "same_start": true,
+        "running": true,
+        "paused": false
+      },
+      "redis": {
+        "same_id": true,
+        "same_start": true,
+        "running": true,
+        "paused": false
+      },
+      "report": {
+        "same_id": true,
+        "same_start": true,
+        "running": true,
+        "paused": false
+      },
+      "tempo": {
+        "same_id": true,
+        "same_start": true,
+        "running": true,
+        "paused": false
+      },
+      "triage": {
+        "same_id": true,
+        "same_start": true,
+        "running": true,
+        "paused": false
+      },
+      "world": {
+        "same_id": true,
+        "same_start": true,
+        "running": true,
+        "paused": false
+      }
+    },
+    "backends": {
+      "loki": {
+        "same_id": false,
+        "same_start": false,
+        "running": true,
+        "paused": false
+      },
+      "phoenix": {
+        "same_id": false,
+        "same_start": false,
+        "running": true,
+        "paused": false
+      }
+    }
+  },
+  "integration": {
+    "base_matches_activated_overlay": true,
+    "rendered_config_sha256": "c0a47e444875d7d754ae3e45583177ad6d96a17393c0afd02a5138092038216f",
+    "runtime_recreated": false
+  },
+  "limits": [
+    "Policies activated; no completed expiry or forensic erasure proved.",
+    "Docker stdout age TTL and legacy raw-export disposition remain gaps.",
+    "Pending maintenance cohorts followed separately; no causal deadline-impact claim."
+  ]
+}

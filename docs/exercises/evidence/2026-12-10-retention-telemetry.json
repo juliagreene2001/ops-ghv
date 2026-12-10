@@ -1,0 +1,455 @@
+{
+  "reviewed_at_utc": "2026-12-10T19:44:36.023545+00:00",
+  "kind": "post-retention light-window verification",
+  "maintenance_end_unix": 1796931591.853236,
+  "observation_end_unix": 1796931769.9849222,
+  "queries_completed_unix": 1796931770.5683358,
+  "observation_closed_before_heavy_l03_work": true,
+  "source_capture": "capture-194249Z.json",
+  "source_capture_sha256": "8dcb832ac5fced492074c9d7c95bd6997096618580a115140599d5a64a0663bc",
+  "complaint_id": "e5736ee74c844b54929b17a5cd563018",
+  "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+  "pipeline_complete_through_draft": true,
+  "complete_through_answer": false,
+  "answer_status": "pending at this snapshot; follow the same complaint separately",
+  "logs": [
+    {
+      "ns": 1796931592627103744,
+      "event": "complaint received",
+      "service": "gateway",
+      "complaint_id": "e5736ee74c844b54929b17a5cd563018",
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "span_id": "a8587a7cace5b95f"
+    },
+    {
+      "ns": 1796931593081464320,
+      "event": "complaint routed",
+      "service": "triage",
+      "complaint_id": "e5736ee74c844b54929b17a5cd563018",
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "span_id": "1c4c931f90abedec",
+      "outcome": "routed",
+      "seconds_since_receipt": "0.455"
+    },
+    {
+      "ns": 1796931628637960960,
+      "event": "draft written",
+      "service": "drafter",
+      "complaint_id": "e5736ee74c844b54929b17a5cd563018",
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "span_id": "0e4402f81d7a88e7",
+      "source": "llm"
+    }
+  ],
+  "tempo_span_count": 10,
+  "tempo_spans": [
+    {
+      "name": "POST",
+      "service": "world",
+      "span_id": "93db2bbe2afdd445",
+      "parent_span_id": null,
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "start_ns": "1796931592625194169",
+      "end_ns": "1796931592627683753",
+      "status": null,
+      "complaint_id": null,
+      "llm": false,
+      "input_content_present": false,
+      "output_content_present": false
+    },
+    {
+      "name": "POST /complaints",
+      "service": "gateway",
+      "span_id": "a8587a7cace5b95f",
+      "parent_span_id": "93db2bbe2afdd445",
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "start_ns": "1796931592625728378",
+      "end_ns": "1796931592627649378",
+      "status": null,
+      "complaint_id": "e5736ee74c844b54929b17a5cd563018",
+      "llm": false,
+      "input_content_present": false,
+      "output_content_present": false
+    },
+    {
+      "name": "queue wait",
+      "service": "triage",
+      "span_id": "13e1ec0a7ba82cfe",
+      "parent_span_id": "a8587a7cace5b95f",
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "start_ns": "1796931592626232320",
+      "end_ns": "1796931592627450169",
+      "status": null,
+      "complaint_id": "e5736ee74c844b54929b17a5cd563018",
+      "llm": false,
+      "input_content_present": false,
+      "output_content_present": false
+    },
+    {
+      "name": "triage",
+      "service": "triage",
+      "span_id": "1c4c931f90abedec",
+      "parent_span_id": "a8587a7cace5b95f",
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "start_ns": "1796931592627480919",
+      "end_ns": "1796931593081549420",
+      "status": null,
+      "complaint_id": "e5736ee74c844b54929b17a5cd563018",
+      "llm": false,
+      "input_content_present": false,
+      "output_content_present": false
+    },
+    {
+      "name": "triage attempt",
+      "service": "triage",
+      "span_id": "8d87777174e6e037",
+      "parent_span_id": "1c4c931f90abedec",
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "start_ns": "1796931592627878794",
+      "end_ns": "1796931593081126961",
+      "status": null,
+      "complaint_id": null,
+      "llm": false,
+      "input_content_present": false,
+      "output_content_present": false
+    },
+    {
+      "name": "messages.create",
+      "service": "triage",
+      "span_id": "ad049680e8d1381e",
+      "parent_span_id": "8d87777174e6e037",
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "start_ns": "1796931592628026294",
+      "end_ns": "1796931593081083253",
+      "status": "STATUS_CODE_OK",
+      "complaint_id": null,
+      "llm": true,
+      "input_content_present": true,
+      "output_content_present": true
+    },
+    {
+      "name": "agent opens complaint",
+      "service": "world",
+      "span_id": "854b759003cd7495",
+      "parent_span_id": "a8587a7cace5b95f",
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "start_ns": "1796931628242560547",
+      "end_ns": "1796931628639702047",
+      "status": null,
+      "complaint_id": "e5736ee74c844b54929b17a5cd563018",
+      "llm": false,
+      "input_content_present": false,
+      "output_content_present": false
+    },
+    {
+      "name": "POST",
+      "service": "world",
+      "span_id": "06859046650d06e5",
+      "parent_span_id": "854b759003cd7495",
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "start_ns": "1796931628246416755",
+      "end_ns": "1796931628639038047",
+      "status": null,
+      "complaint_id": null,
+      "llm": false,
+      "input_content_present": false,
+      "output_content_present": false
+    },
+    {
+      "name": "POST /drafts",
+      "service": "drafter",
+      "span_id": "0e4402f81d7a88e7",
+      "parent_span_id": "06859046650d06e5",
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "start_ns": "1796931628247115047",
+      "end_ns": "1796931628638875422",
+      "status": null,
+      "complaint_id": "e5736ee74c844b54929b17a5cd563018",
+      "llm": false,
+      "input_content_present": false,
+      "output_content_present": false
+    },
+    {
+      "name": "messages.create",
+      "service": "drafter",
+      "span_id": "306209b88efb6214",
+      "parent_span_id": "0e4402f81d7a88e7",
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "start_ns": "1796931628247937172",
+      "end_ns": "1796931628637861256",
+      "status": "STATUS_CODE_OK",
+      "complaint_id": null,
+      "llm": true,
+      "input_content_present": true,
+      "output_content_present": true
+    }
+  ],
+  "phoenix": [
+    {
+      "project": "default",
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "num_spans": 2,
+      "has_more_spans": false,
+      "spans": [
+        {
+          "id": "U3BhbjozMTg2OA==",
+          "name": "messages.create",
+          "spanKind": "llm",
+          "startTime": "2026-12-10T19:40:28.247937+00:00",
+          "endTime": "2026-12-10T19:40:28.637861+00:00",
+          "parentId": "0e4402f81d7a88e7",
+          "context": {
+            "traceId": "397dcdc3805f4719c3f86681ffa739dd",
+            "spanId": "306209b88efb6214"
+          },
+          "input_content_present": true,
+          "output_content_present": true
+        },
+        {
+          "id": "U3BhbjozMTc1OA==",
+          "name": "messages.create",
+          "spanKind": "llm",
+          "startTime": "2026-12-10T19:39:52.628026+00:00",
+          "endTime": "2026-12-10T19:39:53.081083+00:00",
+          "parentId": "8d87777174e6e037",
+          "context": {
+            "traceId": "397dcdc3805f4719c3f86681ffa739dd",
+            "spanId": "ad049680e8d1381e"
+          },
+          "input_content_present": true,
+          "output_content_present": true
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "receipt_after_maintenance": true,
+    "all_four_stage_logs": false,
+    "all_event_trace_ids_match": true,
+    "all_log_span_ids_present": true,
+    "all_span_trace_ids_match": true,
+    "all_nonroot_parents_present": true,
+    "triage_pickup_answer_spans": false,
+    "both_llm_services_in_tempo": true,
+    "phoenix_matches_all_tempo_llm_span_ids": true,
+    "tempo_llm_content_present": true,
+    "phoenix_llm_content_present": true
+  },
+  "sli_5m_ratios": {
+    "report-on-time": 1.0,
+    "triaged-in-time": 1.0,
+    "valid-triage": 1.0,
+    "reached-a-team": 1.0,
+    "routed-right": 0.9941175473582642,
+    "gateway-available": 1.0,
+    "desk-queue-short": 1.0,
+    "drafts-fast": 1.0,
+    "answered-in-time": 0.9931740614334471
+  },
+  "sli_scope": "Rolling5m includes maintenance and earlier work; these are not the outcome ratios for new arrivals only.",
+  "scrapes_up": true,
+  "scrape_target_count": 8,
+  "queue_depths": {
+    "triage_queue_depth": 0.0,
+    "dispatch_queue_depth": 0.0
+  },
+  "gateway_requests_per_second_1m": 1.9452423371995782,
+  "active_alerts": [
+    {
+      "__name__": "ALERTS",
+      "alertname": "SLOBurn1x",
+      "alertstate": "firing",
+      "family": "infrastructure",
+      "severity": "ticket",
+      "slo": "triaged-in-time",
+      "window": "3d"
+    },
+    {
+      "__name__": "ALERTS",
+      "alertname": "SLOBurn1x",
+      "alertstate": "firing",
+      "family": "infrastructure",
+      "severity": "ticket",
+      "slo": "drafts-fast",
+      "window": "3d"
+    }
+  ],
+  "collector_counter_deltas_since_post_resume_snapshot": {
+    "otelcol_exporter_sent_log_records{exporter=\"otlp_http/loki\",server_address=\"loki\",server_port=\"3100\",url_path=\"/otlp/v1/logs\"}": 1210.0,
+    "otelcol_exporter_sent_spans{exporter=\"otlp_grpc/tempo\",server_address=\"tempo\",server_port=\"4317\"}": 3194.0,
+    "otelcol_exporter_sent_spans{exporter=\"otlp_http/phoenix\",server_address=\"phoenix\",server_port=\"6006\",url_path=\"/v1/traces\"}": 563.0,
+    "otelcol_receiver_accepted_log_records{receiver=\"otlp\",transport=\"http\"}": 1210.0,
+    "otelcol_receiver_accepted_spans{receiver=\"otlp\",transport=\"http\"}": 3194.0
+  },
+  "collector_queue_sizes": {
+    "otelcol_exporter_queue_size{data_type=\"logs\",exporter=\"otlp_http/loki\"}": 0.0,
+    "otelcol_exporter_queue_size{data_type=\"traces\",exporter=\"otlp_grpc/tempo\"}": 0.0,
+    "otelcol_exporter_queue_size{data_type=\"traces\",exporter=\"otlp_http/phoenix\"}": 0.0
+  },
+  "collector_send_failed_cumulative_before": {},
+  "collector_send_failed_cumulative_after": {},
+  "collector_send_failed_delta": "Not numerically asserted: send_failed counter series absent from both exported snapshots; no emitted failure increment was observed.",
+  "services": {
+    "collector": {
+      "current": {
+        "id": "1e6b4118edd80d0bbc7310b6ccf54867351cfdf00527ddbf293fd9941b8390b7",
+        "image": "sha256:19b524dc61144cb50e9dccc9469605706db48e3302ddccda404a0aaf0a99a73f",
+        "started": "2026-12-10T17:24:16.894001209Z",
+        "project": "ops-ghv-l02-upgrade",
+        "service": "collector"
+      },
+      "running": true,
+      "paused": false,
+      "id_and_start_preserved": true
+    },
+    "drafter": {
+      "current": {
+        "id": "89ca391e5f4336ba4db2c4c57c2616cc34f3a014cc9ae628aee8775fb0da72ff",
+        "image": "sha256:7f565954165d93c6047b7c5e76048971b0e542afee2baf0ec9cdd98302aa38a7",
+        "started": "2026-12-10T17:24:22.14619642Z",
+        "project": "ops-ghv-l02-upgrade",
+        "service": "drafter"
+      },
+      "running": true,
+      "paused": false,
+      "id_and_start_preserved": true
+    },
+    "gateway": {
+      "current": {
+        "id": "b69ebb10dccb5ce77090632072674f03ad1549af54a1298fe25ad28a3dc3c087",
+        "image": "sha256:7f565954165d93c6047b7c5e76048971b0e542afee2baf0ec9cdd98302aa38a7",
+        "started": "2026-12-10T17:24:22.217474295Z",
+        "project": "ops-ghv-l02-upgrade",
+        "service": "gateway"
+      },
+      "running": true,
+      "paused": false,
+      "id_and_start_preserved": true
+    },
+    "grafana": {
+      "current": {
+        "id": "6d6e59c511a4d4f404ce990d6a4a67a296b5bb3a4480725a7814413517dc7587",
+        "image": "sha256:488984b716c0862639f91a698adbe2862677a5a07bad42da5f03f3030883b205",
+        "started": "2026-12-10T17:24:16.816293459Z",
+        "project": "ops-ghv-l02-upgrade",
+        "service": "grafana"
+      },
+      "running": true,
+      "paused": false,
+      "id_and_start_preserved": true
+    },
+    "llm": {
+      "current": {
+        "id": "b3dbdb6571e722bf8e970309bb097bfce625cc23502c5b0c56bf204037289012",
+        "image": "sha256:7f565954165d93c6047b7c5e76048971b0e542afee2baf0ec9cdd98302aa38a7",
+        "started": "2026-12-10T17:24:22.079383878Z",
+        "project": "ops-ghv-l02-upgrade",
+        "service": "llm"
+      },
+      "running": true,
+      "paused": false,
+      "id_and_start_preserved": true
+    },
+    "loki": {
+      "current": {
+        "id": "86d34a22898974cf0c4f10bde7d53c4529a49ea180e487f720c349dc67647359",
+        "image": "sha256:a2a64cb6d64855d13a4578581de191bebce9e6722fdddaa22f0904e698d3697b",
+        "started": "2026-12-10T19:39:12.883276221Z",
+        "project": "ops-ghv-l02-upgrade",
+        "service": "loki"
+      },
+      "running": true,
+      "paused": false,
+      "id_and_start_preserved": false
+    },
+    "phoenix": {
+      "current": {
+        "id": "227c0a74dbbda49c85c98c9b786a7e3cdf072f260495678383e8dca771f0db08",
+        "image": "sha256:9566f0b6fb8b3051d4c50718b84af513af4a980279f98ebbddd38c6d70a22b53",
+        "started": "2026-12-10T19:39:12.809543637Z",
+        "project": "ops-ghv-l02-upgrade",
+        "service": "phoenix"
+      },
+      "running": true,
+      "paused": false,
+      "id_and_start_preserved": false
+    },
+    "prometheus": {
+      "current": {
+        "id": "790ffe5ae9ce546db05b0c10405594f3930fa106edca2847cfddf89e7f1c9996",
+        "image": "sha256:fa3302279710be2f21a8301ec17a8b4f2301fd829bd113839b3b6b02b6f191a2",
+        "started": "2026-12-10T17:24:16.660131084Z",
+        "project": "ops-ghv-l02-upgrade",
+        "service": "prometheus"
+      },
+      "running": true,
+      "paused": false,
+      "id_and_start_preserved": true
+    },
+    "redis": {
+      "current": {
+        "id": "0f1131621b4fe2952a6d24668812d7f4bbd7467128d53a1c5581594572a1f3e7",
+        "image": "sha256:6e61ab45b3e867bacbef2fdd969ec74f4e0f8aaca8cc946cb8ac0c494035e7e7",
+        "started": "2026-12-10T17:24:16.504664875Z",
+        "project": "ops-ghv-l02-upgrade",
+        "service": "redis"
+      },
+      "running": true,
+      "paused": false,
+      "id_and_start_preserved": true
+    },
+    "report": {
+      "current": {
+        "id": "37e88011654fa644343402448c22dc825918b1dbd8c9c8e61494aaa79a573247",
+        "image": "sha256:7f565954165d93c6047b7c5e76048971b0e542afee2baf0ec9cdd98302aa38a7",
+        "started": "2026-12-10T17:24:22.292040712Z",
+        "project": "ops-ghv-l02-upgrade",
+        "service": "report"
+      },
+      "running": true,
+      "paused": false,
+      "id_and_start_preserved": true
+    },
+    "tempo": {
+      "current": {
+        "id": "817a2138494e83bc4dc899232345316956b4d17391e7dda0b4a736d0c905160a",
+        "image": "sha256:2c83eaca29ec658a3077f34ae5de67f4793ff210d09b4c55335376d2c8a457f9",
+        "started": "2026-12-10T17:24:16.735541376Z",
+        "project": "ops-ghv-l02-upgrade",
+        "service": "tempo"
+      },
+      "running": true,
+      "paused": false,
+      "id_and_start_preserved": true
+    },
+    "triage": {
+      "current": {
+        "id": "26a1e73487feea278223307f90eef54ad5bc37e61511236c5cc91c9c24b1a06c",
+        "image": "sha256:7f565954165d93c6047b7c5e76048971b0e542afee2baf0ec9cdd98302aa38a7",
+        "started": "2026-12-10T17:24:27.645814006Z",
+        "project": "ops-ghv-l02-upgrade",
+        "service": "triage"
+      },
+      "running": true,
+      "paused": false,
+      "id_and_start_preserved": true
+    },
+    "world": {
+      "current": {
+        "id": "bdfc3020aaeb17ddff9c35607466fb26905999e2f75f23cd63ad95eb3361a017",
+        "image": "sha256:7f565954165d93c6047b7c5e76048971b0e542afee2baf0ec9cdd98302aa38a7",
+        "started": "2026-12-10T17:24:27.789572797Z",
+        "project": "ops-ghv-l02-upgrade",
+        "service": "world"
+      },
+      "running": true,
+      "paused": false,
+      "id_and_start_preserved": true
+    }
+  },
+  "limits": [
+    "One fresh pipeline sample does not establish completeness for every complaint.",
+    "This receipt does not verify24h expiry, exact-age physical removal, Docker stdout age retention or seven-day raw-export deletion.",
+    "The same complaint answer follow-up occurs separately after the build gate is released and must be labelled for any background L03 work."
+  ]
+}

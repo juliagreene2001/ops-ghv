@@ -1,6 +1,6 @@
 # 0002: Keep all lab traces and the inputs and outputs of both LLM calls
 
-- **Status:** Proposed — policy selected and intake/slow-trace evidence measured; retention activation and peer review pending
+- **Status:** Proposed — policy selected, intake/slow-trace evidence measured and store policies activated; expiry verification and peer review pending
 - **Date:** 2026-12-10 (draft; peer review pending)
 - **Author:** Ali Vakof, for group review
 - **Lesson:** L02
@@ -11,7 +11,7 @@ The L02 lab adds traces and logs to the complaint platform. We need to follow a 
 
 The model is the local stand-in. OpenInference instruments the shared LLM client used by **both triage and the drafter**. “Full content” means the request actually sent to that client and the response received; it does not reverse any application truncation of the original complaint. The collector sends all collected spans to Tempo, the LLM spans to Phoenix, and logs to Loki. LLM content can therefore be present in **both Tempo and Phoenix**, not only the LLM viewer. The lab letters are public and pseudonymised, but their contents should not be copied into our repository or published evidence.
 
-This record states the chosen policy and the limits visible in the checked-in configuration. Two fifteen-minute intake measurements and a repeated check of slow-trace coverage are recorded below. Retention enforcement activation and peer review remain incomplete.
+This record states the chosen policy and the limits visible in the checked-in configuration. Two fifteen-minute intake measurements and a repeated check of slow-trace coverage are recorded below. Loki/Phoenix store policies were activated on 10 December; completed expiry, residual-copy controls and peer review remain incomplete.
 
 ## Options considered
 
@@ -32,29 +32,29 @@ Access and storage duration are separate criteria. Loopback access limits networ
 
 ## Decision
 
-Keep all locally generated complaint traces, with the full LLM inputs and outputs for **both triage and drafting**, using the default collector pipeline rather than the tail-sampling configuration. Ali approved 24-hour local raw trace/log retention, seven days for raw diagnostic exports, and keeping reviewed hand-in evidence. Keep the LLM stand-in and attended interfaces local; complete activation, measurements and group review before accepting this ADR.
+Keep all locally generated complaint traces, with the full LLM inputs and outputs for **both triage and drafting**, using the default collector pipeline rather than the tail-sampling configuration. Ali approved 24-hour local raw trace/log retention, seven days for raw diagnostic exports, and keeping reviewed hand-in evidence. Keep the LLM stand-in and attended interfaces local; complete the remaining verification and group review before accepting this ADR.
 
 ### Configuration and access boundary
 
 - The selected sampler is `parentbased_always_on` with no deliberate ratio-based sampling. A parent-based sampler follows an inherited parent decision; it is not a guarantee that every externally supplied unsampled trace becomes sampled.
 - Content masking is disabled for both LLM call sites. Before a future run, verify the effective sampler, collector configuration and content settings inside both services, and inspect a representative trace; a value written in a host `.env` file alone does not establish that it reached a container.
-- The attended L02 launch uses loopback host bindings: Grafana `127.0.0.1:3300`, Prometheus `127.0.0.1:9091`, gateway `127.0.0.1:8401`, and Phoenix `127.0.0.1:6007`. These are launch settings, **not an enforcement guarantee in the base Compose file**; preserve the bindings on restart. The collector and stores communicate on the local Docker network.
+- The attended L02 launch uses loopback host bindings: Grafana `127.0.0.1:3300`, Prometheus `127.0.0.1:9091`, gateway `127.0.0.1:8401`, and Phoenix `127.0.0.1:6007`. Base Compose now also defaults to loopback on its standard ports. Overrides can broaden access, so preserve the address on restart. The collector and stores communicate on the local Docker network.
 - Intended readers are the lab operator and group members participating in the exercise or review. Actual controls are weaker than individual accounts: Grafana permits anonymous Admin access, Phoenix authentication is disabled, and local processes or people with access to the machine can reach the interfaces. Do not describe this as role-based access control or production-ready access management.
 - Phoenix usage telemetry is disabled in Compose. No hosted model is selected. If the deployment or model changes, review the data destinations and access boundary again.
 
 ### Approved storage duration and enforcement status
 
-| Store | Policy and prepared enforcement | Limit of that statement |
+| Store | Policy and enforcement | Limit of that statement |
 |---|---|---|
 | Tempo | `block_retention: 24h`; named `tempo-data` volume | A configured trace retention period, not proof of exact deletion timing or of deletion from exports/backups. |
 | Prometheus | `--storage.tsdb.retention.time=7d`; named `prometheus-data` volume | Applies to metrics, not logs or LLM content in other stores. |
-| Loki | 24h retention with Compactor and filesystem storage; proposal staged externally while the exercise runs | Not activated. Chunk removal follows retention scans and a configured 2h delay after marking; lookback limits are not physical erasure. |
-| Phoenix | One-day Default policy with hourly UTC sweeps, applied through a preview-first helper | Not activated. In pinned 21.1.0, the environment variable alone does not update an existing policy or change its weekly schedule. Hourly sweep delay, SQL storage remnants and backups remain limitations. |
+| Loki | 24h retention with Compactor, filesystem storage and a named volume; activated 2026-12-10 | Chunk removal follows retention scans and a configured 2h delay after marking; lookback limits are not physical erasure. A completed expiry sweep has not been verified. |
+| Phoenix | One-day Default policy with hourly UTC sweeps, applied and read back 2026-12-10 | In pinned 21.1.0, the environment variable alone does not update an existing policy or change its weekly schedule. Hourly sweep delay, SQL storage remnants and backups remain limitations; completed expiry is not verified. |
 | Raw diagnostic exports | Seven-day cleanup of a marked, dedicated lab `raw/` directory; preview first, explicit apply | Existing mixed-directory exports are excluded until inventoried. File mtime determines eligibility; no scheduler or secure erasure is claimed. |
 | Reviewed hand-in evidence | Retained outside the raw-export cleanup root | Review/minimise content before retaining it. |
 | Container stdout/stderr logs | Keep logging enabled for diagnosis and the planned measurement | Docker's standard drivers have size/count rotation, not an age TTL. The 24h policy is not yet enforced for these copies. |
 
-The durations are now selected. [The retention procedure](../retention.md) records exact-version sources, the prepared config/helper changes, their later activation and the Docker-log limitation. Runtime config proposals remain outside the repository so the active incident's rollback configuration is unchanged. Planned Loki/Phoenix volumes do not migrate current ephemeral data automatically. Container shutdown is not evidence that every copy was deleted; activation and deletion verification remain pending.
+The [retention procedure](../retention.md) records exact-version sources, cold-copy checks, the successful activation and the Docker-log limitation. The active storage layout is now in the base Compose file. Existing ephemeral installations still need a separately verified migration; volume declarations alone do not copy their data. Container shutdown is not evidence that every copy was deleted. Scheduled expiry and remaining copies require separate verification.
 
 ## Consequences
 
