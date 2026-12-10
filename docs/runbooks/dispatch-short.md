@@ -73,3 +73,20 @@ by this runbook; a separate level change follows the degradation policy.
 2026-12-09, `lab.faults on dispatch-short`, 3 minutes: queue depth reversed
 from draining (381 → 338) to growing (338 → 390). Alert-latency-from-cold
 measurement still outstanding (see Detection).
+
+### 2026-12-10 — clean-baseline L02 check
+
+At level 1 in the isolated stub lab, `dispatch-short` was enabled from
+18:39:59.655 to 18:44:44.946 CET (4m45.291s, including rollback time inside
+the five-minute maximum). The prewritten hypothesis required the desk
+five-minute SLI to remain at least 99%. All 57 samples showed 100%, queue
+depth 0 and no firing alert. Counter snapshots showed seven reroutes and
+seven team sendbacks, so the desk had work despite the empty sampled queue.
+
+This clean-baseline run supports spare capacity under normal routing; it
+does not cancel the 2026-12-09 backlog result. Check spillover and existing
+backlog before assuming half staffing is enough. No alert fired, so its
+cold-start latency is still unknown. No individual desk IDs were captured;
+their deadline headroom and completion were not verified. All faults were
+confirmed off at level 1 after the run. See the
+[experiment and reviewed evidence](../exercises/2026-12-10-l02-ex1.md).
