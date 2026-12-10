@@ -9,6 +9,9 @@ __pycache__/
 .venv/
 venv/
 
+# Course materials (local only)
+context/
+
 # Editors and OS
 .idea/
 .vscode/
