@@ -35,8 +35,13 @@ stops burning.
 ## The work done wrong in between
 
 Nothing lost — every complaint is still queued, just older. Triage by
-deadline once staffing is restored, not first-in-first-out. [measure on
-lab: queue depth reached, how many complaints were near their deadline.]
+deadline once staffing is restored, not first-in-first-out. During the
+2026-12-09 rehearsal (`lab.faults on dispatch-short`, 3 minutes, level 1,
+normal traffic, starting from a queue draining after an earlier level-4
+test), desk queue depth grew from 338 to 390 (+52 complaints in 3 minutes).
+Explicitly unmeasured: how many queued complaints were near their 15-day
+deadline (`due_at` was not queried in Redis during that run), and cold-start
+alert latency for `desk-queue-short` starting from a drained queue (<50).
 
 ## Re-evaluation or retraining trigger
 

@@ -105,10 +105,14 @@ themselves.
 ## Degradation
 
 Level 3 as soon as confirmed and expected to last past a few minutes — level
-2 still calls the same LLM and would keep failing. On-call decides alone.
->20% of a day's budget for [measure on lab] triggers a post-mortem
-regardless. Hold level 3 until the provider is confirmed healthy, then
-return to level 1.
+2 still calls the same LLM and would keep failing. Primary on-call decides
+alone (group review required past 4 hours, 12-hour hard cap per
+`docs/degradation.md`). Per `docs/on-call-charter.md`, spending >20% of the
+30-day `triaged-in-time` error budget — or any missed PSD2 deadline —
+triggers a post-mortem regardless (how long `llm-overloaded` takes to spend
+20% of the 30-day budget was not measured in the 2.5-minute 2026-12-09 run
+and remains explicitly unmeasured). Hold level 3 until the provider is
+confirmed healthy, then return to level 1.
 
 ## Last rehearsed
 

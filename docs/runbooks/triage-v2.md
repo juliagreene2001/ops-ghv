@@ -42,7 +42,13 @@ return to normal.
 by hand, prioritise by deadline. Harder case: complaints routed to a
 wrong-but-valid product only surface via `routed-right` once a team sends
 them back — check `routing_sent_back_total` for a spike after rollback, not
-just the queue. [measure on lab: counts during one run.]
+just the queue. During the 2026-12-09 rehearsal (`lab.faults on triage-v2`,
+2.5 minutes, level 1, normal traffic), `unassigned` outcomes ran at ~0.27/s
+(roughly ~40 unassigned complaints over 150 s at that rate) while
+`routed-right` stayed at 98.3%. Explicitly unmeasured: the exact count of
+`unassigned` complaints in Redis and the exact post-rollback
+`routing_sent_back_total` delta were not captured separately during that run
+and remain open for a follow-up lab measurement.
 
 ## Re-evaluation or retraining trigger
 
