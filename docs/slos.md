@@ -113,19 +113,22 @@ comfortably inside objective with no fault switches on, as expected.
 *Pick one SLO and show the arithmetic: events in 30 days, times one minus the
 objective.*
 
-For `answered-in-time` (objective 0.96), from the 0.361 deadlines/s measured
-above:
+For `answered-in-time` (objective 0.96), projecting from the 0.361
+deadlines/s measured above (2026-12-09, 20 minutes, level 1, no fault
+switches):
 
 ```
-events in 30 days = 0.361 × 86,400 × 30  ≈ 936,767
-error budget      = 936,767 × (1 − 0.96) ≈ 37,471 breaches / 30 days
+events in 30 days = 0.361 × 86,400 × 30  = 935,712
+error budget      = 935,712 × (1 − 0.96) = 37,428.48 ≈ 37,428 breaches / 30 days
 ```
 
-Measured 2026-12-09. Current breach rate (0.313%) spends a small fraction of
-this budget; `slo/slos.py`'s own comment notes 0.98% measured on 2026-11-09
-(about a quarter of budget) as a separate reference point — worth rerunning
-this measurement over a longer window before concluding which is more
-representative of normal operation.
+This projection assumes the sampled traffic rate (0.361 payment-product
+deadlines/s) holds steady for the full 30 days. Measured 2026-12-09 (20
+minutes, level 1, no fault switches), the current breach rate (0.313%)
+spends a small fraction of this budget; `slo/slos.py`'s own comment notes
+0.98% measured on 2026-11-09 (about a quarter of budget) as a separate
+reference point — worth rerunning this measurement over a longer window
+before concluding which is more representative of normal operation.
 
 ## What pages, and what opens a ticket
 
