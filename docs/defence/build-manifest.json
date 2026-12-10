@@ -1,0 +1,148 @@
+{
+  "kind": "ops-ghv-defence-build",
+  "pages": 10,
+  "page_size_pt": [
+    960,
+    540
+  ],
+  "inputs": {
+    "docs/exercises/evidence/2026-12-10-retention-answer.json": "42882c8e3456c309a410ab78dff2f2a42ae0f405462b4ecb33d56c036d7d5fef",
+    "docs/governance/evidence/2026-12-10-sensitive-exclusion/comparison.json": "62fc477be8cbabf4415bc9dc7138b2d4627d62b60593645c445e4921df46fdf5",
+    "docs/defence/build_deck.py": "0a66e4f584b2f5c2a7a0bfbc22135c1f29c7355270aff7bf1abf29a97aa1af79",
+    "docs/defence/speaker-notes.md": "7661070cd4646c9520c59ace520ee8dab29cfedb9a7c4f6d3c90b01a856fec42",
+    "docs/defence/requirements.txt": "8d50e42e6ec304800387f328d07b4064de93ba8b829a9d0090399928f4ea2620",
+    "docs/postmortems/evidence/2026-12-10-report-fails.json": "3c28caddbbc1060385c65390ed6ca81914eb7bbe8a5abf43f5c7b58183a632ab",
+    "docs/slos.md": "be98c1522fe0ee6061665f62f3894238f88207ed5b9671ec4270585f390c2429",
+    "slo/slos.py": "19090249441bade37ecf46236dc487c9cbb95ab1f04839a2e83c381fddb77f82",
+    "docs/runbooks/triage-v2.md": "1457bab61895c9a07bee9a0a25cce3d239909d90812c130a92a7804cb5c1ca79",
+    "docs/governance/model-card.md": "1ad08455cef64b6a7b8f7b849b5672a5957ba676a23e49255bc84fd125016d3b",
+    "docs/governance/datasheet.md": "554cc779e2f4141bb5a15a000fce891980b76463c0a579e317eabcaebd28be4f",
+    "docs/governance/classification.md": "57ff43e6027a008e044c669c48654f2cddf5774fe4c5310af4fbc81aafd36d69",
+    "docs/governance/sensitive-exclusion-comparison.md": "5265fe4c110f20712e62e97f920128339314f96f4a8125786455b34ce6898627",
+    "docs/governance/evidence/2026-12-10-sensitive-exclusion/runtime-receipt.json": "36310106384ffaeb17e13d081769e93e2f64f4c27551663c22dbcd47bf21bcc4",
+    "docs/adr/0003-sensitive-attributes.md": "304d7fac79e7b1e00796de9c78e32e53daea888563e67747c9420a150d69a44a",
+    "docs/adr/0004-replace-credit-scorecard.md": "1d631faba04b064ca91192a87d38e0433bb47146cfc28887005a3a3dd6eb360d",
+    "docs/operating-model/team.md": "526d9a120e50137c6c1208161bbf451d9738a68d16ddd01e48cc9fdaf3fc7b3b",
+    "docs/operating-model/raci.md": "fa70f71d8510cb7568f02d260a3a74cda9f8c9103f0c0ea47d8f2b17beae3fc6",
+    "docs/operating-model/inventory.md": "04edda50481b26b2990810a386bfc13589466d0a987cc448237ed76cbdd657c3",
+    "docs/operating-model/maturity.md": "2a7158a157d2bcba124e38b0258f36021d654e73843a3f2c1fad89ca7a42cf9f",
+    "docs/operating-model/evidence/2026-12-10-credit-baseline-drill/receipt.json": "13cd769f49d3a39233a1b4faee409a6f1e192fbb02e1bdaf5a2a3c6d69f3b34c",
+    "docs/operating-model/evidence/2026-12-10-credit-baseline-drill/inventory-after.txt": "f0b30aeeb92dbde74672f19ff14822186a7b18d9d493d189afe684128de0d77b",
+    "docs/operating-model/evidence/2026-12-10-credit-baseline-drill/inventory.sql": "a3c191ddf6d6630f51e57a69a46e452c3b01e340ec1ceac48c7c03a1ab45012f"
+  },
+  "pdf_sha256": "3ca19ae30e3457405680acdf72433e7f3f4b4b8bb5e93ec9e36f480073803383",
+  "trace_plot": {
+    "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+    "time_origin_ns": 1796931592625194169,
+    "windows_seconds": [
+      [
+        0,
+        0.5
+      ],
+      [
+        35.5,
+        36.1
+      ],
+      [
+        563.85,
+        563.95
+      ]
+    ],
+    "subpixel_minimum_width_pt": 1.2,
+    "spans": [
+      {
+        "service": "world",
+        "name": "POST",
+        "span_id": "93db2bbe2afdd445",
+        "parent_span_id": null,
+        "start_s": 0.0,
+        "duration_ms": 2.489584
+      },
+      {
+        "service": "gateway",
+        "name": "POST /complaints",
+        "span_id": "a8587a7cace5b95f",
+        "parent_span_id": "93db2bbe2afdd445",
+        "start_s": 0.000534209,
+        "duration_ms": 1.921
+      },
+      {
+        "service": "triage",
+        "name": "queue wait",
+        "span_id": "13e1ec0a7ba82cfe",
+        "parent_span_id": "a8587a7cace5b95f",
+        "start_s": 0.001038151,
+        "duration_ms": 1.2178490000000002
+      },
+      {
+        "service": "triage",
+        "name": "triage",
+        "span_id": "1c4c931f90abedec",
+        "parent_span_id": "a8587a7cace5b95f",
+        "start_s": 0.00228675,
+        "duration_ms": 454.068501
+      },
+      {
+        "service": "triage",
+        "name": "triage attempt",
+        "span_id": "8d87777174e6e037",
+        "parent_span_id": "1c4c931f90abedec",
+        "start_s": 0.002684625,
+        "duration_ms": 453.24816699999997
+      },
+      {
+        "service": "triage",
+        "name": "messages.create",
+        "span_id": "ad049680e8d1381e",
+        "parent_span_id": "8d87777174e6e037",
+        "start_s": 0.002832125,
+        "duration_ms": 453.056959
+      },
+      {
+        "service": "world",
+        "name": "agent opens complaint",
+        "span_id": "854b759003cd7495",
+        "parent_span_id": "a8587a7cace5b95f",
+        "start_s": 35.617366378,
+        "duration_ms": 397.1415000000036
+      },
+      {
+        "service": "world",
+        "name": "POST",
+        "span_id": "06859046650d06e5",
+        "parent_span_id": "854b759003cd7495",
+        "start_s": 35.621222586,
+        "duration_ms": 392.6212920000012
+      },
+      {
+        "service": "drafter",
+        "name": "POST /drafts",
+        "span_id": "0e4402f81d7a88e7",
+        "parent_span_id": "06859046650d06e5",
+        "start_s": 35.621920878,
+        "duration_ms": 391.76037500000405
+      },
+      {
+        "service": "drafter",
+        "name": "messages.create",
+        "span_id": "306209b88efb6214",
+        "parent_span_id": "0e4402f81d7a88e7",
+        "start_s": 35.622743003,
+        "duration_ms": 389.92408400000045
+      },
+      {
+        "service": "world",
+        "name": "complaint answered",
+        "span_id": "35abeaf31a298586",
+        "parent_span_id": "a8587a7cace5b95f",
+        "start_s": 563.891715247,
+        "duration_ms": 0.9252500000229702
+      }
+    ]
+  },
+  "limitations": [
+    "Speaking allocation is proposed, not accepted or rehearsed.",
+    "Isolated candidate runtime checks passed; baseline promotion and independent human release approval remain pending.",
+    "No live-service query or raw prompt/complaint content is used by this build."
+  ]
+}
