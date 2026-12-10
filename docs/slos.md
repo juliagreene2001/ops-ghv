@@ -54,18 +54,25 @@ comfortably inside objective with no fault switches on, as expected.
   Separately, burn-rate alerts evaluate shorter paired windows (`14.4x`
   page over `1h`/`5m`, `6x` page over `6h`/`30m`, `1x` ticket over `3d`/`6h`).
 - **Kept or changed, and why:** kept. Counting at attempt level catches
-  problems like `llm-malformed`/`triage-v2` before a complaint is actually
-  misrouted — the "known at once" signal this family is for. Measured 100%
-  on our lab (2026-12-09, no fault switches on), as expected for normal
-  operation.
+  malformed or truncated LLM output such as `llm-malformed` before retries
+  exhaust or a complaint is misrouted — the "known at once" validity signal
+  this family is for. (It does not catch `triage-v2`: `read_with_llm()`
+  validates against whichever prompt vocabulary is active, so the 2023
+  product names pass validation cleanly and are caught downstream by
+  `reached-a-team`.) Measured 100% on our lab (2026-12-09, 20 minutes,
+  level 1, no fault switches on), as expected for normal operation.
 
 ## Output quality: is what comes out still right?
 
 - **SLI (good events / total events):** triaged complaints whose product
   leads to a team, not left unassigned (`reached-a-team`).
-- **Where it is counted:** at the moment triage finishes, against the
-  prompt's own product list — can disagree with the routing table
-  (`docs/runbooks/triage-v2.md`).
+- **Where it is counted:** from the triage routing outcome
+  (`triage_outcomes_total`, comparing `outcome="unassigned"` against
+  `routed|unassigned|rules`), recorded after `lab/triage.py` looks the
+  validated product up in `ROUTING`. Because `read_with_llm()` validates
+  against the prompt's own product list rather than `ROUTING`, this routing
+  lookup is what detects a prompt/routing-table vocabulary mismatch such as
+  `triage-v2` (`docs/runbooks/triage-v2.md`).
 - **Known at once, or later?** Known at once. `routed-right` (secondary,
   unchanged) is the known-later signal: a complaint can reach a team and
   still be wrong, surfacing only when that team sends it back. We keep both:
