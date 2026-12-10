@@ -1,0 +1,72 @@
+# 0002: Keep all lab traces and the inputs and outputs of both LLM calls
+
+- **Status:** Proposed — policy selected by Ali; empirical evidence and peer review pending
+- **Date:** 2026-12-10 (draft; peer review pending)
+- **Author:** Ali Vakof, for group review
+- **Lesson:** L02
+
+## Context
+
+The L02 lab adds traces and logs to the complaint platform. We need to follow a complaint across services and understand the actual request and answer when triage or drafting behaves unexpectedly. Ali selected keeping all traces and full LLM inputs and outputs for this local learning lab.
+
+The model is the local stand-in. OpenInference instruments the shared LLM client used by **both triage and the drafter**. “Full content” means the request actually sent to that client and the response received; it does not reverse any application truncation of the original complaint. The collector sends all collected spans to Tempo, the LLM spans to Phoenix, and logs to Loki. LLM content can therefore be present in **both Tempo and Phoenix**, not only the LLM viewer. The lab letters are public and pseudonymised, but their contents should not be copied into our repository or published evidence.
+
+This record states the chosen policy and the limits visible in the checked-in configuration. It does not claim that a fifteen-minute intake/trace-retention experiment has been completed.
+
+## Options considered
+
+| Decision / option | For | Against |
+|---|---|---|
+| Keep LLM inputs and outputs for both services | Lets us inspect the exact prompt, complaint text sent to the model, and answer during diagnosis. | More stored content, larger records and greater consequences if someone gains access. |
+| Mask inputs and outputs for both services | Keeps model, tokens, latency and outcome while reducing content exposure. | Cannot establish from the trace what the model actually read or produced. |
+| Retain selected content only | Could preserve a narrow diagnostic need with less content. | Requires an explicit field selection and verified filtering; the current lab does not implement that policy. |
+| Keep all traces | Preserves the intended population without deliberately dropping rare failures; simple to explain. | Highest telemetry volume; exporter loss and incomplete traces can still occur. |
+| Head sampling | Reduces volume at the source. | Chooses before the outcome; rare failed or slow complaints can be dropped. |
+| Tail sampling | Can prefer slow, failed or fallback complaints. | More collector state and policy complexity; late spans and wrong selection conditions can lose the evidence we intended to retain. The supplied tail pipeline applies to Tempo; Phoenix and logs need separate consideration. |
+
+## Criteria
+
+For this attended lab we prioritise explaining an individual complaint, preserving uncommon failures, and a policy we can check ourselves. Keeping all traces with content best supports those aims at the lab's intended traffic, subject to measuring actual intake and delivery. We have not measured a storage advantage or a failed-trace retention percentage for any option on this L02 run.
+
+Access and storage duration are separate criteria. Loopback access limits network exposure but does not provide named-user authorisation, and keeping all traces does not mean keeping them forever.
+
+## Decision
+
+Keep all locally generated complaint traces, with the full LLM inputs and outputs for **both triage and drafting**, using the default collector pipeline rather than the tail-sampling configuration. Keep the LLM stand-in and the attended lab interfaces local; complete the measurements and group review before accepting this ADR.
+
+### Configuration and access boundary
+
+- The selected sampler is `parentbased_always_on` with no deliberate ratio-based sampling. A parent-based sampler follows an inherited parent decision; it is not a guarantee that every externally supplied unsampled trace becomes sampled.
+- Content masking is disabled for both LLM call sites. Before a future run, verify the effective sampler, collector configuration and content settings inside both services, and inspect a representative trace; a value written in a host `.env` file alone does not establish that it reached a container.
+- The attended L02 launch uses loopback host bindings: Grafana `127.0.0.1:3300`, Prometheus `127.0.0.1:9091`, gateway `127.0.0.1:8401`, and Phoenix `127.0.0.1:6007`. These are launch settings, **not an enforcement guarantee in the base Compose file**; preserve the bindings on restart. The collector and stores communicate on the local Docker network.
+- Intended readers are the lab operator and group members participating in the exercise or review. Actual controls are weaker than individual accounts: Grafana permits anonymous Admin access, Phoenix authentication is disabled, and local processes or people with access to the machine can reach the interfaces. Do not describe this as role-based access control or production-ready access management.
+- Phoenix usage telemetry is disabled in Compose. No hosted model is selected. If the deployment or model changes, review the data destinations and access boundary again.
+
+### Configured storage duration and unresolved limits
+
+| Store | What this repository configures | Limit of that statement |
+|---|---|---|
+| Tempo | `block_retention: 24h`; named `tempo-data` volume | A configured trace retention period, not proof of exact deletion timing or of deletion from exports/backups. |
+| Prometheus | `--storage.tsdb.retention.time=7d`; named `prometheus-data` volume | Applies to metrics, not logs or LLM content in other stores. |
+| Loki | Image's local configuration; no explicit TTL or persistent volume declared in Compose | No group-approved deletion period or guaranteed persistence across recreation has been established. |
+| Phoenix | No explicit TTL or persistent volume declared in Compose | Do not claim permanent storage, a 24-hour limit, or guaranteed persistence across recreation. |
+| Exported evidence and container logs | No retention rule established here | Store only the evidence needed for review; agree its owner and deletion process separately. |
+
+The group still needs to choose and enforce a bounded retention/deletion policy for Loki, Phoenix and exported evidence. Container shutdown is not evidence that every copy was deleted. These unresolved limits are reasons for keeping this ADR proposed.
+
+## Consequences
+
+We can investigate actual prompts and answers and connect metrics, logs and traces without deliberate trace sampling. We also retain more data. Collection queues, memory limits, exporter failures, process exit and broken trace propagation can still leave missing or incomplete traces; “keep all” is an intended collection policy, not a measured 100% success claim.
+
+Complete the following with dated evidence before acceptance:
+
+| Required measurement | Evidence to record | Current result |
+|---|---|---|
+| Fifteen minutes with the selected policy | Start/end timestamps, active settings, traffic and workload conditions; `increase(tempo_distributor_bytes_received_total[15m])` at the recorded end time | Pending |
+| Tempo intake per day at that pace | Measured fifteen-minute intake multiplied by `86400 / 900`; label it a projection, not a day-long observation or retained disk size | Pending |
+| Share of slow complaints retaining a trace | Define “slow” before measurement; identify the complaint population independently in logs/metrics, then report matching retained traces as numerator/denominator and check path completeness | Pending |
+| Share of failed complaints retaining a trace | Define failure and its independent complaint population; report matching retained traces as numerator/denominator, with the observation/query time | Pending |
+
+A population with no slow or failed complaints is **not measured**, not 100%. Collector span totals are not complaint-trace counts, and adding Tempo and Phoenix exports is not a retention calculation. Preserve query times and trace IDs rather than copying the letters or full model messages into the final documents.
+
+Source configuration: [Compose](../../compose.yaml), [collector](../../collector/config.yaml), [Tempo](../../tempo/tempo.yaml), [telemetry setup](../../lab/telemetry.py), and [lab settings](../../LAB.md). Course basis: L02 project section 5 (telemetry ADR) and lecture sections 6–7 (sampling and LLM content).
