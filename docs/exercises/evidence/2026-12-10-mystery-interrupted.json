@@ -1,0 +1,140 @@
+{
+  "reviewed_at_utc": "2026-12-10T18:13:40.856851+00:00",
+  "source_files": [
+    "diagnostic-window.json",
+    "scheduling.json",
+    "samples.jsonl",
+    "off-verified.json",
+    "watchdog.log"
+  ],
+  "result": {
+    "project": "ops-ghv-l02-upgrade",
+    "full_window_completed": false,
+    "incomplete": true,
+    "revealed": false,
+    "result_written_after_interruption": true,
+    "result_origin": "Reconstructed from preserved sample, scheduling and independent-watchdog receipts; the monitor did not write its own final result.",
+    "required_diagnostic_window_seconds": 1800,
+    "scheduling_requested": {
+      "epoch": 1796925109.544937,
+      "utc": "2026-12-10T17:51:49.544937+00:00",
+      "cet": "2026-12-10T18:51:49.544937+01:00"
+    },
+    "scheduling_acknowledged": {
+      "epoch": 1796925109.812042,
+      "utc": "2026-12-10T17:51:49.812042+00:00",
+      "cet": "2026-12-10T18:51:49.812042+01:00"
+    },
+    "diagnostics_started": {
+      "epoch": 1796925109.813108,
+      "utc": "2026-12-10T17:51:49.813108+00:00",
+      "cet": "2026-12-10T18:51:49.813108+01:00"
+    },
+    "last_successful_sample": {
+      "epoch": 1796926304.835146,
+      "utc": "2026-12-10T18:11:44.835146+00:00",
+      "cet": "2026-12-10T19:11:44.835146+01:00"
+    },
+    "sample_count": 240,
+    "successful_sample_span_seconds": 1195.0220379829407,
+    "monitor_exit_exact_time_and_signal": "Not recorded; watchdog observed monitor process exited.",
+    "stop_reason": "monitor_process_exited",
+    "rollback_verified_off": true,
+    "rollback_requested": {
+      "epoch": 1796926309.989581,
+      "utc": "2026-12-10T18:11:49.989581+00:00",
+      "cet": "2026-12-10T19:11:49.989581+01:00"
+    },
+    "rollback_finished": {
+      "epoch": 1796926310.318302,
+      "utc": "2026-12-10T18:11:50.318302+00:00",
+      "cet": "2026-12-10T19:11:50.318302+01:00"
+    },
+    "scheduling_ack_to_verified_off_seconds": 1200.506259918213,
+    "last_sample_to_verified_off_gap_seconds": 5.483155965805054,
+    "continuous_observation_through_rollback": false,
+    "no_new_injection": true,
+    "observed_peak_desk_queue": 0.0,
+    "observed_sample_guard_breaches": 0,
+    "five_minute_sli_observed_ranges": {
+      "answered-in-time": {
+        "minimum_percent": 97.63513513513513,
+        "maximum_percent": 99.67845659163987,
+        "sample_values": 240
+      },
+      "desk-queue-short": {
+        "minimum_percent": 100.0,
+        "maximum_percent": 100.0,
+        "sample_values": 240
+      },
+      "drafts-fast": {
+        "minimum_percent": 100.0,
+        "maximum_percent": 100.0,
+        "sample_values": 240
+      },
+      "gateway-available": {
+        "minimum_percent": 100.0,
+        "maximum_percent": 100.0,
+        "sample_values": 240
+      },
+      "reached-a-team": {
+        "minimum_percent": 100.0,
+        "maximum_percent": 100.0,
+        "sample_values": 240
+      },
+      "report-on-time": {
+        "minimum_percent": 100.0,
+        "maximum_percent": 100.0,
+        "sample_values": 228
+      },
+      "routed-right": {
+        "minimum_percent": 97.84559413324449,
+        "maximum_percent": 99.32432203389054,
+        "sample_values": 240
+      },
+      "triaged-in-time": {
+        "minimum_percent": 99.31506849315069,
+        "maximum_percent": 100.0,
+        "sample_values": 240
+      },
+      "valid-triage": {
+        "minimum_percent": 93.82113821138212,
+        "maximum_percent": 100.0,
+        "sample_values": 240
+      }
+    },
+    "firing_alerts_observed": [
+      {
+        "labels": {
+          "__name__": "ALERTS",
+          "alertname": "SLOBurn1x",
+          "alertstate": "firing",
+          "family": "input-validity",
+          "severity": "ticket",
+          "slo": "valid-triage",
+          "window": "3d"
+        },
+        "first_observed": {
+          "epoch": 1796925804.835192,
+          "utc": "2026-12-10T18:03:24.835192+00:00",
+          "cet": "2026-12-10T19:03:24.835192+01:00"
+        },
+        "last_observed": {
+          "epoch": 1796926304.835146,
+          "utc": "2026-12-10T18:11:44.835146+00:00",
+          "cet": "2026-12-10T19:11:44.835146+01:00"
+        }
+      }
+    ],
+    "scope_limit": "Sampling and aggregates do not identify all affected complaints or prove their completion. No hidden scenario or actual onset was revealed."
+  },
+  "reveal_file_present": false,
+  "sha256": {
+    "diagnostic-window.json": "8b5cd0592b13db37c4b96eeadd3d0f15d6ddc6abe16c4f57023edfb40f42fb43",
+    "scheduling.json": "cd34404b7b94890039c22d9ecee7147498373a077af53e791d423bbd78040091",
+    "samples.jsonl": "670fd8712043fa2a07c1300d48a9c8b04d9e4f99ce0cdef48fc07c5f9e750abf",
+    "off-verified.json": "28f881c79bc1b077a458e210fce53407aa9c45eca1dc37b5b5c72089f3963309",
+    "watchdog.log": "6b93fa3d5655aa2b15c61c3a537c903fb9bde83af8d96258fb5b41e992bba74f",
+    "diagnosis-before-reveal.md": "47e2d171f241375f0bfad2bcbb177cc15706824ffaad7f13a7a81d87e988fc58"
+  }
+}

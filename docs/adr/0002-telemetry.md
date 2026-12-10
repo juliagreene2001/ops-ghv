@@ -11,7 +11,7 @@ The L02 lab adds traces and logs to the complaint platform. We need to follow a 
 
 The model is the local stand-in. OpenInference instruments the shared LLM client used by **both triage and the drafter**. “Full content” means the request actually sent to that client and the response received; it does not reverse any application truncation of the original complaint. The collector sends all collected spans to Tempo, the LLM spans to Phoenix, and logs to Loki. LLM content can therefore be present in **both Tempo and Phoenix**, not only the LLM viewer. The lab letters are public and pseudonymised, but their contents should not be copied into our repository or published evidence.
 
-This record states the chosen policy and the limits visible in the checked-in configuration. It does not claim that a fifteen-minute intake/trace-retention experiment has been completed.
+This record states the chosen policy and the limits visible in the checked-in configuration. A fifteen-minute reference intake measurement is recorded below; slow/failed trace-retention evidence and enforcement activation remain incomplete.
 
 ## Options considered
 
@@ -26,7 +26,7 @@ This record states the chosen policy and the limits visible in the checked-in co
 
 ## Criteria
 
-For this attended lab we prioritise explaining an individual complaint, preserving uncommon failures, and a policy we can check ourselves. Keeping all traces with content best supports those aims at the lab's intended traffic, subject to measuring actual intake and delivery. We have not measured a storage advantage or a failed-trace retention percentage for any option on this L02 run.
+For this attended lab we prioritise explaining an individual complaint, preserving uncommon failures, and a policy we can check ourselves. Keeping all traces with content best supports those aims at the lab's intended traffic, subject to measuring actual intake and delivery. The reference intake is measured below; comparative storage advantages and failed-trace retention percentages remain unmeasured.
 
 Access and storage duration are separate criteria. Loopback access limits network exposure but does not provide named-user authorisation, and keeping all traces does not mean keeping them forever.
 
@@ -64,11 +64,36 @@ Complete the following with dated evidence before acceptance:
 
 | Required measurement | Evidence to record | Current result |
 |---|---|---|
-| Fifteen minutes with the selected policy | Start/end timestamps, active settings, traffic and workload conditions; `increase(tempo_distributor_bytes_received_total[15m])` at the recorded end time | Pending |
-| Tempo intake per day at that pace | Measured fifteen-minute intake multiplied by `86400 / 900`; label it a projection, not a day-long observation or retained disk size | Pending |
+| Fifteen minutes with the selected policy | Start/end timestamps, active settings, traffic and workload conditions; `increase(tempo_distributor_bytes_received_total[15m])` at the recorded end time | Reference: 18:30–18:45 CET on 2026-12-10, includes the dispatch-short rehearsal; 24,479,826 estimated incoming bytes |
+| Tempo intake per day at that pace | Measured fifteen-minute intake multiplied by `86400 / 900`; label it a projection, not a day-long observation or retained disk size | Reference projection: 2.350 GB/day (2.189 GiB/day); not measured disk use |
 | Share of slow complaints retaining a trace | Define “slow” before measurement; identify the complaint population independently in logs/metrics, then report matching retained traces as numerator/denominator and check path completeness | Pending |
 | Share of failed complaints retaining a trace | Define failure and its independent complaint population; report matching retained traces as numerator/denominator, with the observation/query time | Pending |
 
 A population with no slow or failed complaints is **not measured**, not 100%. Collector span totals are not complaint-trace counts, and adding Tempo and Phoenix exports is not a retention calculation. Preserve query times and trace IDs rather than copying the letters or full model messages into the final documents.
+
+### Reference measurement, 2026-12-10
+
+The [reviewed measurement receipt](../exercises/evidence/2026-12-10-telemetry-reference.json)
+covers exactly 17:30:00–17:45:00 UTC (18:30–18:45 CET), collected
+retrospectively at 19:10:53 CET. It includes the Part 1 dispatch-short
+rehearsal at level 1; it is not an all-faults-off baseline. Tempo had 180
+five-second health observations, all up, with no intake-counter reset;
+the collector's minimum recorded health was also up. The intake estimate
+uses Prometheus `increase`, so scrape-edge extrapolation applies.
+
+Independent container stdout contained 1,841 routed triage events and
+1,862 draft-written events in that interval. None qualified as routing
+slower than 30 seconds, terminal triage failure, or template drafting.
+The slow/failed retention denominators are therefore zero and their
+fractions are N/A. This does not demonstrate retention of rare failures.
+Non-JSON access-log lines were excluded; no malformed selected JSON was
+reported. Logs surviving rotation/recreation are still a limitation.
+
+At 19:11:48 CET, inspection of both unchanged containers confirmed the
+stub, `parentbased_always_on`, and both content-masking flags false;
+their recorded starts precede the measurement. Representative Tempo
+traces were also inspected with LLM content. These are configuration and
+sample checks, not proof that every full trace arrived. A separate
+incident measurement will test relevant outcomes when they occur.
 
 Source configuration: [Compose](../../compose.yaml), [collector](../../collector/config.yaml), [Tempo](../../tempo/tempo.yaml), [telemetry setup](../../lab/telemetry.py), and [lab settings](../../LAB.md). Course basis: L02 project section 5 (telemetry ADR) and lecture sections 6–7 (sampling and LLM content).

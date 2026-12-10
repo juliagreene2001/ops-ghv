@@ -1,0 +1,119 @@
+{
+  "measurement_start_utc": "2026-12-10T17:30:00Z",
+  "measurement_end_utc": "2026-12-10T17:45:00Z",
+  "duration_seconds": 900,
+  "collection_finished_utc": "2026-12-10T18:10:53.529989Z",
+  "metrics": {
+    "collector_up_min": 1.0,
+    "failed_triage_events_estimate": null,
+    "slow_routing_events_estimate": 0.0,
+    "tempo_counter_resets": 0.0,
+    "tempo_intake_bytes_per_day": 2350063337.8882527,
+    "tempo_intake_bytes_window_estimate": 24479826.43633597,
+    "tempo_up_min": 1.0,
+    "tempo_up_samples": 180.0
+  },
+  "categories": {
+    "slow_routing": {
+      "complaints_with_all_event_traces_404": 0,
+      "complaints_with_all_logged_event_trace_ids_present": 0,
+      "complaints_with_category_span_verified": 0,
+      "complaints_with_trace_present": 0,
+      "complaints_with_unknown_presence": 0,
+      "logged_events": 0,
+      "observed_retention_lower_bound_percent": null,
+      "observed_retention_upper_bound_percent": null,
+      "observed_unique_complaints": 0,
+      "receipt_context_counts": {},
+      "zero_denominator_interpretation": "N/A, not 100%; no eligible observed event"
+    },
+    "template_draft": {
+      "complaints_with_all_event_traces_404": 0,
+      "complaints_with_all_logged_event_trace_ids_present": 0,
+      "complaints_with_category_span_verified": 0,
+      "complaints_with_trace_present": 0,
+      "complaints_with_unknown_presence": 0,
+      "logged_events": 0,
+      "observed_retention_lower_bound_percent": null,
+      "observed_retention_upper_bound_percent": null,
+      "observed_unique_complaints": 0,
+      "receipt_context_counts": {},
+      "zero_denominator_interpretation": "N/A, not 100%; no eligible observed event"
+    },
+    "triage_failed": {
+      "complaints_with_all_event_traces_404": 0,
+      "complaints_with_all_logged_event_trace_ids_present": 0,
+      "complaints_with_category_span_verified": 0,
+      "complaints_with_trace_present": 0,
+      "complaints_with_unknown_presence": 0,
+      "logged_events": 0,
+      "observed_retention_lower_bound_percent": null,
+      "observed_retention_upper_bound_percent": null,
+      "observed_unique_complaints": 0,
+      "receipt_context_counts": {},
+      "zero_denominator_interpretation": "N/A, not 100%; no eligible observed event"
+    }
+  },
+  "tempo_intake_projection_decimal_GB_per_day": 2.350063337888253,
+  "tempo_intake_projection_GiB_per_day": 2.1886670383515328,
+  "intake_interpretation": "Tempo distributor received bytes at the observed 15-minute pace projected over 86400 seconds; not actual daily disk use or exporter-sum volume",
+  "quality_findings": [],
+  "source_file_sha256": {
+    "collector/config.yaml": "de3f4f95b6dea6e3b79b1eb7c32b4a77bad99e7f17d73b9e02a8004d11762609",
+    "lab/telemetry.py": "4e64a7e1469960d9f4a13177ac6b7a16f3bdb7d71a5a6abb8a379e1d6da1a439",
+    "prometheus/prometheus.yml": "cc1dc840b73b9c23638772f8e6b72027fc1f2486f065cfd5f4f8247adcdf5093",
+    "tempo/tempo.yaml": "5bdbf1269b87c832792b5365dcbf3f471a8d3e68c23d963fc0af7f63f785b387"
+  },
+  "denominator": "Unique complaint IDs with category event logged in [start,end); stdout logs independent of sampling; not arrival cohort",
+  "trace_presence_scope": "At least one nonempty Tempo response for a category event's logged trace ID; not proof of complete end-to-end trace",
+  "limitations": [
+    "Container recreation/log rotation may remove eligible stdout; missing IDs cannot be recovered from counters",
+    "Events ending after the fixed window are excluded; unfinished work has no qualifying outcome yet",
+    "Template drafts include intentional fallback levels as well as LLM failures; do not call every template an LLM failure",
+    "404 means not observed at query time; it does not identify sampling, ingestion failure, or expiry as the cause",
+    "Same trace ID does not prove complete workflow; split IDs indicate context discontinuity separately from retention",
+    "Logs and span latency attributes round to milliseconds; boundary cases near 30 seconds can disagree",
+    "Receipt lookup has finite lookback; older or unavailable receipt logs leave continuity unknown",
+    "This run does not verify the effective sampler/content environment, other exporters, or future retention",
+    "Repeat this collector for the same fixed window after more ingestion grace; compare denominators and missing/partial traces"
+  ],
+  "workload": "Isolated L02 stub at level1; includes dispatch-short rehearsal 17:39:59.655\u201317:44:44.946UTC. Pre-mystery reference, not all-faults-off steady state.",
+  "source_evidence_sha256": {
+    "summary.json": "136ebdbf3b012eec4a078b43ae828c057c7e98681016e4805b4bc453bca97916",
+    "prometheus-queries.json": "11f1f94e88e2b64ba2539f63d87a0e622eb5556a8f8d87916442e1a42c98ddab",
+    "observed-events.jsonl": "c24c7f6822e95d323a35fcc23de285898b38b6fbfcc2cb0d55f44e237458e661",
+    "log-collection.json": "6ada555a852ee4351a175435c1268f86315ba1e008caf8426e9cd96fbc65200d",
+    "runtime-settings-checked-later.json": "ffc02636b364d8ce8e464a494407b2d9a4b9aab49e8f0b47e26d74d46b922027"
+  },
+  "container_settings_checked_later": {
+    "observed_utc": "2026-12-10T18:11:48.829516+00:00",
+    "containers": [
+      {
+        "name": "/ops-ghv-l02-upgrade-drafter-1",
+        "created": "2026-12-10T17:24:16.305841917Z",
+        "started_at": "2026-12-10T17:24:22.14619642Z",
+        "image_id": "sha256:7f565954165d93c6047b7c5e76048971b0e542afee2baf0ec9cdd98302aa38a7",
+        "settings": {
+          "OTEL_TRACES_SAMPLER": "parentbased_always_on",
+          "LLM_MODE": "stub",
+          "OPENINFERENCE_HIDE_OUTPUTS": "false",
+          "OTEL_TRACES_SAMPLER_ARG": "1.0",
+          "OPENINFERENCE_HIDE_INPUTS": "false"
+        }
+      },
+      {
+        "name": "/ops-ghv-l02-upgrade-triage-1",
+        "created": "2026-12-10T17:24:16.37846575Z",
+        "started_at": "2026-12-10T17:24:27.645814006Z",
+        "image_id": "sha256:7f565954165d93c6047b7c5e76048971b0e542afee2baf0ec9cdd98302aa38a7",
+        "settings": {
+          "OTEL_TRACES_SAMPLER_ARG": "1.0",
+          "OPENINFERENCE_HIDE_INPUTS": "false",
+          "OPENINFERENCE_HIDE_OUTPUTS": "false",
+          "LLM_MODE": "stub",
+          "OTEL_TRACES_SAMPLER": "parentbased_always_on"
+        }
+      }
+    ]
+  }
+}
