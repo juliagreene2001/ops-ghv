@@ -81,13 +81,17 @@ comfortably inside objective with no fault switches on, as expected.
 - **Where it is counted:** at each deadline, not at answer time — early
   answers don't change the SLI, only whether that deadline was met.
 - **Objective and window:** 96%, 30-day window.
-- **Kept or changed, and why:** kept, provisionally. The only SLI tied to a
-  legal deadline rather than an internal target. 96% is PSD2's own allowance
-  for a holding reply (up to 35 days), not arbitrary. Normal operation
-  measured 0.98% breaches on 2026-11-09 (per `slo/slos.py`'s comment); we
-  measured 0.313% over 20 minutes on 2026-12-09, a shorter and smaller
-  sample. Keeping 96% rather than tightening it until we have a longer
-  measured window to decide from.
+- **Kept or changed, and why:** kept, provisionally, as our group's own
+  operational target. PSD2 Article 101 sets the 15-business-day response
+  deadline for payment-service complaints (with an exceptional extension up
+  to 35 business days when a holding reply is sent), but it does **not**
+  prescribe a 96% target or a 4% breach allowance — the 96% objective is our
+  internal operational error budget, not a legal quota. We keep 96% for now
+  based on observed baseline headroom: we measured a 0.313% breach rate on
+  2026-12-09 (20 minutes, level 1, no fault switches), compared with the
+  0.98% reference in `slo/slos.py` (2026-11-09). Both sit comfortably inside
+  a 4% operational budget, so we are holding 96% provisionally rather than
+  tightening it until we have a longer measured window to decide from.
 
 ## One error budget, in events per 30 days
 
