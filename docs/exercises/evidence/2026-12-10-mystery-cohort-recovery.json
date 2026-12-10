@@ -1,0 +1,52 @@
+{
+  "kind": "ops-ghv-receipt-cohort-final-reviewed-v1",
+  "cohort_sha256": "54411397dcab9d6580fe428fcf3d389f26534412aa3971182f2bf0216369e0d7",
+  "cohort_count": 3540,
+  "receipt_window": {
+    "start_utc": "2026-12-10T18:14:52.916151+00:00",
+    "end_verified_off_utc": "2026-12-10T18:44:53.544802+00:00"
+  },
+  "complete": true,
+  "answered_deadline_outcomes": {
+    "yes": 3379,
+    "no": 161
+  },
+  "strata": {
+    "dataset_late_false": {
+      "receipts": 3469,
+      "answered": 3469,
+      "answered_yes": 3379,
+      "answered_no": 90
+    },
+    "dataset_late_true": {
+      "receipts": 71,
+      "answered": 71,
+      "answered_no": 71
+    }
+  },
+  "first_all_answered_observation_utc": "2026-12-10T19:09:07.664595+00:00",
+  "last_recorded_answer_utc": "2026-12-10T19:08:42.486642+00:00",
+  "last_recorded_answer_seconds_after_verified_off": 1428.941840171814,
+  "first_all_dataset_late_false_answered_observation_utc": "2026-12-10T18:57:58.862797+00:00",
+  "first_retained_queue_zero_scrape_after_off": {
+    "triage_queue_depth": "2026-12-10T18:45:59.125000+00:00",
+    "dispatch_queue_depth": "2026-12-10T18:44:57.378000+00:00"
+  },
+  "unknown_count": 0,
+  "timestamp_mismatch_count": 0,
+  "deadline_flag_mismatch_count": 0,
+  "reviewed_followup_snapshot_count": 41,
+  "followup_sampling_period_seconds": 30,
+  "final_snapshot_path": "/Users/vakof/Desktop/Operating Systems /rehearsal-evidence/l02-upgrade/exercise1-mystery/repeat-20261210T181451Z/receipt-followup/status-20261210T190907Z.json",
+  "final_snapshot_sha256": "5470f32899ffa57f30379832b84b5f82c408d5a9b4186901726a4cddd77d2114",
+  "dataset_lateness_file_sha256": "f3d1d62b5127de1f4a3be1bbe4a2a2066e4a0e71986892ec26fbdc8e9ac7833e",
+  "trace_examples_file": "receipt-cohort-trace-examples.json",
+  "limitations": [
+    "Frozen gateway receipt-window population includes receipts before actual mystery onset; it is not every platform complaint or a routed-completion cohort.",
+    "All receipt outcomes are counted here; these are not the PSD2-only answered-in-time SLI denominator or a 30-day attainment measurement.",
+    "Dataset late is a simulation input. The 90 late outcomes in its false stratum are observed outcomes, not isolated causal attribution.",
+    "Queue-zero scrape times are retained observations, not exact drain instants or answer-completion times.",
+    "Answer completion does not reverse late outcomes.",
+    "A separate report-only fault exercise began during downstream follow-up; this population and its timestamps remained frozen."
+  ]
+}
