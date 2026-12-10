@@ -34,7 +34,9 @@ comfortably inside objective with no fault switches on, as expected.
   60 s, over complaints that started at the gateway (`triaged-in-time`).
 - **Where it is counted:** at the gateway, where a complaint starts — not
   where it ends, or a stuck complaint would never count.
-- **Objective and window:** 99%, standard burn-rate windows.
+- **Objective and window:** 99% over a rolling 30-day objective window.
+  Separately, burn-rate alerts evaluate shorter paired windows (`14.4x`
+  page over `1h`/`5m`, `6x` page over `6h`/`30m`, `1x` ticket over `3d`/`6h`).
 - **Kept or changed, and why:** kept. 60 s of routing delay is negligible
   against a 15-business-day deadline. Measured 99.89% on our own lab
   (2026-12-09, normal traffic) — close to the 99% objective, so not loose
@@ -48,7 +50,9 @@ comfortably inside objective with no fault switches on, as expected.
 - **Where it is counted:** per attempt, not per complaint — triage retries,
   so a bad attempt rarely fails a complaint outright, but is an early sign of
   trouble before it compounds.
-- **Objective and window:** 99%, standard burn-rate windows.
+- **Objective and window:** 99% over a rolling 30-day objective window.
+  Separately, burn-rate alerts evaluate shorter paired windows (`14.4x`
+  page over `1h`/`5m`, `6x` page over `6h`/`30m`, `1x` ticket over `3d`/`6h`).
 - **Kept or changed, and why:** kept. Counting at attempt level catches
   problems like `llm-malformed`/`triage-v2` before a complaint is actually
   misrouted — the "known at once" signal this family is for. Measured 100%
@@ -67,7 +71,9 @@ comfortably inside objective with no fault switches on, as expected.
   still be wrong, surfacing only when that team sends it back. We keep both:
   one catches "triage broke" immediately, the other "triage picked wrong"
   once a human notices.
-- **Objective and window:** 99.9%, standard burn-rate windows.
+- **Objective and window:** 99.9% over a rolling 30-day objective window.
+  Separately, burn-rate alerts evaluate shorter paired windows (`14.4x`
+  page over `1h`/`5m`, `6x` page over `6h`/`30m`, `1x` ticket over `3d`/`6h`).
 - **Kept or changed, and why:** kept — the shipped set already has the
   two-signal structure the spec asks for. Measured 100% on our lab
   (2026-12-09, no fault switches on); the real test of this SLI is under
@@ -80,7 +86,9 @@ comfortably inside objective with no fault switches on, as expected.
   (`answered-in-time`).
 - **Where it is counted:** at each deadline, not at answer time — early
   answers don't change the SLI, only whether that deadline was met.
-- **Objective and window:** 96%, 30-day window.
+- **Objective and window:** 96% over a rolling 30-day objective window.
+  Separately, alerting is ticket-only (`1x` burn rate over `3d`/`6h`;
+  `pages: False` in `slo/slos.py`).
 - **Kept or changed, and why:** kept, provisionally, as our group's own
   operational target. PSD2 Article 101 sets the 15-business-day response
   deadline for payment-service complaints (with an exceptional extension up
