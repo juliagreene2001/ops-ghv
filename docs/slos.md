@@ -8,7 +8,7 @@ Decision history and alternatives: [ADR 0001](adr/0001-slo-objectives.md).
 
 ## Traffic measured on our lab
 
-### Haj Ali's baseline measurement
+### Ali's baseline measurement
 
 - Measurement date and time: 2026-12-10, 10:34 CET (Europe/Paris).
 - Operating conditions: degradation level 1, all six fault switches OFF,  laptop and lab running continuously without sleep for approximately 25 minutes before measurement.
@@ -55,7 +55,7 @@ which date, over how long. Every budget below is computed from these.*
 - **Objective and window:** At least 99% within 60 seconds,
   evaluated over a rolling 30-day window.
 
-- **Kept or changed, and why:** i retain 99% as an initial target because our earlier dashboard readings of 99.72% and 99.85% exceeded it. These observations do not prove 30-day performance. We will reassess the target using evidence from sustained operation and fault recovery:
+- **Kept or changed, and why:** We kept 99% as our initial target. Ali's earlier dashboard readings of 99.72% and 99.85% exceeded it. These observations do not prove 30-day performance. We will reassess the target using evidence from sustained operation and fault recovery.
 - Measuring from receipt includes time spent waiting in the queue.
 - Using arrivals as the denominator exposes work that never finishes.
 - A 60-second threshold provides an early indication of processing delays.
@@ -75,7 +75,7 @@ limitation: routing quickly does not guarantee routing correctly.
 - **Objective and window:** At least 99% valid recorded attempts
   over a rolling 30-day window.
 
-- **Kept or changed, and why:** i agree with keeping the current 99% target. my earlier dashboard showed 100% validity during baseline operation, and i think measuring attempts exposes malformed responses even when retries eventually succeed.
+- **Kept or changed, and why:** We kept the 99% target. Ali's earlier dashboard showed 100% validity during baseline operation. We measure attempts so malformed responses are visible even when retries eventually succeed.
 limitation : provider connection failures are not counted as invalid responses by this counter.
 ## Output quality: is what comes out still right?
 
@@ -107,12 +107,12 @@ limitation : provider connection failures are not counted as invalid responses b
   The existing secondary `routed-right` objective is 98% over
   a rolling 30-day window.
 
-- **Kept or changed, and why:** i keep the current setting:
+- **Kept or changed, and why:** We kept the current routing target.
 - A product that cannot map to a team creates work requiring recovery.
 - Immediate monitoring can detect a mismatch between the model’s vocabulary and the routing table.
 - Delayed feedback is still necessary because a recognized team can be the wrong team.
-- my earlier baseline showed 100% reaching a team, which supports trying a strict initial target. 99.9% means at most one unassigned outcome per 1,000 eligible outcomes within that target.
-- The secondary 98% target needs justification too: We initially retain the secondary 98% target to limit the extra work created by incorrect assignments. Our observed baseline of approximately 98.83% exceeded this target. We will reassess it after measuring the effects of failures and recovery.
+- Ali's earlier baseline showed 100% reaching a team, which supports trying a strict initial target. 99.9% means at most one unassigned outcome per 1,000 eligible outcomes within that target.
+- The secondary 98% target needs justification too: We initially retain the secondary 98% target to limit the extra work created by incorrect assignments. Ali observed approximately 98.83% at baseline. We will reassess it after measuring the effects of failures and recovery.
 
 ## Business outcome: is the business getting what the AI is for?
 - **SLI (good events / total events):** `answered-in-time`.
@@ -143,7 +143,7 @@ limitation : provider connection failures are not counted as invalid responses b
   routing do not guarantee that this outcome is achieved.
 
   We initially retain the 96% target while gathering evidence about
-  fault impact and recovery. Our observed five-minute result of
+  fault impact and recovery. Ali's observed five-minute result of
   approximately 99.01% exceeded this target, but a short baseline
   does not establish sustained performance.
 
@@ -158,7 +158,7 @@ limitation : provider connection failures are not counted as invalid responses b
   needed to detect problems before customer deadlines are missed.
 
 ## One error budget, in events per 30 days
-[HAJ ALi] Selected SLO: answered-in-time
+We selected `answered-in-time` and used Ali's baseline measurement.
 Objective: 96% over 30 days
 Measured eligible-event rate: 1.0338877909716173 deadlines/second
 
