@@ -18,9 +18,11 @@ a new complaint or extends a deadline to make an outcome appear timely.
   `http://llm:8000` stub endpoint. The helper checks these environment settings;
   they are configuration guards, not independent proof of provider health.
 - Baseline/capture require all lab faults off and degradation level 1. Replay
-  checks the controls atomically with every attempted enqueue. Lesson 2's
-  mystery incident must also be ended: baseline/capture and replay previews or
-  applies reject the presence of either `mystery:faults` or `mystery:at`, including
+  checks the controls atomically with every attempted enqueue.
+- Lesson 1 recovery and the Lesson 2 mystery exercise use the same triage
+  queue. Replaying old complaints would add work to that queue while the team
+  is trying to see what the hidden fault does. Baseline, capture and replay
+  (preview and apply) stop if either `mystery:faults` or `mystery:at` exists, including
   a future scheduled incident or incomplete state. The helper does not reveal
   which scenario was chosen or clear its state. Finish the exercise and use its
   normal fault-off procedure before recovery. `status` remains read-only and
