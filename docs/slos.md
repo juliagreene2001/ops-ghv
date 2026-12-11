@@ -76,6 +76,8 @@ Routing quickly does not guarantee routing correctly.
 
 Provider connection failures are not counted as invalid responses by this counter.
 
+The validator accepted the new category names, but the routing table still used the old names. That’s why `valid-triage` stayed at 100% while `reached-a-team` fell to 74.39%. [Triage rehearsal, 10 December, around 13:15 CET](runbooks/triage-v2.md)
+
 ## Output quality: is what comes out still right?
 
 - **SLI (good events / total events):** `reached-a-team`.
