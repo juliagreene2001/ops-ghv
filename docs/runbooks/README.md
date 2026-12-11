@@ -17,9 +17,24 @@ Chosen over the remaining switches (`llm-malformed`, `llm-slow`,
 `report-fails`) because: `llm-overloaded` is the required case; `triage-v2`
 is the likeliest self-inflicted failure and the hardest to notice (no infra
 alert, only output-quality); `dispatch-short` makes every other failure
-worse, since `llm-overloaded`, `triage-v2` and ordinary unassigned
-complaints all end up at the desk. `llm-malformed`/`llm-slow` are variants
+worse, since `triage-v2`, ordinary unassigned complaints and wrong-team
+sendbacks create dispatch work. Provider failures are a different gap:
+`triage_failed` records remain outside those queues until recovered.
+`llm-malformed`/`llm-slow` are variants
 of the same provider-risk family as `llm-overloaded`; `report-fails` only
 affects the nightly batch report, lower stakes than a live complaint.
 
 Copy `_template.md` for each runbook, named after the failure.
+
+Additional rehearsal, 2026-12-10: Ali's five-minute provider-overload test
+captured 13 newly observed failed records. The guarded manual procedure
+followed all 13 through to answers, with three on time and ten late,
+confirmed at 17:24:12 CET. This replaces the earlier untested sweep as our
+documented recovery method; it does not establish the outcomes of Julia's
+separate December 9 cohort. See [the evidence appendix](evidence/2026-12-10-llm-overloaded.md).
+
+Ali also rehearsed triage-v2 on December 10: routing and its fast page had
+recovered by approximately 13:25 CET, while 154 complaints still awaited
+dispatch. The queue was first observed empty around 13:44, with delayed
+deadline impact recorded in [the runbook](triage-v2.md). Keep these
+observations separate from the December 9 measurements in the table.

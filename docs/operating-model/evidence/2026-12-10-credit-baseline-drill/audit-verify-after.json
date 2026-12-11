@@ -1,0 +1,7 @@
+{
+  "requested_utc": "2026-12-10T20:09:54.531288+00:00",
+  "acknowledged_utc": "2026-12-10T20:09:54.968896+00:00",
+  "returncode": 0,
+  "stdout": "chain intact: 2598 decisions, 0 of them erased, head acc0414d341ab001...\n",
+  "stderr": ""
+}

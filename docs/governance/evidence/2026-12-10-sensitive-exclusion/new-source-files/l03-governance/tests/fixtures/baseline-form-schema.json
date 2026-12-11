@@ -1,0 +1,249 @@
+{
+  "$defs": {
+    "Answers": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "no checking account",
+            "below 0 EUR",
+            "0 to 200 EUR",
+            "200 EUR or more, or salary for at least 1 year"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "duration": {
+          "maximum": 120,
+          "minimum": 1,
+          "title": "Duration",
+          "type": "integer"
+        },
+        "credit_history": {
+          "enum": [
+            "delay in paying off in the past",
+            "critical account or other credits elsewhere",
+            "no credits taken or all credits paid back duly",
+            "existing credits paid back duly till now",
+            "all credits at this bank paid back duly"
+          ],
+          "title": "Credit History",
+          "type": "string"
+        },
+        "purpose": {
+          "enum": [
+            "others",
+            "car (new)",
+            "car (used)",
+            "furniture or equipment",
+            "radio or television",
+            "domestic appliances",
+            "repairs",
+            "education",
+            "vacation",
+            "retraining",
+            "business"
+          ],
+          "title": "Purpose",
+          "type": "string"
+        },
+        "amount": {
+          "maximum": 100000,
+          "minimum": 100,
+          "title": "Amount",
+          "type": "integer"
+        },
+        "savings": {
+          "enum": [
+            "unknown or no savings account",
+            "below 100 EUR",
+            "100 to 500 EUR",
+            "500 to 1000 EUR",
+            "1000 EUR or more"
+          ],
+          "title": "Savings",
+          "type": "string"
+        },
+        "employment_duration": {
+          "enum": [
+            "unemployed",
+            "less than 1 year",
+            "1 to 4 years",
+            "4 to 7 years",
+            "7 years or more"
+          ],
+          "title": "Employment Duration",
+          "type": "string"
+        },
+        "installment_rate": {
+          "enum": [
+            "35% or more",
+            "25% to 35%",
+            "20% to 25%",
+            "below 20%"
+          ],
+          "title": "Installment Rate",
+          "type": "string"
+        },
+        "personal_status_sex": {
+          "enum": [
+            "male, divorced or separated",
+            "female, non-single, or male, single",
+            "male, married or widowed",
+            "female, single"
+          ],
+          "title": "Personal Status Sex",
+          "type": "string"
+        },
+        "other_debtors": {
+          "enum": [
+            "none",
+            "co-applicant",
+            "guarantor"
+          ],
+          "title": "Other Debtors",
+          "type": "string"
+        },
+        "present_residence": {
+          "enum": [
+            "less than 1 year",
+            "1 to 4 years",
+            "4 to 7 years",
+            "7 years or more"
+          ],
+          "title": "Present Residence",
+          "type": "string"
+        },
+        "property": {
+          "enum": [
+            "unknown or no property",
+            "car or other",
+            "building society savings or life insurance",
+            "real estate"
+          ],
+          "title": "Property",
+          "type": "string"
+        },
+        "age": {
+          "maximum": 99,
+          "minimum": 18,
+          "title": "Age",
+          "type": "integer"
+        },
+        "other_installment_plans": {
+          "enum": [
+            "bank",
+            "stores",
+            "none"
+          ],
+          "title": "Other Installment Plans",
+          "type": "string"
+        },
+        "housing": {
+          "enum": [
+            "for free",
+            "rent",
+            "own"
+          ],
+          "title": "Housing",
+          "type": "string"
+        },
+        "number_credits": {
+          "enum": [
+            "1",
+            "2 to 3",
+            "4 to 5",
+            "6 or more"
+          ],
+          "title": "Number Credits",
+          "type": "string"
+        },
+        "job": {
+          "enum": [
+            "unemployed or unskilled, non-resident",
+            "unskilled, resident",
+            "skilled employee or official",
+            "manager, self-employed or highly qualified employee"
+          ],
+          "title": "Job",
+          "type": "string"
+        },
+        "people_liable": {
+          "enum": [
+            "3 or more",
+            "0 to 2"
+          ],
+          "title": "People Liable",
+          "type": "string"
+        },
+        "telephone": {
+          "enum": [
+            "no",
+            "yes, under the applicant's name"
+          ],
+          "title": "Telephone",
+          "type": "string"
+        },
+        "foreign_worker": {
+          "enum": [
+            "yes",
+            "no"
+          ],
+          "title": "Foreign Worker",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "duration",
+        "credit_history",
+        "purpose",
+        "amount",
+        "savings",
+        "employment_duration",
+        "installment_rate",
+        "personal_status_sex",
+        "other_debtors",
+        "present_residence",
+        "property",
+        "age",
+        "other_installment_plans",
+        "housing",
+        "number_credits",
+        "job",
+        "people_liable",
+        "telephone",
+        "foreign_worker"
+      ],
+      "title": "Answers",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "What the web form posts to the gateway.",
+  "properties": {
+    "applicant_ref": {
+      "pattern": "^A\\d{8}$",
+      "title": "Applicant Ref",
+      "type": "string"
+    },
+    "form_version": {
+      "enum": [
+        "2026.11",
+        "2026.12"
+      ],
+      "title": "Form Version",
+      "type": "string"
+    },
+    "answers": {
+      "$ref": "#/$defs/Answers"
+    }
+  },
+  "required": [
+    "applicant_ref",
+    "form_version",
+    "answers"
+  ],
+  "title": "Application",
+  "type": "object"
+}

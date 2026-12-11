@@ -1,0 +1,17 @@
+/usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_artifact_contract_and_full_dataset_invariance_with_positive_control (test_fitted_exclusion.FittedExclusionTests.test_artifact_contract_and_full_dataset_invariance_with_positive_control) ... ok
+test_real_models_decider_results_reasons_and_audit_retention (test_fitted_exclusion.FittedExclusionTests.test_real_models_decider_results_reasons_and_audit_retention) ... ok
+test_batch_validates_book_before_sending (test_sensitive_exclusion.SensitiveExclusionTests.test_batch_validates_book_before_sending) ... ok
+test_both_assessment_paths_use_only_model_reasons_with_positive_control (test_sensitive_exclusion.SensitiveExclusionTests.test_both_assessment_paths_use_only_model_reasons_with_positive_control) ... ok
+test_both_model_paths_invariant_to_audit_values_and_retain_them (test_sensitive_exclusion.SensitiveExclusionTests.test_both_model_paths_invariant_to_audit_values_and_retain_them) ... ok
+test_collection_contract_matches_pinned_baseline_exactly (test_sensitive_exclusion.SensitiveExclusionTests.test_collection_contract_matches_pinned_baseline_exactly) ... ok
+test_legacy_flat_audit_hash_chain_and_display_are_unchanged (test_sensitive_exclusion.SensitiveExclusionTests.test_legacy_flat_audit_hash_chain_and_display_are_unchanged) ... ok
+test_new_audit_hash_covers_both_groups_and_erasure_clears_both (test_sensitive_exclusion.SensitiveExclusionTests.test_new_audit_hash_covers_both_groups_and_erasure_clears_both) ... ok
+test_scorer_http_requires_exact_model_fields (test_sensitive_exclusion.SensitiveExclusionTests.test_scorer_http_requires_exact_model_fields) ... ok
+test_training_and_cards_select_17_columns_without_fitting_models (test_sensitive_exclusion.SensitiveExclusionTests.test_training_and_cards_select_17_columns_without_fitting_models) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.228s
+
+OK

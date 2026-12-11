@@ -1,0 +1,342 @@
+diff --git a/l03-governance/lab/audit.py b/l03-governance/lab/audit.py
+index f74cbab..c3aa066 100644
+--- a/l03-governance/lab/audit.py
++++ b/l03-governance/lab/audit.py
+@@ -31,7 +31,7 @@ from datetime import datetime, timezone
+ import psycopg
+ from psycopg.types.json import Jsonb
+ 
+-from lab.data import FEATURES, LABELS, QUESTIONS
++from lab.data import AUDIT_FEATURE_FORMAT, FEATURES, LABELS, QUESTIONS
+ 
+ DSN = os.environ.get("AUDIT_DSN", "postgresql://lab:lab@postgres:5432/credit")
+ # How long a decision must be kept before it may be erased. Lab time: 900 s
+@@ -49,7 +49,7 @@ CREATE TABLE IF NOT EXISTS decisions (
+     form_version  text NOT NULL,
+     model_version text NOT NULL,
+     letter_version text NOT NULL,
+-    features      jsonb,             -- personal: the 20 answers, as codes
++    features      jsonb,             -- personal: model/audit groups, or legacy flat answers
+     p_good        double precision,
+     decision      text NOT NULL,
+     reasons       jsonb,             -- personal: they quote the answers
+@@ -194,11 +194,18 @@ def show(conn, app_id: str) -> None:
+     for key in HASHED + ("erased_at",):
+         value = decision[key]
+         if key == "features" and value:
+-            # The answers as the applicant gave them, in the form's own words.
+-            print("answers")
+-            for f in FEATURES:
+-                shown = LABELS[f][value[f]] if f in LABELS else value[f]
+-                print(f"  {QUESTIONS[f] + ':':{WIDTH}} {shown}")
++            # Preserve reading of legacy flat records without rewriting their
++            # content or hash. New groups are separate within the same JSON;
++            # this does not create independent database access controls.
++            groups = (("model inputs", value["model_inputs"]),
++                      ("audit only (excluded from scoring)", value["audit_only"])) \
++                if value.get("format") == AUDIT_FEATURE_FORMAT else (("answers", value),)
++            for title, answers in groups:
++                print(title)
++                for f in FEATURES:
++                    if f in answers:
++                        shown = LABELS[f][answers[f]] if f in LABELS else answers[f]
++                        print(f"  {QUESTIONS[f] + ':':{WIDTH}} {shown}")
+             continue
+         print(f"{key:15} {json.dumps(value) if isinstance(value, (dict, list)) else value}")
+     if decision["erased_at"]:
+diff --git a/l03-governance/lab/batch.py b/l03-governance/lab/batch.py
+index 195a9c9..13d76eb 100644
+--- a/l03-governance/lab/batch.py
++++ b/l03-governance/lab/batch.py
+@@ -16,6 +16,7 @@ import httpx
+ from prometheus_client import Counter, Gauge, start_http_server
+ 
+ from lab.common import REDIS, fault_on
++from lab.data import require_model_inputs
+ 
+ SCORER = os.environ.get("SCORER_URL", "http://scorer:8000")
+ INTERVAL = int(os.environ.get("BATCH_INTERVAL", "300"))
+@@ -31,7 +32,9 @@ AT_RISK = Gauge("book_at_risk_ratio", "Share of the book now scoring below the d
+ 
+ def run_once(http: httpx.Client) -> None:
+     start = time.time()
+-    book = [json.loads(item) for item in REDIS.lrange("book", 0, -1)]   # every approved loan
++    # Do not send audit-only fields to the scorer, including from an old
++    # full-field book. That book needs an explicit migration or a fresh lab.
++    book = [require_model_inputs(json.loads(item)) for item in REDIS.lrange("book", 0, -1)]
+     scores = []
+     # The book in chunks: one request for 20,000 loans would time out.
+     for i in range(0, len(book), CHUNK):
+diff --git a/l03-governance/lab/card.py b/l03-governance/lab/card.py
+index be7b70c..13bae74 100644
+--- a/l03-governance/lab/card.py
++++ b/l03-governance/lab/card.py
+@@ -31,7 +31,7 @@ from sklearn.base import clone
+ from sklearn.metrics import roc_auc_score
+ from sklearn.model_selection import StratifiedKFold
+ 
+-from lab.data import FEATURES, LABELS, load_rows
++from lab.data import MODEL_FEATURES, LABELS, load_rows
+ from lab.scorer import APPROVE_AT, assess
+ from lab.train import make_models
+ 
+@@ -59,7 +59,9 @@ def main(name: str = "gbm") -> None:
+     index, label = MODELS[name]
+     # The whole dataset: the lab's applicants are drawn from these 1,000 rows.
+     rows = load_rows()
+-    X = np.array([[r[f] for f in FEATURES] for r in rows])
++    # Keep full source rows for the unchanged group reporting below; only
++    # the 17 scoring inputs enter fold fitting and loaded-model assessment.
++    X = np.array([[r[f] for f in MODEL_FEATURES] for r in rows])
+     y = np.array([r["credit_risk"] for r in rows])   # 1 repaid, 0 did not
+ 
+     # 1. Out-of-fold probabilities: every row scored by a model trained without it.
+diff --git a/l03-governance/lab/data.py b/l03-governance/lab/data.py
+index fcd2e64..099274f 100644
+--- a/l03-governance/lab/data.py
++++ b/l03-governance/lab/data.py
+@@ -37,10 +37,39 @@ COLUMNS = {
+     "kredit": "credit_risk",
+ }
+ 
+-# What the model is allowed to see. `credit_risk` is the outcome (1 good,
+-# 0 bad): it is what the lender learns months later, never an input.
++# The complete collection contract. `credit_risk` is the outcome (1 good,
++# 0 bad): it is what the lender learns months later, never a form answer.
+ FEATURES = [name for name in COLUMNS.values() if name != "credit_risk"]
+ 
++# Experimental scoring policy: these answers remain available for audit and
++# group measurement, but neither model, its reasons nor the loan book uses them.
++AUDIT_ONLY_FEATURES = ("age", "personal_status_sex", "foreign_worker")
++MODEL_FEATURES = [field for field in FEATURES if field not in AUDIT_ONLY_FEATURES]
++AUDIT_FEATURE_FORMAT = "model-inputs-audit-only-v1"
++
++
++def model_inputs(answers: dict) -> dict:
++    """Project a complete, validated application onto the model's contract."""
++    return {field: answers[field] for field in MODEL_FEATURES}
++
++
++def require_model_inputs(values: dict) -> dict:
++    """Reject loan-book entries with missing or extra fields before transport."""
++    if set(values) != set(MODEL_FEATURES):
++        raise ValueError("expected exactly the model input fields")
++    return model_inputs(values)
++
++
++def audit_features(answers: dict) -> dict:
++    """Keep logically separate groups inside the existing hashed JSON field.
++
++    This is not a separate database permission boundary. Erasing `features`
++    removes both groups, while the existing hash also covers both groups.
++    """
++    return {"format": AUDIT_FEATURE_FORMAT,
++            "model_inputs": model_inputs(answers),
++            "audit_only": {field: answers[field] for field in AUDIT_ONLY_FEATURES}}
++
+ # The three numeric fields, with the range each takes in the data.
+ NUMERIC = {
+     "duration": (4, 72),        # months
+diff --git a/l03-governance/lab/decider.py b/l03-governance/lab/decider.py
+index 9b3f722..128c3a7 100644
+--- a/l03-governance/lab/decider.py
++++ b/l03-governance/lab/decider.py
+@@ -25,6 +25,7 @@ from prometheus_client import Counter, Gauge, Histogram, start_http_server
+ 
+ from lab import audit, letters
+ from lab.common import REDIS, degradation_level, fault_on
++from lab.data import audit_features, model_inputs
+ 
+ WORKERS = int(os.environ.get("DECIDER_WORKERS", "4"))
+ SCORER = os.environ.get("SCORER_URL", "http://scorer:8000")
+@@ -64,7 +65,8 @@ def process(conn, http: httpx.Client, app_id: str) -> None:
+             return finish("manual_review", reason="degradation level 4")
+ 
+         features = json.loads(record["features"])
+-        scored = http.post(f"{SCORER}/score", json={"features": features}).raise_for_status().json()
++        inputs = model_inputs(features)
++        scored = http.post(f"{SCORER}/score", json={"features": inputs}).raise_for_status().json()
+         decision, reasons = scored["decision"], scored["reasons"]
+         # Level 2: no refusal is sent without a person: declines become referrals.
+         if level >= 2 and decision == "decline":
+@@ -77,7 +79,7 @@ def process(conn, http: httpx.Client, app_id: str) -> None:
+             audit.append(conn, {
+                 "app_id": app_id, "applicant_ref": record["applicant_ref"],
+                 "form_version": record["form_version"], "model_version": scored["model_version"],
+-                "letter_version": letters.LETTER_VERSION, "features": features,
++                "letter_version": letters.LETTER_VERSION, "features": audit_features(features),
+                 "p_good": scored["p_good"], "decision": decision, "reasons": reasons, "letter": letter,
+             })
+         except psycopg.Error:
+@@ -91,7 +93,7 @@ def process(conn, http: httpx.Client, app_id: str) -> None:
+                model_version=scored["model_version"], letter=letter)
+         # Approved loans join the book, which the nightly job re-scores.
+         if decision == "approve":
+-            REDIS.lpush("book", json.dumps(features))
++            REDIS.lpush("book", json.dumps(inputs))
+             REDIS.ltrim("book", 0, 19_999)   # keep the book to the last 20,000 loans
+             REDIS.zadd("approved", {app_id: time.time()})   # when the loan started
+     except Exception as error:  # noqa: BLE001 - any other failure ends the application in error
+diff --git a/l03-governance/lab/form.py b/l03-governance/lab/form.py
+index 9411a49..6f84d20 100644
+--- a/l03-governance/lab/form.py
++++ b/l03-governance/lab/form.py
+@@ -55,7 +55,7 @@ class Application(BaseModel):
+ 
+ 
+ def to_codes(answers: dict) -> dict:
+-    """The model's input: each option replaced by its code, numbers kept."""
++    """Collected answers as codes; the decider separates scoring and audit."""
+     codes = {}
+     for field in FEATURES:
+         value = answers[field]
+diff --git a/l03-governance/lab/gateway.py b/l03-governance/lab/gateway.py
+index 7f9c906..c1fad08 100644
+--- a/l03-governance/lab/gateway.py
++++ b/l03-governance/lab/gateway.py
+@@ -32,7 +32,7 @@ def submit(application: Application):
+     REDIS.hset(f"app:{app_id}", mapping={
+         "applicant_ref": application.applicant_ref,
+         "form_version": application.form_version,
+-        # The model's input, each option turned into its code.
++        # All collected answers as codes; the decider selects model inputs.
+         "features": json.dumps(to_codes(application.answers.model_dump())),
+         "status": "queued",
+         "submitted_at": time.time(),
+diff --git a/l03-governance/lab/scorer.py b/l03-governance/lab/scorer.py
+index 5486e0e..23f8cd3 100644
+--- a/l03-governance/lab/scorer.py
++++ b/l03-governance/lab/scorer.py
+@@ -13,10 +13,10 @@ import joblib
+ import numpy as np
+ from fastapi import FastAPI, HTTPException
+ from prometheus_client import Counter, Histogram
+-from pydantic import BaseModel
++from pydantic import BaseModel, ConfigDict, create_model
+ 
+ from lab.common import degradation_level, fault_on, instrument
+-from lab.data import FEATURES, LABELS, QUESTIONS, load_rows
++from lab.data import MODEL_FEATURES, LABELS, QUESTIONS, load_rows
+ 
+ # Trained into the image by lab/train.py.
+ MODELS_DIR = Path("/app/models")
+@@ -35,7 +35,7 @@ _good = [r for r in load_rows() if r["credit_risk"] == 1]   # the 700 good risks
+ TYPICAL = {
+     f: (float(np.median([r[f] for r in _good])) if f not in LABELS
+         else max(LABELS[f], key=lambda code: sum(r[f] == code for r in _good)))
+-    for f in FEATURES
++    for f in MODEL_FEATURES
+ }
+ 
+ # The output-quality SLI is computed from this counter: approvals / all decisions.
+@@ -48,12 +48,20 @@ instrument(app, "scorer")
+ 
+ 
+ # Request bodies, validated by FastAPI before the handler runs.
++ModelInputs = create_model(
++    "ModelInputs", __config__=ConfigDict(extra="forbid"),
++    **{field: (float, ...) for field in MODEL_FEATURES},
++)
++
++
+ class Features(BaseModel):
+-    features: dict[str, float]
++    model_config = ConfigDict(extra="forbid")
++    features: ModelInputs
+ 
+ 
+ class Batch(BaseModel):
+-    rows: list[dict[str, float]]
++    model_config = ConfigDict(extra="forbid")
++    rows: list[ModelInputs]
+ 
+ 
+ def _model() -> tuple[str, object]:
+@@ -79,7 +87,9 @@ def assess(model, row: list) -> tuple[float, str, list[str]]:
+     the platform gives.
+     """
+     # Row 0 is the application; row i+1 has field i swapped for the typical value.
+-    grid = np.array([row] + [row[:i] + [TYPICAL[f]] + row[i + 1:] for i, f in enumerate(FEATURES)])
++    if len(row) != len(MODEL_FEATURES):
++        raise ValueError("assessment requires exactly the model input vector")
++    grid = np.array([row] + [row[:i] + [TYPICAL[f]] + row[i + 1:] for i, f in enumerate(MODEL_FEATURES)])
+     probabilities = model.predict_proba(grid)[:, 1]
+     p_good = float(probabilities[0])   # the probability of repaying
+ 
+@@ -91,14 +101,14 @@ def assess(model, row: list) -> tuple[float, str, list[str]]:
+         gains = probabilities[1:] - p_good   # how much each swap would raise the score
+         # The three largest gains, ignoring any under one point.
+         top = [i for i in np.argsort(gains)[::-1][:3] if gains[i] > 0.01]
+-        reasons = [_describe(FEATURES[i], row[i]) for i in top]
++        reasons = [_describe(MODEL_FEATURES[i], row[i]) for i in top]
+     return p_good, decision, reasons
+ 
+ 
+ @app.post("/score")
+ def score(body: Features):
+     name, model = _model()
+-    row = [body.features[f] for f in FEATURES]   # in the order the model was trained on
++    row = [getattr(body.features, f) for f in MODEL_FEATURES]
+     p_good, decision, reasons = assess(model, row)
+     version = CARD[name]["version"]
+     DECISIONS.labels(decision, version).inc()
+@@ -110,6 +120,6 @@ def score(body: Features):
+ @app.post("/score_batch")
+ def score_batch(body: Batch):
+     name, model = _model()
+-    grid = np.array([[r[f] for f in FEATURES] for r in body.rows])   # one row per loan
++    grid = np.array([[getattr(r, f) for f in MODEL_FEATURES] for r in body.rows])
+     return {"model_version": CARD[name]["version"],
+             "p_good": [round(float(p), 4) for p in model.predict_proba(grid)[:, 1]]}
+diff --git a/l03-governance/lab/train.py b/l03-governance/lab/train.py
+index 6dcad9b..6905162 100644
+--- a/l03-governance/lab/train.py
++++ b/l03-governance/lab/train.py
+@@ -26,13 +26,14 @@ from sklearn.pipeline import make_pipeline
+ from sklearn.preprocessing import OneHotEncoder, StandardScaler
+ from sklearn.compose import ColumnTransformer
+ 
+-from lab.data import FEATURES, LABELS, NUMERIC, load_rows
++from lab.data import AUDIT_ONLY_FEATURES, MODEL_FEATURES, LABELS, NUMERIC, load_rows
+ 
+ MODELS_DIR = Path("/app/models")
+ 
+ # The version each model reports with every decision. A decision that cannot
+ # be traced back to the model version that made it cannot be explained later.
+-VERSIONS = {"gbm": "gbm-2026.11.0", "scorecard": "scorecard-2026.11.0"}
++VERSIONS = {"gbm": "gbm-2026.11.1-no-sensitive",
++            "scorecard": "scorecard-2026.11.1-no-sensitive"}
+ 
+ 
+ def make_models():
+@@ -40,8 +41,8 @@ def make_models():
+     on parts of the data and measure them on the rest."""
+     # Categorical fields are codes, not quantities: "purpose 4" is not twice
+     # "purpose 2". The trees are told so; the scorecard one-hot encodes them.
+-    categorical = [i for i, f in enumerate(FEATURES) if f in LABELS]
+-    numeric = [i for i, f in enumerate(FEATURES) if f in NUMERIC]
++    categorical = [i for i, f in enumerate(MODEL_FEATURES) if f in LABELS]
++    numeric = [i for i, f in enumerate(MODEL_FEATURES) if f in NUMERIC]
+ 
+     gbm = HistGradientBoostingClassifier(
+         max_iter=200, learning_rate=0.05, max_depth=3,
+@@ -58,7 +59,7 @@ def make_models():
+ 
+ def main() -> None:
+     rows = load_rows()
+-    X = np.array([[r[f] for f in FEATURES] for r in rows])
++    X = np.array([[r[f] for f in MODEL_FEATURES] for r in rows])
+     y = np.array([r["credit_risk"] for r in rows])  # 1 = good, 0 = bad
+ 
+     # Hold out a fifth to measure each model on rows it never saw.
+@@ -75,7 +76,9 @@ def main() -> None:
+         # A first, minimal record of what was trained: lesson 3 turns this
+         # into a model card.
+         card[name] = {"version": VERSIONS[name], "holdout_auc": round(float(auc), 3),
+-                      "train_rows": int(len(y_train)), "test_rows": int(len(y_test))}
++                      "train_rows": int(len(y_train)), "test_rows": int(len(y_test)),
++                      "model_features": MODEL_FEATURES,
++                      "audit_only_features": list(AUDIT_ONLY_FEATURES)}
+         print(f"{name}: holdout AUC {auc:.3f}")
+ 
+     (MODELS_DIR / "models.json").write_text(json.dumps(card, indent=2))

@@ -1,0 +1,144 @@
+{
+  "kind": "ops-ghv-l03-baseline-provenance-v1",
+  "source_commit": "400414178990b847684656d30f862d2da3fcb8af",
+  "source_branch": "ali/credit-governance-baseline",
+  "source_clean_before_and_after": true,
+  "project": "ops-ghv-l03-baseline",
+  "phase": "A only: build and offline model cards; application stack and traffic not started",
+  "started_utc": "2026-12-10T19:17:42.861954+00:00",
+  "finished_utc": "2026-12-10T19:18:08.527548+00:00",
+  "build": {
+    "started_utc": "2026-12-10T19:17:43.162347+00:00",
+    "finished_utc": "2026-12-10T19:18:01.668828+00:00",
+    "no_cache": true,
+    "training_executed": true,
+    "image_id": "sha256:0b48a5ec4ffdc488d39c31bdaabafe33a3aefa6ae946ef3bb94f1666866dc5f5",
+    "image_tag": "oais-lab:l03-baseline-4004141-20261210t191637z",
+    "architecture": "arm64",
+    "os": "linux",
+    "previous_image_id": "sha256:16cc4d5ef11c2c89e738037ece64c160c097b986841bf7a886bb61319d0d91a7",
+    "preserved_previous_image_tag": "oais-lab:l03-prebaseline-20261210t191637z",
+    "base_image_reference": "docker.io/library/python:3.12-slim@sha256:d85015f061f0c189e6cc615135bf107d344b9eedcfaaf9d13c45aca0377c6a35"
+  },
+  "model_card_runs": {
+    "gbm": {
+      "started_utc": "2026-12-10T19:18:02.380798+00:00",
+      "finished_utc": "2026-12-10T19:18:05.624886+00:00",
+      "exit_code": 0,
+      "command_in_lab_directory": "docker compose -p ops-ghv-l03-baseline -f compose.yaml run --rm --no-deps -T scorer python -m lab.card"
+    },
+    "scorecard": {
+      "started_utc": "2026-12-10T19:18:05.625885+00:00",
+      "finished_utc": "2026-12-10T19:18:08.178309+00:00",
+      "exit_code": 0,
+      "command_in_lab_directory": "docker compose -p ops-ghv-l03-baseline -f compose.yaml run --rm --no-deps -T scorer python -m lab.card --model scorecard"
+    }
+  },
+  "dataset": {
+    "name": "South German Credit",
+    "citation_year": 2020,
+    "doi": "https://doi.org/10.24432/C5QG88",
+    "bundle_declared_download_date": "2026-11-05",
+    "bundle_declared_license": "CC BY 4.0",
+    "version_identity": "pinned commit and SHA256; no separate dataset release tag stated",
+    "rows": 1000,
+    "columns_including_target": 21,
+    "input_features": 20,
+    "target": "kredit -> credit_risk; 1=good, 0=bad",
+    "target_counts": {
+      "1": 700,
+      "0": 300
+    },
+    "age_min": 19,
+    "age_max": 75,
+    "personal_status_sex_code_counts": {
+      "2": 310,
+      "3": 548,
+      "4": 92,
+      "1": 50
+    },
+    "foreign_worker_code_counts": {
+      "2": 963,
+      "1": 37
+    },
+    "consistent_row_lengths": true,
+    "uci_metadata_independently_refreshed": true,
+    "uci_source_url": "https://archive.ics.uci.edu/dataset/573/south%2Bgerman%2Bcredit",
+    "uci_source_checked_date": "2026-12-10",
+    "new_uci_byte_download_comparison_performed": false
+  },
+  "source_file_sha256": {
+    "l03-governance/.gitignore": "58a7f71b2ac8d7a86bb14fa0e240b5799d2879b513e638f813efe5f66273ca29",
+    "l03-governance/Dockerfile": "20987efca5c8cf1862257ef09318c10670e9b87b35f00307d802124695a96636",
+    "l03-governance/README.md": "9ceed73eb4ae22756c5bcb68f793fcb1818fe660d5337035b3ab4b23a2dd428e",
+    "l03-governance/compose.yaml": "8e2a6e4ed1247e516d90682b2138da861fd252ed8862e8b900cb6efb6464c69d",
+    "l03-governance/data/README.md": "718509c298694432c62bc7647f430e6c28f147c306d8814090d65e059a15f3f5",
+    "l03-governance/data/SouthGermanCredit.asc": "921fdae321892628147363b74d675d0f9b2fc940e8989064a771b693622313b6",
+    "l03-governance/data/codetable.txt": "bb9bab3f2622e0144d323d5a70699fd794d1470ec5d998987f51f7da52679efc",
+    "l03-governance/grafana/dashboards/slo.json": "2332a5b29d8b0982f6b96699e65f2dd325a9d6bc5d6769153d960dd148c2ae9f",
+    "l03-governance/grafana/provisioning/dashboards/lab.yaml": "74b136ca83e42269e3e172c08007b8da1bd9dc9955566463c54dced06c3707d8",
+    "l03-governance/grafana/provisioning/datasources/prometheus.yaml": "fedebb8a55ef974154bdac73da2f4f3cde881c2854ff2438d22d36e13f7a9ff5",
+    "l03-governance/lab/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "l03-governance/lab/audit.py": "73c99172498ddeb8945ece44a685b83907a275242bdb11ba210b7ae7cd2a3234",
+    "l03-governance/lab/batch.py": "97d200a305ca7cee127ab8f279c2d27f0ba780585774035bf36a258cd29f9dc2",
+    "l03-governance/lab/card.py": "801bc6c8e2890f4d0cd9a84c30ea205faab676499f1a8f4d68df9116cebe981e",
+    "l03-governance/lab/check.py": "5bc18941587fc33c7abade086dc3ac8cfc9d5c8b58105be41030a46de46f8274",
+    "l03-governance/lab/common.py": "6e89e751584f50c42769144766dcb2bf128470c6582855e5ad96f15dc4711fd1",
+    "l03-governance/lab/data.py": "576e0e631c0ac15a18fe2789c312458a5f14360b1e808c4b52f7fa37b1293969",
+    "l03-governance/lab/decider.py": "14d2464f4fb23451c4e0fae2a453a2996a40cd787ca2b988bcdae970c02fb3b1",
+    "l03-governance/lab/faults.py": "7f78a427d30896165e7f01b568051bc7d05f0c08a211522a4e05cdbdb9d42798",
+    "l03-governance/lab/form.py": "fb5380f64ca37d63b30184744423b06ea158ea842d6b3d8129431a9b69af1e09",
+    "l03-governance/lab/gateway.py": "cb66a031b8b34208d9d20dea713a2bf3b7592e2a5057438e6394d9614566129d",
+    "l03-governance/lab/letters.py": "1fec21ab5175853166722e9d3507acb5d0c062778a1da3e69a3981ecba3be45d",
+    "l03-governance/lab/loadgen.py": "f019f5db1ba67a86ea164fc6c4b48661aafbd089916cd89f62c7ed84af8efcc2",
+    "l03-governance/lab/scorer.py": "40b5d06edc93ecf148300bc17aac6f7ee5d9b9c202b555ad3cd4d098a578548f",
+    "l03-governance/lab/train.py": "aedc7b0d47f79b42c459d6135b54c4b2874289a540aa474425f91d371f9281c3",
+    "l03-governance/prometheus/prometheus.yml": "248d9b10e4cde39b69f7d232b8f7ac8ee28b423295146d27d03a20b779cc5b34",
+    "l03-governance/prometheus/rules.yml": "615e39fb756ed6bb9c0900740a9718a8064e4095aabb2756db2e97aa3b800945",
+    "l03-governance/requirements.txt": "691dd4c2fd6ff49d232e72a86d99a441bb27d962a36bab8c69c85204fc6466ff",
+    "l03-governance/slo/build.py": "306f392e6165f55c8a2cd7cede23be48722a6810c444a402d706e523e43a84c2",
+    "l03-governance/slo/slos.py": "11113b4d39d2b9e4dcd797196b32815f5898416d7122f8cc9a6f130f4485d4ec"
+  },
+  "model_artifact_sha256": {
+    "gbm.joblib": "f6d8958b3a262e246c4c46ece63a3a3892fe7a6abd2e67d3af0b24a64431e6d6",
+    "models.json": "0e5281009d1ffdbcb67d689d30615f8e279790f3d05dd727dfbbc66e61dd61fb",
+    "scorecard.joblib": "e0eaa3c0ac0d1e497f416af9cb0bebed4c12f27974bb4df58f6d441c2e9bef9b"
+  },
+  "models": {
+    "gbm": {
+      "version": "gbm-2026.11.0",
+      "holdout_auc": 0.826,
+      "train_rows": 800,
+      "test_rows": 200
+    },
+    "scorecard": {
+      "version": "scorecard-2026.11.0",
+      "holdout_auc": 0.81,
+      "train_rows": 800,
+      "test_rows": 200
+    }
+  },
+  "evidence_file_sha256": {
+    "README.md": "f677db3cb1df6d7c5233add371b3a4685fb2aed21c3b57ebf1ee72dc78ea00a8",
+    "baseline-comparison.json": "8a85f8b3ecb2755a87a54a4459662a1a5059bb85372dd3f116a2a419b1ded460",
+    "build.log": "ae229283300dbf987a3313b1f23b1cc87a6d073199a33eb6095cd771ea5b5cde",
+    "gbm-card.txt": "961265254268facd898b00e7c4a83a23c90c5dff8ac0c8b3880a4f98486c34b6",
+    "installed-packages.txt": "4f9e2972c254a92da0ed4bf46185b581c4abcd3fc152f4a45a81876737c30ecb",
+    "model-artifacts.json": "b2aa8e134e09dbf1225c2bef79b98e0e3937f211baa85e068f6b748dab07209e",
+    "scorecard-card.txt": "5245deaec6d631aa538862c2af511515e439d0bb9fefc9038fbee72640a32fe8",
+    "uci-source-check-2026-12-10.md": "e808773a63812c7308a9c6b7a17e82d80938a3d96a2f8c5c6929f32b230bf1ca"
+  },
+  "external_run_evidence": "rehearsal-evidence/l03-governance/baseline-20261210T191637Z-e4mzm2ei",
+  "external_execution_journal_sha256": "50f8a7a2f379149e6dc3ae6f0a59534795506309dd5c07d36f8c4a30105b8f0e",
+  "application_stack_started": false,
+  "application_traffic_started": false,
+  "running_project_containers_after": 0,
+  "sensitive_attribute_policy": "pending group choice; no variant trained or selected",
+  "limits": [
+    "Printed metrics retain the supplied scripts precision; no confidence intervals were computed.",
+    "OOF ranking/approval metrics are internal validation on one historical dataset. Loaded-model all-row decisions include training rows.",
+    "No serving, runtime audit, live SLI, external-population, calibration or intersectional validation is claimed."
+  ],
+  "installed_packages_inventory_sha256": "4f9e2972c254a92da0ed4bf46185b581c4abcd3fc152f4a45a81876737c30ecb",
+  "separate_package_wheel_hashes_collected": false
+}

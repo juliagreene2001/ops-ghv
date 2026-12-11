@@ -1,0 +1,13 @@
+# Use with compose.yaml only for the approved exclusion experiment.
+# A distinct image tag keeps the baseline image and all five Python roles aligned.
+services:
+  gateway:
+    image: oais-lab:l03-no-sensitive
+  decider:
+    image: oais-lab:l03-no-sensitive
+  scorer:
+    image: oais-lab:l03-no-sensitive
+  batch:
+    image: oais-lab:l03-no-sensitive
+  loadgen:
+    image: oais-lab:l03-no-sensitive

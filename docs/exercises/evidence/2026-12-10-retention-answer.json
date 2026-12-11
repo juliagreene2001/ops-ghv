@@ -1,0 +1,261 @@
+{
+  "kind": "same-complaint post-maintenance answer followup",
+  "observed_unix": 1796932164.7043462,
+  "captured_unix": 1796932165.458168,
+  "observation_context": "After the light-window/build gate closed at1796931769.9849222; background L03 work may overlap. This followup is not an unloaded performance baseline.",
+  "source_capture": "capture-194924Z.json",
+  "source_capture_sha256": "9b7f7902d742ef62a2b2c4af0058adddcf2e2b3377f66be4ece3a72c388106cf",
+  "complaint_id": "e5736ee74c844b54929b17a5cd563018",
+  "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+  "complete_through_answer": true,
+  "checks": {
+    "receipt_after_maintenance": true,
+    "all_four_stage_logs": true,
+    "all_event_trace_ids_match": true,
+    "all_log_span_ids_present": true,
+    "all_span_trace_ids_match": true,
+    "no_error_spans": true,
+    "all_nonroot_parents_present": true,
+    "triage_pickup_answer_spans": true,
+    "both_llm_services_in_tempo": true,
+    "phoenix_matches_all_tempo_llm_span_ids": true,
+    "tempo_llm_content_present": true,
+    "phoenix_llm_content_present": true
+  },
+  "logs": [
+    {
+      "ns": 1796931592627103744,
+      "event": "complaint received",
+      "service": "gateway",
+      "complaint_id": "e5736ee74c844b54929b17a5cd563018",
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "span_id": "a8587a7cace5b95f"
+    },
+    {
+      "ns": 1796931593081464320,
+      "event": "complaint routed",
+      "service": "triage",
+      "complaint_id": "e5736ee74c844b54929b17a5cd563018",
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "span_id": "1c4c931f90abedec",
+      "outcome": "routed",
+      "seconds_since_receipt": "0.455"
+    },
+    {
+      "ns": 1796931628637960960,
+      "event": "draft written",
+      "service": "drafter",
+      "complaint_id": "e5736ee74c844b54929b17a5cd563018",
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "span_id": "0e4402f81d7a88e7",
+      "source": "llm"
+    },
+    {
+      "ns": 1796932156517188096,
+      "event": "complaint answered",
+      "service": "world",
+      "complaint_id": "e5736ee74c844b54929b17a5cd563018",
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "span_id": "35abeaf31a298586",
+      "within_deadline": "yes"
+    }
+  ],
+  "tempo_spans": [
+    {
+      "name": "POST",
+      "service": "world",
+      "span_id": "93db2bbe2afdd445",
+      "parent_span_id": null,
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "start_ns": "1796931592625194169",
+      "end_ns": "1796931592627683753",
+      "status": null,
+      "complaint_id": null,
+      "llm": false,
+      "input_content_present": false,
+      "output_content_present": false
+    },
+    {
+      "name": "POST /complaints",
+      "service": "gateway",
+      "span_id": "a8587a7cace5b95f",
+      "parent_span_id": "93db2bbe2afdd445",
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "start_ns": "1796931592625728378",
+      "end_ns": "1796931592627649378",
+      "status": null,
+      "complaint_id": "e5736ee74c844b54929b17a5cd563018",
+      "llm": false,
+      "input_content_present": false,
+      "output_content_present": false
+    },
+    {
+      "name": "queue wait",
+      "service": "triage",
+      "span_id": "13e1ec0a7ba82cfe",
+      "parent_span_id": "a8587a7cace5b95f",
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "start_ns": "1796931592626232320",
+      "end_ns": "1796931592627450169",
+      "status": null,
+      "complaint_id": "e5736ee74c844b54929b17a5cd563018",
+      "llm": false,
+      "input_content_present": false,
+      "output_content_present": false
+    },
+    {
+      "name": "triage",
+      "service": "triage",
+      "span_id": "1c4c931f90abedec",
+      "parent_span_id": "a8587a7cace5b95f",
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "start_ns": "1796931592627480919",
+      "end_ns": "1796931593081549420",
+      "status": null,
+      "complaint_id": "e5736ee74c844b54929b17a5cd563018",
+      "llm": false,
+      "input_content_present": false,
+      "output_content_present": false
+    },
+    {
+      "name": "triage attempt",
+      "service": "triage",
+      "span_id": "8d87777174e6e037",
+      "parent_span_id": "1c4c931f90abedec",
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "start_ns": "1796931592627878794",
+      "end_ns": "1796931593081126961",
+      "status": null,
+      "complaint_id": null,
+      "llm": false,
+      "input_content_present": false,
+      "output_content_present": false
+    },
+    {
+      "name": "messages.create",
+      "service": "triage",
+      "span_id": "ad049680e8d1381e",
+      "parent_span_id": "8d87777174e6e037",
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "start_ns": "1796931592628026294",
+      "end_ns": "1796931593081083253",
+      "status": "STATUS_CODE_OK",
+      "complaint_id": null,
+      "llm": true,
+      "input_content_present": true,
+      "output_content_present": true
+    },
+    {
+      "name": "agent opens complaint",
+      "service": "world",
+      "span_id": "854b759003cd7495",
+      "parent_span_id": "a8587a7cace5b95f",
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "start_ns": "1796931628242560547",
+      "end_ns": "1796931628639702047",
+      "status": null,
+      "complaint_id": "e5736ee74c844b54929b17a5cd563018",
+      "llm": false,
+      "input_content_present": false,
+      "output_content_present": false
+    },
+    {
+      "name": "POST",
+      "service": "world",
+      "span_id": "06859046650d06e5",
+      "parent_span_id": "854b759003cd7495",
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "start_ns": "1796931628246416755",
+      "end_ns": "1796931628639038047",
+      "status": null,
+      "complaint_id": null,
+      "llm": false,
+      "input_content_present": false,
+      "output_content_present": false
+    },
+    {
+      "name": "POST /drafts",
+      "service": "drafter",
+      "span_id": "0e4402f81d7a88e7",
+      "parent_span_id": "06859046650d06e5",
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "start_ns": "1796931628247115047",
+      "end_ns": "1796931628638875422",
+      "status": null,
+      "complaint_id": "e5736ee74c844b54929b17a5cd563018",
+      "llm": false,
+      "input_content_present": false,
+      "output_content_present": false
+    },
+    {
+      "name": "messages.create",
+      "service": "drafter",
+      "span_id": "306209b88efb6214",
+      "parent_span_id": "0e4402f81d7a88e7",
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "start_ns": "1796931628247937172",
+      "end_ns": "1796931628637861256",
+      "status": "STATUS_CODE_OK",
+      "complaint_id": null,
+      "llm": true,
+      "input_content_present": true,
+      "output_content_present": true
+    },
+    {
+      "name": "complaint answered",
+      "service": "world",
+      "span_id": "35abeaf31a298586",
+      "parent_span_id": "a8587a7cace5b95f",
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "start_ns": "1796932156516909416",
+      "end_ns": "1796932156517834666",
+      "status": null,
+      "complaint_id": "e5736ee74c844b54929b17a5cd563018",
+      "llm": false,
+      "input_content_present": false,
+      "output_content_present": false
+    }
+  ],
+  "phoenix": [
+    {
+      "project": "default",
+      "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
+      "num_spans": 2,
+      "has_more_spans": false,
+      "spans": [
+        {
+          "id": "U3BhbjozMTg2OA==",
+          "name": "messages.create",
+          "spanKind": "llm",
+          "startTime": "2026-12-10T19:40:28.247937+00:00",
+          "endTime": "2026-12-10T19:40:28.637861+00:00",
+          "parentId": "0e4402f81d7a88e7",
+          "context": {
+            "traceId": "397dcdc3805f4719c3f86681ffa739dd",
+            "spanId": "306209b88efb6214"
+          },
+          "input_content_present": true,
+          "output_content_present": true
+        },
+        {
+          "id": "U3BhbjozMTc1OA==",
+          "name": "messages.create",
+          "spanKind": "llm",
+          "startTime": "2026-12-10T19:39:52.628026+00:00",
+          "endTime": "2026-12-10T19:39:53.081083+00:00",
+          "parentId": "8d87777174e6e037",
+          "context": {
+            "traceId": "397dcdc3805f4719c3f86681ffa739dd",
+            "spanId": "ad049680e8d1381e"
+          },
+          "input_content_present": true,
+          "output_content_present": true
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "One complete complaint path is not a trace-retention population estimate.",
+    "Expiry and exact-age physical removal remain unverified."
+  ]
+}

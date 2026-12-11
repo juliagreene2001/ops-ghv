@@ -9,7 +9,7 @@
 #       the gateway's API http://localhost:8400/docs
 #
 # A port already used on your machine? Set another in a `.env` file next to
-# this one, e.g. GRAFANA_PORT=3300, then `docker compose up -d` again.
+# this one, e.g. GRAFANA_PORT=127.0.0.1:3300 (see .env.example), then `docker compose up -d` again.
 
 # Every Python service is built from the same image and differs only by its
 # command. The `x-` block is not a service: it is reused below with `<<: *python`.
@@ -68,7 +68,7 @@ services:
     ports:
       # Your machine's port 8400 reaches the gateway's 8000, so you can call
       # the API from a browser or a terminal.
-      - "${GATEWAY_PORT:-8400}:8000"
+      - "${GATEWAY_PORT:-127.0.0.1:8400}:8000"
 
   triage:
     <<: *python
@@ -133,11 +133,14 @@ services:
       - ./tempo/tempo.yaml:/etc/tempo.yaml:ro
       - tempo-data:/var/tempo
 
-  # The log store, with its own default single-machine configuration.
+  # The log store, with persistent data and the reviewed local retention policy.
   loki:
     image: grafana/loki:3.7.10
     restart: unless-stopped
-    command: ["-config.file=/etc/loki/local-config.yaml"]
+    command: ["-config.file=/etc/loki/retention.yaml"]
+    volumes:
+      - ./loki/retention.yaml:/etc/loki/retention.yaml:ro
+      - loki-data:/tmp/loki
 
   # LLM-specific tracing: prompts, answers, tokens and cost per call.
   # Free to self-host; source-available (Elastic License 2.0), not open source.
@@ -153,8 +156,13 @@ services:
       # statistics sent to Arize.
       PHOENIX_TELEMETRY_ENABLED: "false"
       PHOENIX_LOG_SQL: "false"
+      PHOENIX_WORKING_DIR: /phoenix-data
+      # Existing databases also need the hourly policy helper; see docs/retention.md.
+      PHOENIX_DEFAULT_RETENTION_POLICY_DAYS: "1"
+    volumes:
+      - phoenix-data:/phoenix-data
     ports:
-      - "${PHOENIX_PORT:-6006}:6006"
+      - "${PHOENIX_PORT:-127.0.0.1:6006}:6006"
 
   # Collects every service's /metrics every 5 seconds and evaluates the SLO
   # rules in prometheus/rules.yml.
@@ -168,7 +176,7 @@ services:
       - ./prometheus:/etc/prometheus:ro
       - prometheus-data:/prometheus
     ports:
-      - "${PROMETHEUS_PORT:-9090}:9090"
+      - "${PROMETHEUS_PORT:-127.0.0.1:9090}:9090"
 
   # Dashboards. Sign-in is switched off: acceptable on your own laptop,
   # never on a machine anyone else can reach.
@@ -184,10 +192,12 @@ services:
       - ./grafana/provisioning:/etc/grafana/provisioning:ro
       - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
     ports:
-      - "${GRAFANA_PORT:-3000}:3000"
+      - "${GRAFANA_PORT:-127.0.0.1:3000}:3000"
     depends_on:
       - prometheus
 
 volumes:
   prometheus-data:
   tempo-data:
+  loki-data:
+  phoenix-data:

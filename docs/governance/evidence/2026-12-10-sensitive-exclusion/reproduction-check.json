@@ -1,0 +1,7 @@
+{
+  "base": "400414178990b847684656d30f862d2da3fcb8af",
+  "candidate_commit": "e23029dc68e432ee0a03d5ade4bb1fc80a209911",
+  "patch_applied_cleanly": true,
+  "files_byte_identical": 15,
+  "source_patch_sha256": "edfc11561fb11b817baa51cb0549ee50abc69bde804b9dd5e2824ca3cf3eb869"
+}

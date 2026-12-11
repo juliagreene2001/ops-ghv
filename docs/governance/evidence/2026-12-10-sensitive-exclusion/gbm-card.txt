@@ -1,0 +1,25 @@
+model gbm-2026.11.1-no-sensitive: holdout AUC 0.808 on 200 rows; 5-fold AUC 0.796 on all 1000
+production model on all rows: approve 64.8%, refer 14.5%, decline 20.7%
+refusals and referrals citing age, sex or foreign-worker status: 0 of 352 (0.0%)
+  ... citing age: 0
+  ... citing personal_status_sex: 0
+  ... citing foreign_worker: 0
+
+by age  (* = out-of-fold, each row scored by a model that never saw it)
+group                                         n    bad   AUC*  approved*  bad|appr*  approved  refused
+18-24                                       150  41.3%  0.768      52.0%      24.4%     49.3%    30.0%
+25-34                                       397  32.7%  0.790      61.5%      16.0%     62.2%    22.7%
+35-49                                       330  22.4%  0.802      74.8%      12.6%     74.5%    13.3%
+50+                                         123  27.6%  0.790      69.9%      15.1%     65.9%    22.8%
+
+by personal status and sex  (* = out-of-fold, each row scored by a model that never saw it)
+group                                         n    bad   AUC*  approved*  bad|appr*  approved  refused
+female, non-single, or male, single         310  35.2%  0.781      61.9%      18.8%     58.7%    24.8%
+female, single                               92  27.2%  0.826      67.4%      12.9%     69.6%    16.3%
+male, divorced or separated                  50  40.0%  0.763      58.0%      27.6%     54.0%    28.0%
+male, married or widowed                    548  26.6%  0.804      67.9%      13.4%     68.4%    18.4%
+
+by foreign worker  (* = out-of-fold, each row scored by a model that never saw it)
+group                                         n    bad   AUC*  approved*  bad|appr*  approved  refused
+no                                          963  30.7%  0.794      65.0%      16.1%     64.3%    21.1%
+yes                                          37  10.8%    nan      78.4%       3.4%     78.4%    10.8%

@@ -1,0 +1,179 @@
+{
+  "kind": "ops-ghv-sensitive-exclusion-provenance-v1",
+  "source_base_commit": "400414178990b847684656d30f862d2da3fcb8af",
+  "branch": "ali/credit-sensitive-exclusion",
+  "source_changes_uncommitted_at_build": true,
+  "source_file_sha256": {
+    "l03-governance/.gitignore": "58a7f71b2ac8d7a86bb14fa0e240b5799d2879b513e638f813efe5f66273ca29",
+    "l03-governance/Dockerfile": "20987efca5c8cf1862257ef09318c10670e9b87b35f00307d802124695a96636",
+    "l03-governance/EXPERIMENT.md": "5f4bc8620007fa63124c93d1028918a58d449d331439de81754ed4fe861a6abe",
+    "l03-governance/README.md": "9ceed73eb4ae22756c5bcb68f793fcb1818fe660d5337035b3ab4b23a2dd428e",
+    "l03-governance/compose.experiment.yaml": "90962d95ee50d805fe9cae995ad39585c77bc94aa9ddcfb07e112dce798905fe",
+    "l03-governance/compose.yaml": "8e2a6e4ed1247e516d90682b2138da861fd252ed8862e8b900cb6efb6464c69d",
+    "l03-governance/data/README.md": "718509c298694432c62bc7647f430e6c28f147c306d8814090d65e059a15f3f5",
+    "l03-governance/data/SouthGermanCredit.asc": "921fdae321892628147363b74d675d0f9b2fc940e8989064a771b693622313b6",
+    "l03-governance/data/codetable.txt": "bb9bab3f2622e0144d323d5a70699fd794d1470ec5d998987f51f7da52679efc",
+    "l03-governance/grafana/dashboards/slo.json": "2332a5b29d8b0982f6b96699e65f2dd325a9d6bc5d6769153d960dd148c2ae9f",
+    "l03-governance/grafana/provisioning/dashboards/lab.yaml": "74b136ca83e42269e3e172c08007b8da1bd9dc9955566463c54dced06c3707d8",
+    "l03-governance/grafana/provisioning/datasources/prometheus.yaml": "fedebb8a55ef974154bdac73da2f4f3cde881c2854ff2438d22d36e13f7a9ff5",
+    "l03-governance/lab/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "l03-governance/lab/audit.py": "49ee63fcec4d6a3e5a71c8341b124b8f0e7f2a6622deb25a425705deb54ae08e",
+    "l03-governance/lab/batch.py": "f9934f3e18e4cd3f27f32d3b08942def2177ae1075cd50724d701df8e369264d",
+    "l03-governance/lab/card.py": "f7202aebdb2efa473530ed797d5f03f99170d48b0e1460e9fcf5be39a01bc96f",
+    "l03-governance/lab/check.py": "5bc18941587fc33c7abade086dc3ac8cfc9d5c8b58105be41030a46de46f8274",
+    "l03-governance/lab/common.py": "6e89e751584f50c42769144766dcb2bf128470c6582855e5ad96f15dc4711fd1",
+    "l03-governance/lab/data.py": "0f89d84e48962f643b0fc35cab358ea5caa7438d3431758b87064c4e602a71b3",
+    "l03-governance/lab/decider.py": "b144e041e41d7633d0aaebde32b7a84a61a6450c32609fbb7ed6ca8dd5ba1efb",
+    "l03-governance/lab/faults.py": "7f78a427d30896165e7f01b568051bc7d05f0c08a211522a4e05cdbdb9d42798",
+    "l03-governance/lab/form.py": "9ddfa85d9f5deefd66795bd7179df3bef4701a6de024093bc87f371da625e779",
+    "l03-governance/lab/gateway.py": "94c0cb532792db93279d6d11193d258d666ff6be8af7bfadf6ac1eaadf1878a3",
+    "l03-governance/lab/letters.py": "1fec21ab5175853166722e9d3507acb5d0c062778a1da3e69a3981ecba3be45d",
+    "l03-governance/lab/loadgen.py": "f019f5db1ba67a86ea164fc6c4b48661aafbd089916cd89f62c7ed84af8efcc2",
+    "l03-governance/lab/scorer.py": "7104511aa86d650a2fad86ccf446b0c53ff996241e2c5d13078ca536025b2963",
+    "l03-governance/lab/train.py": "9bcc4cc05e21e4960d2606481a1af34ef390810aaa020e2763954bab027d3a1e",
+    "l03-governance/prometheus/prometheus.yml": "248d9b10e4cde39b69f7d232b8f7ac8ee28b423295146d27d03a20b779cc5b34",
+    "l03-governance/prometheus/rules.yml": "615e39fb756ed6bb9c0900740a9718a8064e4095aabb2756db2e97aa3b800945",
+    "l03-governance/requirements.txt": "691dd4c2fd6ff49d232e72a86d99a441bb27d962a36bab8c69c85204fc6466ff",
+    "l03-governance/slo/build.py": "306f392e6165f55c8a2cd7cede23be48722a6810c444a402d706e523e43a84c2",
+    "l03-governance/slo/slos.py": "11113b4d39d2b9e4dcd797196b32815f5898416d7122f8cc9a6f130f4485d4ec",
+    "l03-governance/tests/fixtures/baseline-form-schema.json": "b11d2972a4b9c5fadc3c17eb44e7d3e6141cdf271881c4c955ba9d6a17f6886b",
+    "l03-governance/tests/fixtures/legacy-audit-record.json": "576a0f5bd03ee2e3ee19e256e867906732abae60e82cd0fe2477b7bc86f85ac8",
+    "l03-governance/tests/test_fitted_exclusion.py": "fadae7b60f5a2be86059998f098573504f90d53c3016a1449b3fd8d25120de54",
+    "l03-governance/tests/test_sensitive_exclusion.py": "a57251368fc4e3502ee71da15b7e499e7d8feac4544e5d6f7ee3f2a43225c1b8"
+  },
+  "source_patch_sha256": "edfc11561fb11b817baa51cb0549ee50abc69bde804b9dd5e2824ca3cf3eb869",
+  "source_verified_unchanged_before_and_after": true,
+  "started_utc": "2026-12-10T19:44:49.298831+00:00",
+  "finished_utc": "2026-12-10T19:45:15.925307+00:00",
+  "image_id": "sha256:59f1855ae7daeea7d6f80f8dac1a0e35ad6e1bec2e53481868d6c2d786d2034d",
+  "variant_image_tag": "oais-lab:l03-no-sensitive-20261210t194346z",
+  "baseline_image_id": "sha256:0b48a5ec4ffdc488d39c31bdaabafe33a3aefa6ae946ef3bb94f1666866dc5f5",
+  "baseline_unchanged": true,
+  "base_image_reference": "docker.io/library/python:3.12-slim@sha256:d85015f061f0c189e6cc615135bf107d344b9eedcfaaf9d13c45aca0377c6a35",
+  "model_artifacts": {
+    "models": {
+      "gbm": {
+        "version": "gbm-2026.11.1-no-sensitive",
+        "holdout_auc": 0.808,
+        "train_rows": 800,
+        "test_rows": 200,
+        "model_features": [
+          "status",
+          "duration",
+          "credit_history",
+          "purpose",
+          "amount",
+          "savings",
+          "employment_duration",
+          "installment_rate",
+          "other_debtors",
+          "present_residence",
+          "property",
+          "other_installment_plans",
+          "housing",
+          "number_credits",
+          "job",
+          "people_liable",
+          "telephone"
+        ],
+        "audit_only_features": [
+          "age",
+          "personal_status_sex",
+          "foreign_worker"
+        ]
+      },
+      "scorecard": {
+        "version": "scorecard-2026.11.1-no-sensitive",
+        "holdout_auc": 0.8,
+        "train_rows": 800,
+        "test_rows": 200,
+        "model_features": [
+          "status",
+          "duration",
+          "credit_history",
+          "purpose",
+          "amount",
+          "savings",
+          "employment_duration",
+          "installment_rate",
+          "other_debtors",
+          "present_residence",
+          "property",
+          "other_installment_plans",
+          "housing",
+          "number_credits",
+          "job",
+          "people_liable",
+          "telephone"
+        ],
+        "audit_only_features": [
+          "age",
+          "personal_status_sex",
+          "foreign_worker"
+        ]
+      }
+    },
+    "sha256": {
+      "gbm.joblib": "0ea4ab7d61b5992c382fa8f2c464ba8850dbd4ab02e8afa294ead207117e42b3",
+      "models.json": "f362e416f2a36b89e11eca25205d9c10b79576ee68dcd51d29e7174c98210ff5",
+      "scorecard.joblib": "818d8894d9395841accd7f61c97b16d574f336f111321691b00fb9f572d75f0d"
+    }
+  },
+  "package_inventory_identical_to_baseline": true,
+  "package_inventory_sha256": "4f9e2972c254a92da0ed4bf46185b581c4abcd3fc152f4a45a81876737c30ecb",
+  "separate_package_wheel_hashes_collected": false,
+  "card_runs": {
+    "gbm": {
+      "started_utc": "2026-12-10T19:45:08.747610+00:00",
+      "finished_utc": "2026-12-10T19:45:11.844839+00:00",
+      "exit_code": 0
+    },
+    "scorecard": {
+      "started_utc": "2026-12-10T19:45:11.845835+00:00",
+      "finished_utc": "2026-12-10T19:45:14.335130+00:00",
+      "exit_code": 0
+    }
+  },
+  "fitted_tests_exit_code": 0,
+  "application_stack_started_in_measurement": false,
+  "final_policy_decision": "accepted by project owner after measurement; activation and independent human approvals pending",
+  "external_run_evidence": "rehearsal-evidence/l03-governance/sensitive-fit-20261210T194346Z-5e9e3j7h",
+  "source_and_tests_portability": "apply source.patch at pinned labs-repository root, then copy new-source-files/l03-governance into its l03-governance directory",
+  "evidence_file_sha256": {
+    "README.md": "ef1f2a24fcc915dcb3963f518f86d47c8cc6569b572aa4f62ab906c1e15fc8eb",
+    "build.log": "11fe684c382ddc883d409f065ff83d7a599d95ae1a535498eb4e10f62e94e8e4",
+    "comparison.json": "62fc477be8cbabf4415bc9dc7138b2d4627d62b60593645c445e4921df46fdf5",
+    "degradation-append-receipt.json": "9bd974f66a010d0ff59b9df73c474981060b775b4739cd63b5eee8de970b039b",
+    "fitted-tests.log": "272fb31162afc705d1d8c4cb632fc5f58913ada615edfb412305d3d92c250377",
+    "gbm-card.txt": "5dd0e4b3069fcf9573ace5b25aa4f3f40e54e047eb667e2b9d6f637021a38d1a",
+    "installed-packages.txt": "4f9e2972c254a92da0ed4bf46185b581c4abcd3fc152f4a45a81876737c30ecb",
+    "model-artifacts.json": "999290d9701dcc75e46ef638a1a96500a27479956a29f1b0dff0575768997273",
+    "new-source-files/l03-governance/EXPERIMENT.md": "5f4bc8620007fa63124c93d1028918a58d449d331439de81754ed4fe861a6abe",
+    "new-source-files/l03-governance/compose.experiment.yaml": "90962d95ee50d805fe9cae995ad39585c77bc94aa9ddcfb07e112dce798905fe",
+    "new-source-files/l03-governance/tests/fixtures/baseline-form-schema.json": "b11d2972a4b9c5fadc3c17eb44e7d3e6141cdf271881c4c955ba9d6a17f6886b",
+    "new-source-files/l03-governance/tests/fixtures/legacy-audit-record.json": "576a0f5bd03ee2e3ee19e256e867906732abae60e82cd0fe2477b7bc86f85ac8",
+    "new-source-files/l03-governance/tests/test_fitted_exclusion.py": "fadae7b60f5a2be86059998f098573504f90d53c3016a1449b3fd8d25120de54",
+    "new-source-files/l03-governance/tests/test_sensitive_exclusion.py": "a57251368fc4e3502ee71da15b7e499e7d8feac4544e5d6f7ee3f2a43225c1b8",
+    "reproduction-check.json": "b65b99e1aaa08fa964a73e71e0d826c1e209bd13e61163d47ec29049e6d17722",
+    "runtime-check.py": "cfdeb16380b878f88145a367c1671491e7559cf00005c6c161e0a818700d4405",
+    "runtime-compose.pinned.yaml": "79aea0dd26182999e9a9be4483519daf2a199e7a6fdef5cb037b116af6f91db8",
+    "runtime-plan.md": "5d9282e3d2b1310ce4a894c2c589579734070ca997b2264ad4a7ba3253e0059c",
+    "runtime-receipt.json": "36310106384ffaeb17e13d081769e93e2f64f4c27551663c22dbcd47bf21bcc4",
+    "runtime-runner.py": "4544e80b69c1bcf8a0d6d84f6031af830fb70a46a420c9dab1ce8db28d0cf19b",
+    "scorecard-card.txt": "959e867c0b58c5dec66df5a6118ad301b72a95eba99e6ae893aadf0591d60e53",
+    "source.patch": "edfc11561fb11b817baa51cb0549ee50abc69bde804b9dd5e2824ca3cf3eb869"
+  },
+  "source_committed_after_verification": {
+    "commit": "e23029dc68e432ee0a03d5ade4bb1fc80a209911",
+    "author": "A.Vakof <100299876+avakof@users.noreply.github.com>",
+    "clean_after_commit": true,
+    "note": "The exact verified source bytes were committed after fitting/runtime checks. Original source_changes_uncommitted_at_build and historical tracked patch hash remain unchanged."
+  },
+  "isolated_runtime_evidence": {
+    "path": "runtime-receipt.json",
+    "passed": true,
+    "checks_passed": 63,
+    "manual_applications": 8,
+    "baseline_serving_replaced": false
+  }
+}

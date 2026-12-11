@@ -1,0 +1,41 @@
+{
+  "source_commit": "400414178990b847684656d30f862d2da3fcb8af",
+  "synthetic": true,
+  "record": {
+    "app_id": "synthetic-legacy-application",
+    "applicant_ref": "A00000001",
+    "recorded_at": "2020-01-01T00:00:00+00:00",
+    "form_version": "2026.11",
+    "model_version": "gbm-2026.11.0",
+    "letter_version": "2026.11",
+    "features": {
+      "status": 1,
+      "duration": 12,
+      "credit_history": 0,
+      "purpose": 0,
+      "amount": 1000,
+      "savings": 1,
+      "employment_duration": 1,
+      "installment_rate": 1,
+      "personal_status_sex": 1,
+      "other_debtors": 1,
+      "present_residence": 1,
+      "property": 1,
+      "age": 30,
+      "other_installment_plans": 1,
+      "housing": 1,
+      "number_credits": 1,
+      "job": 1,
+      "people_liable": 1,
+      "telephone": 1,
+      "foreign_worker": 1
+    },
+    "p_good": 0.7,
+    "decision": "approve",
+    "reasons": [],
+    "letter": "Synthetic test fixture"
+  },
+  "salt_hex": "00000000000000000000000000000000",
+  "record_hash": "057e82f30b529fb1cdf603b14993db7a8ac3d48c537ba47087b995068efffe2e",
+  "chain_hash": "23b37b8f556ab7de96c1e5fc0780dfb9139ab02ae6dac1b9386234ae118a6121"
+}

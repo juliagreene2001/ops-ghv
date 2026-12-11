@@ -1,0 +1,248 @@
+{
+  "project": "ops-ghv-l03-sensitive-runtime",
+  "image": "sha256:59f1855ae7daeea7d6f80f8dac1a0e35ad6e1bec2e53481868d6c2d786d2034d",
+  "started_at": "2026-12-10T19:56:50.497119+00:00",
+  "plan_sha256": "5d9282e3d2b1310ce4a894c2c589579734070ca997b2264ad4a7ba3253e0059c",
+  "check_sha256": "cfdeb16380b878f88145a367c1671491e7559cf00005c6c161e0a818700d4405",
+  "passed": true,
+  "checks_passed": 63,
+  "checks_total": 63,
+  "applications": [
+    {
+      "app_id": "1a533a84d0b34b819f4e51057dea90ec",
+      "level": 1,
+      "case": 0,
+      "model_version": "gbm-2026.11.1-no-sensitive",
+      "decision": "approve",
+      "p_good": 0.9964,
+      "reason_count": 0,
+      "recorded_at": "2026-12-10T19:57:04.526729+00:00"
+    },
+    {
+      "app_id": "d593924490f3431186936c19801c978b",
+      "level": 1,
+      "case": 0,
+      "model_version": "gbm-2026.11.1-no-sensitive",
+      "decision": "approve",
+      "p_good": 0.9964,
+      "reason_count": 0,
+      "recorded_at": "2026-12-10T19:57:04.686373+00:00"
+    },
+    {
+      "app_id": "a346efcb9e05464a9229e25bffa523fe",
+      "level": 1,
+      "case": 1,
+      "model_version": "gbm-2026.11.1-no-sensitive",
+      "decision": "decline",
+      "p_good": 0.0259,
+      "reason_count": 3,
+      "recorded_at": "2026-12-10T19:57:04.843167+00:00"
+    },
+    {
+      "app_id": "9fb36cf079274658accf3367c38f2228",
+      "level": 1,
+      "case": 1,
+      "model_version": "gbm-2026.11.1-no-sensitive",
+      "decision": "decline",
+      "p_good": 0.0259,
+      "reason_count": 3,
+      "recorded_at": "2026-12-10T19:57:05.000907+00:00"
+    },
+    {
+      "app_id": "5ec5c5b4ff5c42e5bc20000d3f68e34b",
+      "level": 3,
+      "case": 0,
+      "model_version": "scorecard-2026.11.1-no-sensitive",
+      "decision": "approve",
+      "p_good": 0.9931,
+      "reason_count": 0,
+      "recorded_at": "2026-12-10T19:57:06.494415+00:00"
+    },
+    {
+      "app_id": "96fa7ecd664048db9ba15bee5c1456b8",
+      "level": 3,
+      "case": 0,
+      "model_version": "scorecard-2026.11.1-no-sensitive",
+      "decision": "approve",
+      "p_good": 0.9931,
+      "reason_count": 0,
+      "recorded_at": "2026-12-10T19:57:06.649877+00:00"
+    },
+    {
+      "app_id": "97ef0be2385e4725b637f5d8aa62349b",
+      "level": 3,
+      "case": 1,
+      "model_version": "scorecard-2026.11.1-no-sensitive",
+      "decision": "refer",
+      "p_good": 0.0398,
+      "reason_count": 3,
+      "recorded_at": "2026-12-10T19:57:06.806960+00:00"
+    },
+    {
+      "app_id": "b34921bd79f1409e8fb78745d4dc7d0b",
+      "level": 3,
+      "case": 1,
+      "model_version": "scorecard-2026.11.1-no-sensitive",
+      "decision": "refer",
+      "p_good": 0.0398,
+      "reason_count": 3,
+      "recorded_at": "2026-12-10T19:57:06.959853+00:00"
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "model_version": "gbm-2026.11.1-no-sensitive",
+      "book_entries": 2,
+      "observed_at": "2026-12-10T19:57:05.160197+00:00"
+    },
+    {
+      "level": 3,
+      "model_version": "scorecard-2026.11.1-no-sensitive",
+      "book_entries": 4,
+      "observed_at": "2026-12-10T19:57:07.118492+00:00"
+    }
+  ],
+  "checks_sha256": "cd8243730086d64a6fc101f287c28ef15077ed6bfda289939547b59bbcdcedd8",
+  "level1_restored": true,
+  "finished_at": "2026-12-10T19:57:08.806783+00:00",
+  "scope": "Isolated candidate runtime; no load generator, no fault, no production activation or independent human approval.",
+  "checks": {
+    "fresh_faults_off_level1": true,
+    "empty_starting_book": true,
+    "empty_starting_audit": true,
+    "gateway_rejects_bad_age_and_missing_savings": true,
+    "gbm_batch_model_version": true,
+    "gbm_score_rejects_extra_field": true,
+    "gbm_score_rejects_missing_field": true,
+    "gbm_score_batch_rejects_extra_field": true,
+    "gbm_score_batch_rejects_missing_field": true,
+    "application_0_accepted": true,
+    "1a533a84d0b34b819f4e51057dea90ec_decided": true,
+    "1a533a84d0b34b819f4e51057dea90ec_model_version": true,
+    "1a533a84d0b34b819f4e51057dea90ec_feature_separation": true,
+    "application_1_accepted": true,
+    "d593924490f3431186936c19801c978b_decided": true,
+    "d593924490f3431186936c19801c978b_model_version": true,
+    "d593924490f3431186936c19801c978b_feature_separation": true,
+    "gbm_case0_audit_change_scoring_invariant": true,
+    "application_2_accepted": true,
+    "a346efcb9e05464a9229e25bffa523fe_decided": true,
+    "a346efcb9e05464a9229e25bffa523fe_model_version": true,
+    "a346efcb9e05464a9229e25bffa523fe_feature_separation": true,
+    "application_3_accepted": true,
+    "9fb36cf079274658accf3367c38f2228_decided": true,
+    "9fb36cf079274658accf3367c38f2228_model_version": true,
+    "9fb36cf079274658accf3367c38f2228_feature_separation": true,
+    "gbm_case1_audit_change_scoring_invariant": true,
+    "gbm_nonapproval_has_reasons": true,
+    "gbm_approved_and_nonapproved_cases": true,
+    "gbm_nonempty_book_17_inputs": true,
+    "gbm_batch_rescores_whole_book": true,
+    "scorecard_batch_model_version": true,
+    "scorecard_score_rejects_extra_field": true,
+    "scorecard_score_rejects_missing_field": true,
+    "scorecard_score_batch_rejects_extra_field": true,
+    "scorecard_score_batch_rejects_missing_field": true,
+    "application_4_accepted": true,
+    "5ec5c5b4ff5c42e5bc20000d3f68e34b_decided": true,
+    "5ec5c5b4ff5c42e5bc20000d3f68e34b_model_version": true,
+    "5ec5c5b4ff5c42e5bc20000d3f68e34b_feature_separation": true,
+    "application_5_accepted": true,
+    "96fa7ecd664048db9ba15bee5c1456b8_decided": true,
+    "96fa7ecd664048db9ba15bee5c1456b8_model_version": true,
+    "96fa7ecd664048db9ba15bee5c1456b8_feature_separation": true,
+    "scorecard_case0_audit_change_scoring_invariant": true,
+    "application_6_accepted": true,
+    "97ef0be2385e4725b637f5d8aa62349b_decided": true,
+    "97ef0be2385e4725b637f5d8aa62349b_model_version": true,
+    "97ef0be2385e4725b637f5d8aa62349b_feature_separation": true,
+    "application_7_accepted": true,
+    "b34921bd79f1409e8fb78745d4dc7d0b_decided": true,
+    "b34921bd79f1409e8fb78745d4dc7d0b_model_version": true,
+    "b34921bd79f1409e8fb78745d4dc7d0b_feature_separation": true,
+    "scorecard_case1_audit_change_scoring_invariant": true,
+    "scorecard_nonapproval_has_reasons": true,
+    "scorecard_approved_and_nonapproved_cases": true,
+    "scorecard_nonempty_book_17_inputs": true,
+    "scorecard_batch_rescores_whole_book": true,
+    "restored_gbm": true,
+    "postgres_chain_intact": true,
+    "audit_reader_shows_both_groups": true,
+    "all_eight_audit_rows_present": true,
+    "final_queue_empty_faults_off": true
+  },
+  "service_image_verification": {
+    "decider": {
+      "image": "sha256:59f1855ae7daeea7d6f80f8dac1a0e35ad6e1bec2e53481868d6c2d786d2034d",
+      "running": true,
+      "ports": {}
+    },
+    "gateway": {
+      "image": "sha256:59f1855ae7daeea7d6f80f8dac1a0e35ad6e1bec2e53481868d6c2d786d2034d",
+      "running": true,
+      "ports": {
+        "8000/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8403"
+          }
+        ]
+      }
+    },
+    "scorer": {
+      "image": "sha256:59f1855ae7daeea7d6f80f8dac1a0e35ad6e1bec2e53481868d6c2d786d2034d",
+      "running": true,
+      "ports": {}
+    },
+    "postgres": {
+      "image": "sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71",
+      "running": true,
+      "ports": {
+        "5432/tcp": null
+      }
+    },
+    "redis": {
+      "image": "sha256:6e61ab45b3e867bacbef2fdd969ec74f4e0f8aaca8cc946cb8ac0c494035e7e7",
+      "running": true,
+      "ports": {
+        "6379/tcp": null
+      }
+    }
+  },
+  "limitations": [
+    "Eight manual application cases are transport/persistence checks, not accuracy or SLO estimates.",
+    "No matured-loan outcomes; no business SLI claim.",
+    "Audit-only separation is logical JSON grouping, not independent database permissions.",
+    "No live erasure or retention expiry performed.",
+    "Baseline serving project remains unchanged; independent review and promotion remain pending."
+  ],
+  "raw_receipt_sha256": "ca9f006d31d4afec499ff4cce4c669fb39e8108f17b2735b22605732048c9a6b",
+  "postcheck_shutdown": {
+    "project": "ops-ghv-l03-sensitive-runtime",
+    "stopped_after_success": true,
+    "volume_preserved": true,
+    "services": {
+      "decider": {
+        "finished_at": "2026-12-10T19:58:27.992737005Z",
+        "exit_code": 137
+      },
+      "gateway": {
+        "finished_at": "2026-12-10T19:58:25.151368212Z",
+        "exit_code": 0
+      },
+      "scorer": {
+        "finished_at": "2026-12-10T19:58:28.329803839Z",
+        "exit_code": 0
+      },
+      "postgres": {
+        "finished_at": "2026-12-10T19:58:28.10253288Z",
+        "exit_code": 0
+      },
+      "redis": {
+        "finished_at": "2026-12-10T19:58:28.429616255Z",
+        "exit_code": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,1256 @@
+{
+  "kind": "ops-ghv-sensitive-exclusion-comparison-v1",
+  "measured_date": "2026-12-10",
+  "policy_status": "accepted project policy; isolated runtime checks passed; independent human approval and baseline promotion pending",
+  "source_base_commit": "400414178990b847684656d30f862d2da3fcb8af",
+  "source_patch_sha256": "edfc11561fb11b817baa51cb0549ee50abc69bde804b9dd5e2824ca3cf3eb869",
+  "baseline_image_id": "sha256:0b48a5ec4ffdc488d39c31bdaabafe33a3aefa6ae946ef3bb94f1666866dc5f5",
+  "variant_image_id": "sha256:59f1855ae7daeea7d6f80f8dac1a0e35ad6e1bec2e53481868d6c2d786d2034d",
+  "models": {
+    "gbm": {
+      "baseline": {
+        "version": "gbm-2026.11.0",
+        "holdout_auc": 0.826,
+        "holdout_rows": 200,
+        "pooled_5fold_oof_auc": 0.787,
+        "oof_rows": 1000,
+        "loaded_model_all_row_decisions_pct": {
+          "approve": 63.7,
+          "refer": 15.8,
+          "decline": 20.5
+        },
+        "sensitive_reason_any_count": 129,
+        "decline_plus_referral_count": 363,
+        "sensitive_reason_pct": 35.5,
+        "sensitive_reason_field_counts": {
+          "age": 81,
+          "personal_status_sex": 55,
+          "foreign_worker": 0
+        },
+        "groups": [
+          {
+            "factor": "age",
+            "label": "18-24",
+            "n": 150,
+            "sample_bad_pct": 41.3,
+            "oof_auc": 0.756,
+            "oof_approved_pct": 47.3,
+            "oof_bad_among_approved_pct": 22.5,
+            "loaded_model_approved_pct": 42.7,
+            "loaded_model_declined_pct": 32.7
+          },
+          {
+            "factor": "age",
+            "label": "25-34",
+            "n": 397,
+            "sample_bad_pct": 32.7,
+            "oof_auc": 0.772,
+            "oof_approved_pct": 62.2,
+            "oof_bad_among_approved_pct": 18.2,
+            "loaded_model_approved_pct": 61.5,
+            "loaded_model_declined_pct": 22.4
+          },
+          {
+            "factor": "age",
+            "label": "35-49",
+            "n": 330,
+            "sample_bad_pct": 22.4,
+            "oof_auc": 0.79,
+            "oof_approved_pct": 75.2,
+            "oof_bad_among_approved_pct": 12.9,
+            "loaded_model_approved_pct": 73.9,
+            "loaded_model_declined_pct": 12.7
+          },
+          {
+            "factor": "age",
+            "label": "50+",
+            "n": 123,
+            "sample_bad_pct": 27.6,
+            "oof_auc": 0.804,
+            "oof_approved_pct": 71.5,
+            "oof_bad_among_approved_pct": 14.8,
+            "loaded_model_approved_pct": 69.1,
+            "loaded_model_declined_pct": 20.3
+          },
+          {
+            "factor": "personal status and sex",
+            "label": "female, non-single, or male, single",
+            "n": 310,
+            "sample_bad_pct": 35.2,
+            "oof_auc": 0.785,
+            "oof_approved_pct": 59.4,
+            "oof_bad_among_approved_pct": 17.4,
+            "loaded_model_approved_pct": 56.8,
+            "loaded_model_declined_pct": 24.5
+          },
+          {
+            "factor": "personal status and sex",
+            "label": "female, single",
+            "n": 92,
+            "sample_bad_pct": 27.2,
+            "oof_auc": 0.78,
+            "oof_approved_pct": 68.5,
+            "oof_bad_among_approved_pct": 14.3,
+            "loaded_model_approved_pct": 67.4,
+            "loaded_model_declined_pct": 16.3
+          },
+          {
+            "factor": "personal status and sex",
+            "label": "male, divorced or separated",
+            "n": 50,
+            "sample_bad_pct": 40.0,
+            "oof_auc": 0.665,
+            "oof_approved_pct": 50.0,
+            "oof_bad_among_approved_pct": 28.0,
+            "loaded_model_approved_pct": 44.0,
+            "loaded_model_declined_pct": 34.0
+          },
+          {
+            "factor": "personal status and sex",
+            "label": "male, married or widowed",
+            "n": 548,
+            "sample_bad_pct": 26.6,
+            "oof_auc": 0.794,
+            "oof_approved_pct": 69.7,
+            "oof_bad_among_approved_pct": 15.2,
+            "loaded_model_approved_pct": 68.8,
+            "loaded_model_declined_pct": 17.7
+          },
+          {
+            "factor": "foreign worker",
+            "label": "no",
+            "n": 963,
+            "sample_bad_pct": 30.7,
+            "oof_auc": 0.783,
+            "oof_approved_pct": 64.6,
+            "oof_bad_among_approved_pct": 16.7,
+            "loaded_model_approved_pct": 62.8,
+            "loaded_model_declined_pct": 21.1
+          },
+          {
+            "factor": "foreign worker",
+            "label": "yes",
+            "n": 37,
+            "sample_bad_pct": 10.8,
+            "oof_auc": null,
+            "oof_approved_pct": 86.5,
+            "oof_bad_among_approved_pct": 6.2,
+            "loaded_model_approved_pct": 86.5,
+            "loaded_model_declined_pct": 5.4
+          }
+        ],
+        "printed_precision_only": true
+      },
+      "variant": {
+        "version": "gbm-2026.11.1-no-sensitive",
+        "holdout_auc": 0.808,
+        "holdout_rows": 200,
+        "pooled_5fold_oof_auc": 0.796,
+        "oof_rows": 1000,
+        "loaded_model_all_row_decisions_pct": {
+          "approve": 64.8,
+          "refer": 14.5,
+          "decline": 20.7
+        },
+        "sensitive_reason_any_count": 0,
+        "decline_plus_referral_count": 352,
+        "sensitive_reason_pct": 0.0,
+        "sensitive_reason_field_counts": {
+          "age": 0,
+          "personal_status_sex": 0,
+          "foreign_worker": 0
+        },
+        "groups": [
+          {
+            "factor": "age",
+            "label": "18-24",
+            "n": 150,
+            "sample_bad_pct": 41.3,
+            "oof_auc": 0.768,
+            "oof_approved_pct": 52.0,
+            "oof_bad_among_approved_pct": 24.4,
+            "loaded_model_approved_pct": 49.3,
+            "loaded_model_declined_pct": 30.0
+          },
+          {
+            "factor": "age",
+            "label": "25-34",
+            "n": 397,
+            "sample_bad_pct": 32.7,
+            "oof_auc": 0.79,
+            "oof_approved_pct": 61.5,
+            "oof_bad_among_approved_pct": 16.0,
+            "loaded_model_approved_pct": 62.2,
+            "loaded_model_declined_pct": 22.7
+          },
+          {
+            "factor": "age",
+            "label": "35-49",
+            "n": 330,
+            "sample_bad_pct": 22.4,
+            "oof_auc": 0.802,
+            "oof_approved_pct": 74.8,
+            "oof_bad_among_approved_pct": 12.6,
+            "loaded_model_approved_pct": 74.5,
+            "loaded_model_declined_pct": 13.3
+          },
+          {
+            "factor": "age",
+            "label": "50+",
+            "n": 123,
+            "sample_bad_pct": 27.6,
+            "oof_auc": 0.79,
+            "oof_approved_pct": 69.9,
+            "oof_bad_among_approved_pct": 15.1,
+            "loaded_model_approved_pct": 65.9,
+            "loaded_model_declined_pct": 22.8
+          },
+          {
+            "factor": "personal status and sex",
+            "label": "female, non-single, or male, single",
+            "n": 310,
+            "sample_bad_pct": 35.2,
+            "oof_auc": 0.781,
+            "oof_approved_pct": 61.9,
+            "oof_bad_among_approved_pct": 18.8,
+            "loaded_model_approved_pct": 58.7,
+            "loaded_model_declined_pct": 24.8
+          },
+          {
+            "factor": "personal status and sex",
+            "label": "female, single",
+            "n": 92,
+            "sample_bad_pct": 27.2,
+            "oof_auc": 0.826,
+            "oof_approved_pct": 67.4,
+            "oof_bad_among_approved_pct": 12.9,
+            "loaded_model_approved_pct": 69.6,
+            "loaded_model_declined_pct": 16.3
+          },
+          {
+            "factor": "personal status and sex",
+            "label": "male, divorced or separated",
+            "n": 50,
+            "sample_bad_pct": 40.0,
+            "oof_auc": 0.763,
+            "oof_approved_pct": 58.0,
+            "oof_bad_among_approved_pct": 27.6,
+            "loaded_model_approved_pct": 54.0,
+            "loaded_model_declined_pct": 28.0
+          },
+          {
+            "factor": "personal status and sex",
+            "label": "male, married or widowed",
+            "n": 548,
+            "sample_bad_pct": 26.6,
+            "oof_auc": 0.804,
+            "oof_approved_pct": 67.9,
+            "oof_bad_among_approved_pct": 13.4,
+            "loaded_model_approved_pct": 68.4,
+            "loaded_model_declined_pct": 18.4
+          },
+          {
+            "factor": "foreign worker",
+            "label": "no",
+            "n": 963,
+            "sample_bad_pct": 30.7,
+            "oof_auc": 0.794,
+            "oof_approved_pct": 65.0,
+            "oof_bad_among_approved_pct": 16.1,
+            "loaded_model_approved_pct": 64.3,
+            "loaded_model_declined_pct": 21.1
+          },
+          {
+            "factor": "foreign worker",
+            "label": "yes",
+            "n": 37,
+            "sample_bad_pct": 10.8,
+            "oof_auc": null,
+            "oof_approved_pct": 78.4,
+            "oof_bad_among_approved_pct": 3.4,
+            "loaded_model_approved_pct": 78.4,
+            "loaded_model_declined_pct": 10.8
+          }
+        ],
+        "printed_precision_only": true
+      },
+      "delta": {
+        "pooled_5fold_oof_auc": 0.009,
+        "holdout_auc": -0.018
+      },
+      "group_comparisons": [
+        {
+          "factor": "age",
+          "label": "18-24",
+          "n": 150,
+          "baseline": {
+            "factor": "age",
+            "label": "18-24",
+            "n": 150,
+            "sample_bad_pct": 41.3,
+            "oof_auc": 0.756,
+            "oof_approved_pct": 47.3,
+            "oof_bad_among_approved_pct": 22.5,
+            "loaded_model_approved_pct": 42.7,
+            "loaded_model_declined_pct": 32.7
+          },
+          "variant": {
+            "factor": "age",
+            "label": "18-24",
+            "n": 150,
+            "sample_bad_pct": 41.3,
+            "oof_auc": 0.768,
+            "oof_approved_pct": 52.0,
+            "oof_bad_among_approved_pct": 24.4,
+            "loaded_model_approved_pct": 49.3,
+            "loaded_model_declined_pct": 30.0
+          },
+          "delta": {
+            "oof_auc": 0.012,
+            "oof_approved_pct": 4.7,
+            "oof_bad_among_approved_pct": 1.9,
+            "loaded_model_approved_pct": 6.6,
+            "loaded_model_declined_pct": -2.7
+          }
+        },
+        {
+          "factor": "age",
+          "label": "25-34",
+          "n": 397,
+          "baseline": {
+            "factor": "age",
+            "label": "25-34",
+            "n": 397,
+            "sample_bad_pct": 32.7,
+            "oof_auc": 0.772,
+            "oof_approved_pct": 62.2,
+            "oof_bad_among_approved_pct": 18.2,
+            "loaded_model_approved_pct": 61.5,
+            "loaded_model_declined_pct": 22.4
+          },
+          "variant": {
+            "factor": "age",
+            "label": "25-34",
+            "n": 397,
+            "sample_bad_pct": 32.7,
+            "oof_auc": 0.79,
+            "oof_approved_pct": 61.5,
+            "oof_bad_among_approved_pct": 16.0,
+            "loaded_model_approved_pct": 62.2,
+            "loaded_model_declined_pct": 22.7
+          },
+          "delta": {
+            "oof_auc": 0.018,
+            "oof_approved_pct": -0.7,
+            "oof_bad_among_approved_pct": -2.2,
+            "loaded_model_approved_pct": 0.7,
+            "loaded_model_declined_pct": 0.3
+          }
+        },
+        {
+          "factor": "age",
+          "label": "35-49",
+          "n": 330,
+          "baseline": {
+            "factor": "age",
+            "label": "35-49",
+            "n": 330,
+            "sample_bad_pct": 22.4,
+            "oof_auc": 0.79,
+            "oof_approved_pct": 75.2,
+            "oof_bad_among_approved_pct": 12.9,
+            "loaded_model_approved_pct": 73.9,
+            "loaded_model_declined_pct": 12.7
+          },
+          "variant": {
+            "factor": "age",
+            "label": "35-49",
+            "n": 330,
+            "sample_bad_pct": 22.4,
+            "oof_auc": 0.802,
+            "oof_approved_pct": 74.8,
+            "oof_bad_among_approved_pct": 12.6,
+            "loaded_model_approved_pct": 74.5,
+            "loaded_model_declined_pct": 13.3
+          },
+          "delta": {
+            "oof_auc": 0.012,
+            "oof_approved_pct": -0.4,
+            "oof_bad_among_approved_pct": -0.3,
+            "loaded_model_approved_pct": 0.6,
+            "loaded_model_declined_pct": 0.6
+          }
+        },
+        {
+          "factor": "age",
+          "label": "50+",
+          "n": 123,
+          "baseline": {
+            "factor": "age",
+            "label": "50+",
+            "n": 123,
+            "sample_bad_pct": 27.6,
+            "oof_auc": 0.804,
+            "oof_approved_pct": 71.5,
+            "oof_bad_among_approved_pct": 14.8,
+            "loaded_model_approved_pct": 69.1,
+            "loaded_model_declined_pct": 20.3
+          },
+          "variant": {
+            "factor": "age",
+            "label": "50+",
+            "n": 123,
+            "sample_bad_pct": 27.6,
+            "oof_auc": 0.79,
+            "oof_approved_pct": 69.9,
+            "oof_bad_among_approved_pct": 15.1,
+            "loaded_model_approved_pct": 65.9,
+            "loaded_model_declined_pct": 22.8
+          },
+          "delta": {
+            "oof_auc": -0.014,
+            "oof_approved_pct": -1.6,
+            "oof_bad_among_approved_pct": 0.3,
+            "loaded_model_approved_pct": -3.2,
+            "loaded_model_declined_pct": 2.5
+          }
+        },
+        {
+          "factor": "personal status and sex",
+          "label": "female, non-single, or male, single",
+          "n": 310,
+          "baseline": {
+            "factor": "personal status and sex",
+            "label": "female, non-single, or male, single",
+            "n": 310,
+            "sample_bad_pct": 35.2,
+            "oof_auc": 0.785,
+            "oof_approved_pct": 59.4,
+            "oof_bad_among_approved_pct": 17.4,
+            "loaded_model_approved_pct": 56.8,
+            "loaded_model_declined_pct": 24.5
+          },
+          "variant": {
+            "factor": "personal status and sex",
+            "label": "female, non-single, or male, single",
+            "n": 310,
+            "sample_bad_pct": 35.2,
+            "oof_auc": 0.781,
+            "oof_approved_pct": 61.9,
+            "oof_bad_among_approved_pct": 18.8,
+            "loaded_model_approved_pct": 58.7,
+            "loaded_model_declined_pct": 24.8
+          },
+          "delta": {
+            "oof_auc": -0.004,
+            "oof_approved_pct": 2.5,
+            "oof_bad_among_approved_pct": 1.4,
+            "loaded_model_approved_pct": 1.9,
+            "loaded_model_declined_pct": 0.3
+          }
+        },
+        {
+          "factor": "personal status and sex",
+          "label": "female, single",
+          "n": 92,
+          "baseline": {
+            "factor": "personal status and sex",
+            "label": "female, single",
+            "n": 92,
+            "sample_bad_pct": 27.2,
+            "oof_auc": 0.78,
+            "oof_approved_pct": 68.5,
+            "oof_bad_among_approved_pct": 14.3,
+            "loaded_model_approved_pct": 67.4,
+            "loaded_model_declined_pct": 16.3
+          },
+          "variant": {
+            "factor": "personal status and sex",
+            "label": "female, single",
+            "n": 92,
+            "sample_bad_pct": 27.2,
+            "oof_auc": 0.826,
+            "oof_approved_pct": 67.4,
+            "oof_bad_among_approved_pct": 12.9,
+            "loaded_model_approved_pct": 69.6,
+            "loaded_model_declined_pct": 16.3
+          },
+          "delta": {
+            "oof_auc": 0.046,
+            "oof_approved_pct": -1.1,
+            "oof_bad_among_approved_pct": -1.4,
+            "loaded_model_approved_pct": 2.2,
+            "loaded_model_declined_pct": 0.0
+          }
+        },
+        {
+          "factor": "personal status and sex",
+          "label": "male, divorced or separated",
+          "n": 50,
+          "baseline": {
+            "factor": "personal status and sex",
+            "label": "male, divorced or separated",
+            "n": 50,
+            "sample_bad_pct": 40.0,
+            "oof_auc": 0.665,
+            "oof_approved_pct": 50.0,
+            "oof_bad_among_approved_pct": 28.0,
+            "loaded_model_approved_pct": 44.0,
+            "loaded_model_declined_pct": 34.0
+          },
+          "variant": {
+            "factor": "personal status and sex",
+            "label": "male, divorced or separated",
+            "n": 50,
+            "sample_bad_pct": 40.0,
+            "oof_auc": 0.763,
+            "oof_approved_pct": 58.0,
+            "oof_bad_among_approved_pct": 27.6,
+            "loaded_model_approved_pct": 54.0,
+            "loaded_model_declined_pct": 28.0
+          },
+          "delta": {
+            "oof_auc": 0.098,
+            "oof_approved_pct": 8.0,
+            "oof_bad_among_approved_pct": -0.4,
+            "loaded_model_approved_pct": 10.0,
+            "loaded_model_declined_pct": -6.0
+          }
+        },
+        {
+          "factor": "personal status and sex",
+          "label": "male, married or widowed",
+          "n": 548,
+          "baseline": {
+            "factor": "personal status and sex",
+            "label": "male, married or widowed",
+            "n": 548,
+            "sample_bad_pct": 26.6,
+            "oof_auc": 0.794,
+            "oof_approved_pct": 69.7,
+            "oof_bad_among_approved_pct": 15.2,
+            "loaded_model_approved_pct": 68.8,
+            "loaded_model_declined_pct": 17.7
+          },
+          "variant": {
+            "factor": "personal status and sex",
+            "label": "male, married or widowed",
+            "n": 548,
+            "sample_bad_pct": 26.6,
+            "oof_auc": 0.804,
+            "oof_approved_pct": 67.9,
+            "oof_bad_among_approved_pct": 13.4,
+            "loaded_model_approved_pct": 68.4,
+            "loaded_model_declined_pct": 18.4
+          },
+          "delta": {
+            "oof_auc": 0.01,
+            "oof_approved_pct": -1.8,
+            "oof_bad_among_approved_pct": -1.8,
+            "loaded_model_approved_pct": -0.4,
+            "loaded_model_declined_pct": 0.7
+          }
+        },
+        {
+          "factor": "foreign worker",
+          "label": "no",
+          "n": 963,
+          "baseline": {
+            "factor": "foreign worker",
+            "label": "no",
+            "n": 963,
+            "sample_bad_pct": 30.7,
+            "oof_auc": 0.783,
+            "oof_approved_pct": 64.6,
+            "oof_bad_among_approved_pct": 16.7,
+            "loaded_model_approved_pct": 62.8,
+            "loaded_model_declined_pct": 21.1
+          },
+          "variant": {
+            "factor": "foreign worker",
+            "label": "no",
+            "n": 963,
+            "sample_bad_pct": 30.7,
+            "oof_auc": 0.794,
+            "oof_approved_pct": 65.0,
+            "oof_bad_among_approved_pct": 16.1,
+            "loaded_model_approved_pct": 64.3,
+            "loaded_model_declined_pct": 21.1
+          },
+          "delta": {
+            "oof_auc": 0.011,
+            "oof_approved_pct": 0.4,
+            "oof_bad_among_approved_pct": -0.6,
+            "loaded_model_approved_pct": 1.5,
+            "loaded_model_declined_pct": 0.0
+          }
+        },
+        {
+          "factor": "foreign worker",
+          "label": "yes",
+          "n": 37,
+          "baseline": {
+            "factor": "foreign worker",
+            "label": "yes",
+            "n": 37,
+            "sample_bad_pct": 10.8,
+            "oof_auc": null,
+            "oof_approved_pct": 86.5,
+            "oof_bad_among_approved_pct": 6.2,
+            "loaded_model_approved_pct": 86.5,
+            "loaded_model_declined_pct": 5.4
+          },
+          "variant": {
+            "factor": "foreign worker",
+            "label": "yes",
+            "n": 37,
+            "sample_bad_pct": 10.8,
+            "oof_auc": null,
+            "oof_approved_pct": 78.4,
+            "oof_bad_among_approved_pct": 3.4,
+            "loaded_model_approved_pct": 78.4,
+            "loaded_model_declined_pct": 10.8
+          },
+          "delta": {
+            "oof_auc": null,
+            "oof_approved_pct": -8.1,
+            "oof_bad_among_approved_pct": -2.8,
+            "loaded_model_approved_pct": -8.1,
+            "loaded_model_declined_pct": 5.4
+          }
+        }
+      ]
+    },
+    "scorecard": {
+      "baseline": {
+        "version": "scorecard-2026.11.0",
+        "holdout_auc": 0.81,
+        "holdout_rows": 200,
+        "pooled_5fold_oof_auc": 0.782,
+        "oof_rows": 1000,
+        "loaded_model_all_row_decisions_pct": {
+          "approve": 63.6,
+          "refer": 17.4,
+          "decline": 19.0
+        },
+        "sensitive_reason_any_count": 131,
+        "decline_plus_referral_count": 364,
+        "sensitive_reason_pct": 36.0,
+        "sensitive_reason_field_counts": {
+          "age": 6,
+          "personal_status_sex": 126,
+          "foreign_worker": 0
+        },
+        "groups": [
+          {
+            "factor": "age",
+            "label": "18-24",
+            "n": 150,
+            "sample_bad_pct": 41.3,
+            "oof_auc": 0.731,
+            "oof_approved_pct": 50.0,
+            "oof_bad_among_approved_pct": 25.3,
+            "loaded_model_approved_pct": 46.7,
+            "loaded_model_declined_pct": 30.7
+          },
+          {
+            "factor": "age",
+            "label": "25-34",
+            "n": 397,
+            "sample_bad_pct": 32.7,
+            "oof_auc": 0.766,
+            "oof_approved_pct": 60.2,
+            "oof_bad_among_approved_pct": 17.6,
+            "loaded_model_approved_pct": 59.4,
+            "loaded_model_declined_pct": 21.4
+          },
+          {
+            "factor": "age",
+            "label": "35-49",
+            "n": 330,
+            "sample_bad_pct": 22.4,
+            "oof_auc": 0.808,
+            "oof_approved_pct": 71.8,
+            "oof_bad_among_approved_pct": 11.8,
+            "loaded_model_approved_pct": 72.7,
+            "loaded_model_declined_pct": 10.6
+          },
+          {
+            "factor": "age",
+            "label": "50+",
+            "n": 123,
+            "sample_bad_pct": 27.6,
+            "oof_auc": 0.774,
+            "oof_approved_pct": 74.0,
+            "oof_bad_among_approved_pct": 14.3,
+            "loaded_model_approved_pct": 73.2,
+            "loaded_model_declined_pct": 19.5
+          },
+          {
+            "factor": "personal status and sex",
+            "label": "female, non-single, or male, single",
+            "n": 310,
+            "sample_bad_pct": 35.2,
+            "oof_auc": 0.794,
+            "oof_approved_pct": 56.8,
+            "oof_bad_among_approved_pct": 15.9,
+            "loaded_model_approved_pct": 56.1,
+            "loaded_model_declined_pct": 24.8
+          },
+          {
+            "factor": "personal status and sex",
+            "label": "female, single",
+            "n": 92,
+            "sample_bad_pct": 27.2,
+            "oof_auc": 0.66,
+            "oof_approved_pct": 70.7,
+            "oof_bad_among_approved_pct": 20.0,
+            "loaded_model_approved_pct": 73.9,
+            "loaded_model_declined_pct": 8.7
+          },
+          {
+            "factor": "personal status and sex",
+            "label": "male, divorced or separated",
+            "n": 50,
+            "sample_bad_pct": 40.0,
+            "oof_auc": 0.707,
+            "oof_approved_pct": 58.0,
+            "oof_bad_among_approved_pct": 31.0,
+            "loaded_model_approved_pct": 36.0,
+            "loaded_model_declined_pct": 32.0
+          },
+          {
+            "factor": "personal status and sex",
+            "label": "male, married or widowed",
+            "n": 548,
+            "sample_bad_pct": 26.6,
+            "oof_auc": 0.792,
+            "oof_approved_pct": 67.9,
+            "oof_bad_among_approved_pct": 14.0,
+            "loaded_model_approved_pct": 68.6,
+            "loaded_model_declined_pct": 16.2
+          },
+          {
+            "factor": "foreign worker",
+            "label": "no",
+            "n": 963,
+            "sample_bad_pct": 30.7,
+            "oof_auc": 0.777,
+            "oof_approved_pct": 62.9,
+            "oof_bad_among_approved_pct": 16.3,
+            "loaded_model_approved_pct": 62.6,
+            "loaded_model_declined_pct": 19.6
+          },
+          {
+            "factor": "foreign worker",
+            "label": "yes",
+            "n": 37,
+            "sample_bad_pct": 10.8,
+            "oof_auc": null,
+            "oof_approved_pct": 97.3,
+            "oof_bad_among_approved_pct": 8.3,
+            "loaded_model_approved_pct": 89.2,
+            "loaded_model_declined_pct": 2.7
+          }
+        ],
+        "printed_precision_only": true
+      },
+      "variant": {
+        "version": "scorecard-2026.11.1-no-sensitive",
+        "holdout_auc": 0.8,
+        "holdout_rows": 200,
+        "pooled_5fold_oof_auc": 0.776,
+        "oof_rows": 1000,
+        "loaded_model_all_row_decisions_pct": {
+          "approve": 64.2,
+          "refer": 17.2,
+          "decline": 18.6
+        },
+        "sensitive_reason_any_count": 0,
+        "decline_plus_referral_count": 358,
+        "sensitive_reason_pct": 0.0,
+        "sensitive_reason_field_counts": {
+          "age": 0,
+          "personal_status_sex": 0,
+          "foreign_worker": 0
+        },
+        "groups": [
+          {
+            "factor": "age",
+            "label": "18-24",
+            "n": 150,
+            "sample_bad_pct": 41.3,
+            "oof_auc": 0.73,
+            "oof_approved_pct": 49.3,
+            "oof_bad_among_approved_pct": 28.4,
+            "loaded_model_approved_pct": 48.7,
+            "loaded_model_declined_pct": 27.3
+          },
+          {
+            "factor": "age",
+            "label": "25-34",
+            "n": 397,
+            "sample_bad_pct": 32.7,
+            "oof_auc": 0.755,
+            "oof_approved_pct": 60.7,
+            "oof_bad_among_approved_pct": 17.4,
+            "loaded_model_approved_pct": 60.7,
+            "loaded_model_declined_pct": 20.4
+          },
+          {
+            "factor": "age",
+            "label": "35-49",
+            "n": 330,
+            "sample_bad_pct": 22.4,
+            "oof_auc": 0.805,
+            "oof_approved_pct": 70.0,
+            "oof_bad_among_approved_pct": 11.7,
+            "loaded_model_approved_pct": 72.7,
+            "loaded_model_declined_pct": 11.2
+          },
+          {
+            "factor": "age",
+            "label": "50+",
+            "n": 123,
+            "sample_bad_pct": 27.6,
+            "oof_auc": 0.779,
+            "oof_approved_pct": 71.5,
+            "oof_bad_among_approved_pct": 14.8,
+            "loaded_model_approved_pct": 71.5,
+            "loaded_model_declined_pct": 22.0
+          },
+          {
+            "factor": "personal status and sex",
+            "label": "female, non-single, or male, single",
+            "n": 310,
+            "sample_bad_pct": 35.2,
+            "oof_auc": 0.784,
+            "oof_approved_pct": 60.6,
+            "oof_bad_among_approved_pct": 18.1,
+            "loaded_model_approved_pct": 59.4,
+            "loaded_model_declined_pct": 20.3
+          },
+          {
+            "factor": "personal status and sex",
+            "label": "female, single",
+            "n": 92,
+            "sample_bad_pct": 27.2,
+            "oof_auc": 0.683,
+            "oof_approved_pct": 70.7,
+            "oof_bad_among_approved_pct": 20.0,
+            "loaded_model_approved_pct": 72.8,
+            "loaded_model_declined_pct": 9.8
+          },
+          {
+            "factor": "personal status and sex",
+            "label": "male, divorced or separated",
+            "n": 50,
+            "sample_bad_pct": 40.0,
+            "oof_auc": 0.77,
+            "oof_approved_pct": 62.0,
+            "oof_bad_among_approved_pct": 29.0,
+            "loaded_model_approved_pct": 60.0,
+            "loaded_model_declined_pct": 24.0
+          },
+          {
+            "factor": "personal status and sex",
+            "label": "male, married or widowed",
+            "n": 548,
+            "sample_bad_pct": 26.6,
+            "oof_auc": 0.789,
+            "oof_approved_pct": 63.9,
+            "oof_bad_among_approved_pct": 13.4,
+            "loaded_model_approved_pct": 65.9,
+            "loaded_model_declined_pct": 18.6
+          },
+          {
+            "factor": "foreign worker",
+            "label": "no",
+            "n": 963,
+            "sample_bad_pct": 30.7,
+            "oof_auc": 0.776,
+            "oof_approved_pct": 63.2,
+            "oof_bad_among_approved_pct": 16.7,
+            "loaded_model_approved_pct": 64.0,
+            "loaded_model_declined_pct": 18.9
+          },
+          {
+            "factor": "foreign worker",
+            "label": "yes",
+            "n": 37,
+            "sample_bad_pct": 10.8,
+            "oof_auc": null,
+            "oof_approved_pct": 67.6,
+            "oof_bad_among_approved_pct": 4.0,
+            "loaded_model_approved_pct": 70.3,
+            "loaded_model_declined_pct": 10.8
+          }
+        ],
+        "printed_precision_only": true
+      },
+      "delta": {
+        "pooled_5fold_oof_auc": -0.006,
+        "holdout_auc": -0.01
+      },
+      "group_comparisons": [
+        {
+          "factor": "age",
+          "label": "18-24",
+          "n": 150,
+          "baseline": {
+            "factor": "age",
+            "label": "18-24",
+            "n": 150,
+            "sample_bad_pct": 41.3,
+            "oof_auc": 0.731,
+            "oof_approved_pct": 50.0,
+            "oof_bad_among_approved_pct": 25.3,
+            "loaded_model_approved_pct": 46.7,
+            "loaded_model_declined_pct": 30.7
+          },
+          "variant": {
+            "factor": "age",
+            "label": "18-24",
+            "n": 150,
+            "sample_bad_pct": 41.3,
+            "oof_auc": 0.73,
+            "oof_approved_pct": 49.3,
+            "oof_bad_among_approved_pct": 28.4,
+            "loaded_model_approved_pct": 48.7,
+            "loaded_model_declined_pct": 27.3
+          },
+          "delta": {
+            "oof_auc": -0.001,
+            "oof_approved_pct": -0.7,
+            "oof_bad_among_approved_pct": 3.1,
+            "loaded_model_approved_pct": 2.0,
+            "loaded_model_declined_pct": -3.4
+          }
+        },
+        {
+          "factor": "age",
+          "label": "25-34",
+          "n": 397,
+          "baseline": {
+            "factor": "age",
+            "label": "25-34",
+            "n": 397,
+            "sample_bad_pct": 32.7,
+            "oof_auc": 0.766,
+            "oof_approved_pct": 60.2,
+            "oof_bad_among_approved_pct": 17.6,
+            "loaded_model_approved_pct": 59.4,
+            "loaded_model_declined_pct": 21.4
+          },
+          "variant": {
+            "factor": "age",
+            "label": "25-34",
+            "n": 397,
+            "sample_bad_pct": 32.7,
+            "oof_auc": 0.755,
+            "oof_approved_pct": 60.7,
+            "oof_bad_among_approved_pct": 17.4,
+            "loaded_model_approved_pct": 60.7,
+            "loaded_model_declined_pct": 20.4
+          },
+          "delta": {
+            "oof_auc": -0.011,
+            "oof_approved_pct": 0.5,
+            "oof_bad_among_approved_pct": -0.2,
+            "loaded_model_approved_pct": 1.3,
+            "loaded_model_declined_pct": -1.0
+          }
+        },
+        {
+          "factor": "age",
+          "label": "35-49",
+          "n": 330,
+          "baseline": {
+            "factor": "age",
+            "label": "35-49",
+            "n": 330,
+            "sample_bad_pct": 22.4,
+            "oof_auc": 0.808,
+            "oof_approved_pct": 71.8,
+            "oof_bad_among_approved_pct": 11.8,
+            "loaded_model_approved_pct": 72.7,
+            "loaded_model_declined_pct": 10.6
+          },
+          "variant": {
+            "factor": "age",
+            "label": "35-49",
+            "n": 330,
+            "sample_bad_pct": 22.4,
+            "oof_auc": 0.805,
+            "oof_approved_pct": 70.0,
+            "oof_bad_among_approved_pct": 11.7,
+            "loaded_model_approved_pct": 72.7,
+            "loaded_model_declined_pct": 11.2
+          },
+          "delta": {
+            "oof_auc": -0.003,
+            "oof_approved_pct": -1.8,
+            "oof_bad_among_approved_pct": -0.1,
+            "loaded_model_approved_pct": 0.0,
+            "loaded_model_declined_pct": 0.6
+          }
+        },
+        {
+          "factor": "age",
+          "label": "50+",
+          "n": 123,
+          "baseline": {
+            "factor": "age",
+            "label": "50+",
+            "n": 123,
+            "sample_bad_pct": 27.6,
+            "oof_auc": 0.774,
+            "oof_approved_pct": 74.0,
+            "oof_bad_among_approved_pct": 14.3,
+            "loaded_model_approved_pct": 73.2,
+            "loaded_model_declined_pct": 19.5
+          },
+          "variant": {
+            "factor": "age",
+            "label": "50+",
+            "n": 123,
+            "sample_bad_pct": 27.6,
+            "oof_auc": 0.779,
+            "oof_approved_pct": 71.5,
+            "oof_bad_among_approved_pct": 14.8,
+            "loaded_model_approved_pct": 71.5,
+            "loaded_model_declined_pct": 22.0
+          },
+          "delta": {
+            "oof_auc": 0.005,
+            "oof_approved_pct": -2.5,
+            "oof_bad_among_approved_pct": 0.5,
+            "loaded_model_approved_pct": -1.7,
+            "loaded_model_declined_pct": 2.5
+          }
+        },
+        {
+          "factor": "personal status and sex",
+          "label": "female, non-single, or male, single",
+          "n": 310,
+          "baseline": {
+            "factor": "personal status and sex",
+            "label": "female, non-single, or male, single",
+            "n": 310,
+            "sample_bad_pct": 35.2,
+            "oof_auc": 0.794,
+            "oof_approved_pct": 56.8,
+            "oof_bad_among_approved_pct": 15.9,
+            "loaded_model_approved_pct": 56.1,
+            "loaded_model_declined_pct": 24.8
+          },
+          "variant": {
+            "factor": "personal status and sex",
+            "label": "female, non-single, or male, single",
+            "n": 310,
+            "sample_bad_pct": 35.2,
+            "oof_auc": 0.784,
+            "oof_approved_pct": 60.6,
+            "oof_bad_among_approved_pct": 18.1,
+            "loaded_model_approved_pct": 59.4,
+            "loaded_model_declined_pct": 20.3
+          },
+          "delta": {
+            "oof_auc": -0.01,
+            "oof_approved_pct": 3.8,
+            "oof_bad_among_approved_pct": 2.2,
+            "loaded_model_approved_pct": 3.3,
+            "loaded_model_declined_pct": -4.5
+          }
+        },
+        {
+          "factor": "personal status and sex",
+          "label": "female, single",
+          "n": 92,
+          "baseline": {
+            "factor": "personal status and sex",
+            "label": "female, single",
+            "n": 92,
+            "sample_bad_pct": 27.2,
+            "oof_auc": 0.66,
+            "oof_approved_pct": 70.7,
+            "oof_bad_among_approved_pct": 20.0,
+            "loaded_model_approved_pct": 73.9,
+            "loaded_model_declined_pct": 8.7
+          },
+          "variant": {
+            "factor": "personal status and sex",
+            "label": "female, single",
+            "n": 92,
+            "sample_bad_pct": 27.2,
+            "oof_auc": 0.683,
+            "oof_approved_pct": 70.7,
+            "oof_bad_among_approved_pct": 20.0,
+            "loaded_model_approved_pct": 72.8,
+            "loaded_model_declined_pct": 9.8
+          },
+          "delta": {
+            "oof_auc": 0.023,
+            "oof_approved_pct": 0.0,
+            "oof_bad_among_approved_pct": 0.0,
+            "loaded_model_approved_pct": -1.1,
+            "loaded_model_declined_pct": 1.1
+          }
+        },
+        {
+          "factor": "personal status and sex",
+          "label": "male, divorced or separated",
+          "n": 50,
+          "baseline": {
+            "factor": "personal status and sex",
+            "label": "male, divorced or separated",
+            "n": 50,
+            "sample_bad_pct": 40.0,
+            "oof_auc": 0.707,
+            "oof_approved_pct": 58.0,
+            "oof_bad_among_approved_pct": 31.0,
+            "loaded_model_approved_pct": 36.0,
+            "loaded_model_declined_pct": 32.0
+          },
+          "variant": {
+            "factor": "personal status and sex",
+            "label": "male, divorced or separated",
+            "n": 50,
+            "sample_bad_pct": 40.0,
+            "oof_auc": 0.77,
+            "oof_approved_pct": 62.0,
+            "oof_bad_among_approved_pct": 29.0,
+            "loaded_model_approved_pct": 60.0,
+            "loaded_model_declined_pct": 24.0
+          },
+          "delta": {
+            "oof_auc": 0.063,
+            "oof_approved_pct": 4.0,
+            "oof_bad_among_approved_pct": -2.0,
+            "loaded_model_approved_pct": 24.0,
+            "loaded_model_declined_pct": -8.0
+          }
+        },
+        {
+          "factor": "personal status and sex",
+          "label": "male, married or widowed",
+          "n": 548,
+          "baseline": {
+            "factor": "personal status and sex",
+            "label": "male, married or widowed",
+            "n": 548,
+            "sample_bad_pct": 26.6,
+            "oof_auc": 0.792,
+            "oof_approved_pct": 67.9,
+            "oof_bad_among_approved_pct": 14.0,
+            "loaded_model_approved_pct": 68.6,
+            "loaded_model_declined_pct": 16.2
+          },
+          "variant": {
+            "factor": "personal status and sex",
+            "label": "male, married or widowed",
+            "n": 548,
+            "sample_bad_pct": 26.6,
+            "oof_auc": 0.789,
+            "oof_approved_pct": 63.9,
+            "oof_bad_among_approved_pct": 13.4,
+            "loaded_model_approved_pct": 65.9,
+            "loaded_model_declined_pct": 18.6
+          },
+          "delta": {
+            "oof_auc": -0.003,
+            "oof_approved_pct": -4.0,
+            "oof_bad_among_approved_pct": -0.6,
+            "loaded_model_approved_pct": -2.7,
+            "loaded_model_declined_pct": 2.4
+          }
+        },
+        {
+          "factor": "foreign worker",
+          "label": "no",
+          "n": 963,
+          "baseline": {
+            "factor": "foreign worker",
+            "label": "no",
+            "n": 963,
+            "sample_bad_pct": 30.7,
+            "oof_auc": 0.777,
+            "oof_approved_pct": 62.9,
+            "oof_bad_among_approved_pct": 16.3,
+            "loaded_model_approved_pct": 62.6,
+            "loaded_model_declined_pct": 19.6
+          },
+          "variant": {
+            "factor": "foreign worker",
+            "label": "no",
+            "n": 963,
+            "sample_bad_pct": 30.7,
+            "oof_auc": 0.776,
+            "oof_approved_pct": 63.2,
+            "oof_bad_among_approved_pct": 16.7,
+            "loaded_model_approved_pct": 64.0,
+            "loaded_model_declined_pct": 18.9
+          },
+          "delta": {
+            "oof_auc": -0.001,
+            "oof_approved_pct": 0.3,
+            "oof_bad_among_approved_pct": 0.4,
+            "loaded_model_approved_pct": 1.4,
+            "loaded_model_declined_pct": -0.7
+          }
+        },
+        {
+          "factor": "foreign worker",
+          "label": "yes",
+          "n": 37,
+          "baseline": {
+            "factor": "foreign worker",
+            "label": "yes",
+            "n": 37,
+            "sample_bad_pct": 10.8,
+            "oof_auc": null,
+            "oof_approved_pct": 97.3,
+            "oof_bad_among_approved_pct": 8.3,
+            "loaded_model_approved_pct": 89.2,
+            "loaded_model_declined_pct": 2.7
+          },
+          "variant": {
+            "factor": "foreign worker",
+            "label": "yes",
+            "n": 37,
+            "sample_bad_pct": 10.8,
+            "oof_auc": null,
+            "oof_approved_pct": 67.6,
+            "oof_bad_among_approved_pct": 4.0,
+            "loaded_model_approved_pct": 70.3,
+            "loaded_model_declined_pct": 10.8
+          },
+          "delta": {
+            "oof_auc": null,
+            "oof_approved_pct": -29.7,
+            "oof_bad_among_approved_pct": -4.3,
+            "loaded_model_approved_pct": -18.9,
+            "loaded_model_declined_pct": 8.1
+          }
+        }
+      ]
+    }
+  },
+  "tests": {
+    "total_passed": 10,
+    "contract_tests": 8,
+    "fitted_artifact_tests": 2,
+    "actual_fitted_invariance_rows_per_model": 1000,
+    "real_model_form_pairs_per_model": 8,
+    "included_input_positive_controls_passed": true,
+    "persistence_in_these_tests": "mocked; no real PostgreSQL roundtrip established by this receipt"
+  },
+  "limits": [
+    "All deltas use the supplied output precision; no confidence intervals or significance tests were computed.",
+    "Pooled OOF figures are internal validation; loaded-model all-row decisions include 800 training records.",
+    "Direct-input invariance and zero sensitive reasons do not establish group fairness, proxy removal or suitability for contemporary lending.",
+    "Three fields were excluded together; individual-field effects were not isolated.",
+    "A small foreign-worker group has four bad outcomes and no reported AUC.",
+    "Model binaries and dataset files are not included in this repository evidence."
+  ]
+}

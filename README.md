@@ -19,9 +19,11 @@ the morning.
 
 | Name | GitHub | Role |
 |---|---|---|
-| Julia Greene | [juliagreene2001](https://github.com/juliagreene2001) | L01 |
-| Marouane Housni | [Marone1hooss](https://github.com/Marone1hooss) | |
-| Ali Vakof | [avakof](https://github.com/avakof) | |
+| Julia Greene | [juliagreene2001](https://github.com/juliagreene2001) | AI product owner; normal-release, data-change and retirement approval; secondary on-call; independent review on Ali-authored changes |
+| Ali Vakof | [avakof](https://github.com/avakof) | Model owner; AI platform and reliability engineer; primary on-call |
+| Marouane Housni | [Marone1hooss](https://github.com/Marone1hooss) | Not participating (professor notified 11 December 2026); originally proposed for risk and governance |
+
+Ali Vakof and Julia Greene are the two active members delivering this repository and slide deck, and form the authorised project review committee. See the [contributions and role assignments](docs/operating-model/team.md) and [approval responsibilities](docs/operating-model/raci.md).
 
 ## How this repo grows
 
@@ -36,6 +38,21 @@ the morning.
 
 Starter files for later lessons arrive as **pull requests** opened by the
 teaching team. Review and merge them like any other change.
+
+## Project documents
+
+Start with the [completion checklist](docs/project-completion.md). It
+separates recorded technical work from unfinished runtime checks and actual
+group reviews; a linked document is not a claim that every gate is closed.
+
+| Area | Documents and evidence |
+|---|---|
+| Reliability | [SLOs and measured budgets](docs/slos.md), [SLO definitions](slo/slos.py), [runbook choices](docs/runbooks/README.md), [triage-v2](docs/runbooks/triage-v2.md), [provider failure](docs/runbooks/llm-overloaded.md), [dispatch capacity](docs/runbooks/dispatch-short.md), [report failure](docs/runbooks/report-fails.md), [degradation levels](docs/degradation.md), [fallback checks](docs/fallback-checks.md), [on-call charter](docs/on-call-charter.md) |
+| Observability | [Dashboard guide](docs/dashboard.md), [dashboard JSON](grafana/dashboards/observability.json), [L02 exercise and follow-up](docs/exercises/2026-12-10-l02-ex1.md), [report-failure post-mortem](docs/postmortems/2026-12-10-report-fails.md), [chaos experiment](docs/chaos/001-dispatch-short.md), [retention policy and activation](docs/retention.md) |
+| Governance | [Model card](docs/governance/model-card.md), [datasheet](docs/governance/datasheet.md), [classification](docs/governance/classification.md), [gap analysis](docs/governance/gap-analysis.md), [baseline evidence](docs/governance/evidence/2026-12-10-l03-baseline/README.md), [sensitive-input comparison](docs/governance/sensitive-exclusion-comparison.md), [candidate provenance and tests](docs/governance/evidence/2026-12-10-sensitive-exclusion/README.md) |
+| Operating model | [Inventory](docs/operating-model/inventory.md), [team](docs/operating-model/team.md), [RACI](docs/operating-model/raci.md), [change workflow](docs/operating-model/change-workflow.md), [portfolio review](docs/operating-model/reviews/2026-12-10-quarterly.md), [maturity assessment](docs/operating-model/maturity.md) |
+| Decision records | [0001: SLO objectives](docs/adr/0001-slo-objectives.md), [0002: telemetry](docs/adr/0002-telemetry.md), [0003: sensitive attributes](docs/adr/0003-sensitive-attributes.md), [0004: credit-scorecard replacement](docs/adr/0004-replace-credit-scorecard.md) |
+| Defence | [Ten-minute presentation PDF](docs/defence/defence.pdf), [presentation guide and evidence](docs/defence/README.md) |
 
 ## How we work
 
@@ -53,21 +70,31 @@ teaching team. Review and merge them like any other change.
 
 ## Start the lab
 
-Docker Desktop running, then in a terminal, in this folder:
+For a fresh lab, start Docker Desktop, then in a terminal in this folder:
 
 ```bash
 docker compose up -d --build
+python3 scripts/phoenix_retention.py --endpoint http://127.0.0.1:6006
 ```
 
+The second command previews Phoenix's one-day, hourly cleanup policy.
+Apply the returned plan with the command in [retention.md](docs/retention.md#preview-and-apply-the-phoenix-policy),
+using the same endpoint, then verify its readback. The environment variable
+alone does not select the hourly schedule. If you already have an ephemeral
+L02 installation, follow that document's migration procedure before adopting
+the new storage volumes. Fresh volume declarations do not copy old data.
+
 Grafana's dashboard is at http://localhost:3000, Prometheus's alerts at
-http://localhost:9090/alerts. Everything else (changing a port, the fault
+http://localhost:9090/alerts and Phoenix is at http://localhost:6006.
+Published ports default to loopback; keep the address when overriding them
+as shown in [.env.example](.env.example). Everything else (changing a port, the fault
 switches, the degradation levels, regenerating the SLOs, the optional real
 model) is in [`LAB.md`](LAB.md).
 
 ## Layout
 
 ```
-compose.yaml, Dockerfile   the lab: nine containers
+compose.yaml, Dockerfile   the L02 lab: thirteen containers
 lab/                       the platform's services and the simulated world
 slo/slos.py                your SLOs: the one file to edit (slo/build.py writes the rest)
 prometheus/, grafana/      generated rules and dashboard, and their settings
@@ -77,7 +104,14 @@ docs/
   runbooks/                one runbook per failure, and why these three
   degradation.md           the four levels, and what each loses
   on-call-charter.md       who is woken, for what, and what happens after
-  adr/                     one decision record per decision
+  adr/                     decisions about objectives, telemetry, scoring and retirement
+  dashboard.md, retention.md  L02 dashboard queries and trace/log retention checks
+  exercises/, chaos/       L02 mystery diagnosis, experiment plans and measured outcomes
+  postmortems/             L02 report failure, recovery timeline and follow-up
+  governance/              L03 classification, gap analysis, model cards and credit evidence
+  operating-model/         L04 inventory, responsibilities, change records and portfolio review
+  defence/                 L05 slides, speaker notes and reproducible PDF build
+  project-completion.md    hand-in checklist and items still awaiting the group
 LAB.md                     how to run, break and degrade the lab
 ```
 

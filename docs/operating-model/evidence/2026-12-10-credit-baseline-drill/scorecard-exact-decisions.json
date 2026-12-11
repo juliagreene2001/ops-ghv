@@ -1,0 +1,8 @@
+{
+  "requested_utc": "2026-12-10T20:11:01.151102+00:00",
+  "acknowledged_utc": "2026-12-10T20:11:01.299513+00:00",
+  "query": "SELECT now() AT TIME ZONE 'UTC' AS observed_at_utc; SELECT decision, count(*) FROM decisions WHERE model_version='scorecard-2026.11.0' GROUP BY decision ORDER BY decision;",
+  "returncode": 0,
+  "stdout": "      observed_at_utc       \n----------------------------\n 2026-12-10 20:11:01.284347\n(1 row)\n\n decision | count \n----------+-------\n approve  |    67\n refer    |    46\n(2 rows)\n\n",
+  "stderr": ""
+}

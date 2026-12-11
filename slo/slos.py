@@ -92,9 +92,9 @@ SLOS = [
         # accounts and transfers. Loans and debt collection keep the company's
         # own 15-day promise, counted under psd2="no" but not an SLO. These
         # products normally miss about 1% (0.98% measured on 2026-11-09), so a
-        # normal month spends about a quarter of the budget. 96% says how often
-        # the law's exception (a holding reply, up to 35 days) may be used;
-        # whether to raise it to 98% is a question for your team.
+        # normal month spends about a quarter of the budget. The 96% objective
+        # defines an operational error budget, not permission to miss legal
+        # deadlines or a quota for using a legal exception.
         "objective": 0.96,
         # Tickets only, never a page. A business outcome lags its cause: a
         # deadline is missed 15 business days after the complaint arrives, by

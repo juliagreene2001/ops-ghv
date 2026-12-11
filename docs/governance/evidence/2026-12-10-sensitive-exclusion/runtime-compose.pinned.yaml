@@ -1,0 +1,11 @@
+services:
+  gateway:
+    image: oais-lab:l03-no-sensitive-20261210t194346z
+  scorer:
+    image: oais-lab:l03-no-sensitive-20261210t194346z
+  decider:
+    image: oais-lab:l03-no-sensitive-20261210t194346z
+  batch:
+    image: oais-lab:l03-no-sensitive-20261210t194346z
+  loadgen:
+    image: oais-lab:l03-no-sensitive-20261210t194346z

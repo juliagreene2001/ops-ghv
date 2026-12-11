@@ -1,0 +1,814 @@
+{
+  "kind": "reviewed aggregate evidence; no complaint content",
+  "plan_commit": "ad62c3a",
+  "result": {
+    "project": "ops-ghv-l02-upgrade",
+    "hypothesis_minimum_percent": 99,
+    "maximum_authorized_seconds": 300,
+    "rollback_requested_after_seconds": 285.0,
+    "sampling_period_seconds": 5.0,
+    "headroom_guard_seconds": 735.0,
+    "projection_horizon_seconds": 20.0,
+    "started_runner": {
+      "epoch": 1796924398.751874,
+      "utc": "2026-12-10T17:39:58.751874+00:00",
+      "cet": "2026-12-10T18:39:58.751874+01:00"
+    },
+    "injection_requested": {
+      "epoch": 1796924399.654515,
+      "utc": "2026-12-10T17:39:59.654515+00:00",
+      "cet": "2026-12-10T18:39:59.654515+01:00"
+    },
+    "injection_acknowledged": {
+      "epoch": 1796924399.929134,
+      "utc": "2026-12-10T17:39:59.929134+00:00",
+      "cet": "2026-12-10T18:39:59.929134+01:00"
+    },
+    "stop_reason": "planned_bounded_duration",
+    "rollback_verified_off": true,
+    "aborted": false,
+    "finished_runner": {
+      "epoch": 1796924684.946452,
+      "utc": "2026-12-10T17:44:44.946452+00:00",
+      "cet": "2026-12-10T18:44:44.946452+01:00"
+    },
+    "sample_count": 57,
+    "minimum_observed_sli_percent": 100.0,
+    "hypothesis_supported_by_samples": true,
+    "peak_observed_desk_queue": 0.0,
+    "minimum_observed_desk_headroom_seconds": null,
+    "observed_firing_alert_labels": [],
+    "exposure_command_interval_seconds": 285.2910499572754
+  },
+  "counter_snapshots": {
+    "query_times": {
+      "before": 1796924399.654515,
+      "after": 1796924684.945565
+    },
+    "queries": {
+      "dispatch_rerouted": "dispatch_rerouted_total",
+      "sent_back": "routing_sent_back_total",
+      "triage_outcomes": "triage_outcomes_total",
+      "received": "http_requests_total{service=\"gateway\",route=\"/complaints\"}",
+      "dispatch_sample_time": "timestamp(dispatch_rerouted_total)",
+      "sent_back_sample_time": "timestamp(routing_sent_back_total)",
+      "dispatch_resets_5m": "resets(dispatch_rerouted_total[5m])",
+      "sent_back_resets_5m": "resets(routing_sent_back_total[5m])"
+    },
+    "observations": {
+      "before": {
+        "dispatch_rerouted": [
+          {
+            "metric": {
+              "__name__": "dispatch_rerouted_total",
+              "instance": "world:9100",
+              "job": "world"
+            },
+            "value": [
+              1796924399.655,
+              "32"
+            ]
+          }
+        ],
+        "sent_back": [
+          {
+            "metric": {
+              "__name__": "routing_sent_back_total",
+              "instance": "world:9100",
+              "job": "world"
+            },
+            "value": [
+              1796924399.655,
+              "32"
+            ]
+          }
+        ],
+        "triage_outcomes": [
+          {
+            "metric": {
+              "__name__": "triage_outcomes_total",
+              "instance": "triage:9100",
+              "job": "workers",
+              "outcome": "routed"
+            },
+            "value": [
+              1796924399.655,
+              "1941"
+            ]
+          }
+        ],
+        "received": [
+          {
+            "metric": {
+              "__name__": "http_requests_total",
+              "code": "202",
+              "instance": "gateway:8000",
+              "job": "services",
+              "route": "/complaints",
+              "service": "gateway"
+            },
+            "value": [
+              1796924399.655,
+              "1942"
+            ]
+          }
+        ],
+        "dispatch_sample_time": [
+          {
+            "metric": {
+              "instance": "world:9100",
+              "job": "world"
+            },
+            "value": [
+              1796924399.655,
+              "1796924397.364"
+            ]
+          }
+        ],
+        "sent_back_sample_time": [
+          {
+            "metric": {
+              "instance": "world:9100",
+              "job": "world"
+            },
+            "value": [
+              1796924399.655,
+              "1796924397.364"
+            ]
+          }
+        ],
+        "dispatch_resets_5m": [
+          {
+            "metric": {
+              "instance": "world:9100",
+              "job": "world"
+            },
+            "value": [
+              1796924399.655,
+              "0"
+            ]
+          }
+        ],
+        "sent_back_resets_5m": [
+          {
+            "metric": {
+              "instance": "world:9100",
+              "job": "world"
+            },
+            "value": [
+              1796924399.655,
+              "0"
+            ]
+          }
+        ]
+      },
+      "after": {
+        "dispatch_rerouted": [
+          {
+            "metric": {
+              "__name__": "dispatch_rerouted_total",
+              "instance": "world:9100",
+              "job": "world"
+            },
+            "value": [
+              1796924684.946,
+              "39"
+            ]
+          }
+        ],
+        "sent_back": [
+          {
+            "metric": {
+              "__name__": "routing_sent_back_total",
+              "instance": "world:9100",
+              "job": "world"
+            },
+            "value": [
+              1796924684.946,
+              "39"
+            ]
+          }
+        ],
+        "triage_outcomes": [
+          {
+            "metric": {
+              "__name__": "triage_outcomes_total",
+              "instance": "triage:9100",
+              "job": "workers",
+              "outcome": "routed"
+            },
+            "value": [
+              1796924684.946,
+              "2527"
+            ]
+          }
+        ],
+        "received": [
+          {
+            "metric": {
+              "__name__": "http_requests_total",
+              "code": "202",
+              "instance": "gateway:8000",
+              "job": "services",
+              "route": "/complaints",
+              "service": "gateway"
+            },
+            "value": [
+              1796924684.946,
+              "2527"
+            ]
+          }
+        ],
+        "dispatch_sample_time": [
+          {
+            "metric": {
+              "instance": "world:9100",
+              "job": "world"
+            },
+            "value": [
+              1796924684.946,
+              "1796924682.362"
+            ]
+          }
+        ],
+        "sent_back_sample_time": [
+          {
+            "metric": {
+              "instance": "world:9100",
+              "job": "world"
+            },
+            "value": [
+              1796924684.946,
+              "1796924682.362"
+            ]
+          }
+        ],
+        "dispatch_resets_5m": [
+          {
+            "metric": {
+              "instance": "world:9100",
+              "job": "world"
+            },
+            "value": [
+              1796924684.946,
+              "0"
+            ]
+          }
+        ],
+        "sent_back_resets_5m": [
+          {
+            "metric": {
+              "instance": "world:9100",
+              "job": "world"
+            },
+            "value": [
+              1796924684.946,
+              "0"
+            ]
+          }
+        ]
+      }
+    },
+    "limits": "Historical instant queries select available scrape samples, not exact event boundaries. Counter deltas can include/exclude events within scrape timing margins; no per-complaint cohort is established.",
+    "raw_counter_deltas": {
+      "dispatch_rerouted": {
+        "before": 32.0,
+        "after": 39.0,
+        "difference": 7.0
+      },
+      "sent_back": {
+        "before": 32.0,
+        "after": 39.0,
+        "difference": 7.0
+      },
+      "received": {
+        "before": 1942.0,
+        "after": 2527.0,
+        "difference": 585.0
+      }
+    }
+  },
+  "samples": [
+    {
+      "utc": "2026-12-10T17:40:00.198426+00:00",
+      "elapsed_seconds": 0.5439626660081558,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:40:05.222989+00:00",
+      "elapsed_seconds": 5.568493833008688,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:40:10.214909+00:00",
+      "elapsed_seconds": 10.560372832987923,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:40:15.214800+00:00",
+      "elapsed_seconds": 15.560268290981185,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:40:20.211406+00:00",
+      "elapsed_seconds": 20.55685995798558,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:40:25.244087+00:00",
+      "elapsed_seconds": 25.589527165982872,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:40:30.211830+00:00",
+      "elapsed_seconds": 30.55724920798093,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:40:35.239418+00:00",
+      "elapsed_seconds": 35.58479450002778,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:40:40.216207+00:00",
+      "elapsed_seconds": 40.561577790998854,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:40:45.233351+00:00",
+      "elapsed_seconds": 45.578725082974415,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:40:50.215738+00:00",
+      "elapsed_seconds": 50.56105550000211,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:40:55.231515+00:00",
+      "elapsed_seconds": 55.57684191601584,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:41:00.211246+00:00",
+      "elapsed_seconds": 60.556553500005975,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:41:05.216867+00:00",
+      "elapsed_seconds": 65.56213224999374,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:41:10.208896+00:00",
+      "elapsed_seconds": 70.55416291602887,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:41:15.210362+00:00",
+      "elapsed_seconds": 75.55561500001932,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:41:20.221476+00:00",
+      "elapsed_seconds": 80.56670845800545,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:41:25.231647+00:00",
+      "elapsed_seconds": 85.57684712501941,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:41:30.238574+00:00",
+      "elapsed_seconds": 90.58373875002144,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:41:35.246196+00:00",
+      "elapsed_seconds": 95.59139875002438,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:41:40.220952+00:00",
+      "elapsed_seconds": 100.56612391601084,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:41:45.233891+00:00",
+      "elapsed_seconds": 105.57903224998154,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:41:50.229747+00:00",
+      "elapsed_seconds": 110.57485899998574,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:41:55.224897+00:00",
+      "elapsed_seconds": 115.5699618330109,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:42:00.220609+00:00",
+      "elapsed_seconds": 120.56569545797538,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:42:05.235488+00:00",
+      "elapsed_seconds": 125.58054283302044,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:42:10.234276+00:00",
+      "elapsed_seconds": 130.5793209580006,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:42:15.258416+00:00",
+      "elapsed_seconds": 135.60349620803026,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:42:20.219283+00:00",
+      "elapsed_seconds": 140.56425891601248,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:42:25.240872+00:00",
+      "elapsed_seconds": 145.58585566602414,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:42:30.243532+00:00",
+      "elapsed_seconds": 150.58846766600618,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:42:35.238413+00:00",
+      "elapsed_seconds": 155.58337408298394,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:42:40.238516+00:00",
+      "elapsed_seconds": 160.58341641601874,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:42:45.236915+00:00",
+      "elapsed_seconds": 165.58183712500613,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:42:50.240887+00:00",
+      "elapsed_seconds": 170.58583104098216,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:42:55.231634+00:00",
+      "elapsed_seconds": 175.5765109580243,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:43:00.248838+00:00",
+      "elapsed_seconds": 180.59371537499828,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:43:05.225555+00:00",
+      "elapsed_seconds": 185.57044058298925,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:43:10.228883+00:00",
+      "elapsed_seconds": 190.57370200002333,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:43:15.240220+00:00",
+      "elapsed_seconds": 195.58502470800886,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:43:20.240483+00:00",
+      "elapsed_seconds": 200.5852342500002,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:43:25.247261+00:00",
+      "elapsed_seconds": 205.5919935000129,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:43:30.236140+00:00",
+      "elapsed_seconds": 210.58085312502226,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:43:35.234261+00:00",
+      "elapsed_seconds": 215.57898662501248,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:43:40.240934+00:00",
+      "elapsed_seconds": 220.58563649997814,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:43:45.235565+00:00",
+      "elapsed_seconds": 225.58025449997513,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:43:50.250334+00:00",
+      "elapsed_seconds": 230.5949991660309,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:43:55.238721+00:00",
+      "elapsed_seconds": 235.58336608298123,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:44:00.238624+00:00",
+      "elapsed_seconds": 240.58321241597878,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:44:05.244668+00:00",
+      "elapsed_seconds": 245.58928979100892,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:44:10.238140+00:00",
+      "elapsed_seconds": 250.58273974998156,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:44:15.244756+00:00",
+      "elapsed_seconds": 255.5893267079955,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:44:20.244101+00:00",
+      "elapsed_seconds": 260.5886422499898,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:44:25.217148+00:00",
+      "elapsed_seconds": 265.5616529160179,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:44:30.242355+00:00",
+      "elapsed_seconds": 270.5868326249765,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:44:35.233237+00:00",
+      "elapsed_seconds": 275.5777056660154,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    },
+    {
+      "utc": "2026-12-10T17:44:40.244158+00:00",
+      "elapsed_seconds": 280.58861945802346,
+      "desk_queue": 0.0,
+      "desk_sli_percent": 100.0,
+      "firing_alert_count": 0,
+      "desk_ids_observed": 0,
+      "guard_reason": null
+    }
+  ],
+  "raw_file_sha256": {
+    "result.json": "37f9447ab93929abc137cb41c61f5ec7e7c25215a4c03cbe507129e04d0db377",
+    "counter-snapshots.json": "62f3676249c6224bc7b3e3878c206246218174c01506d730116dbfb063d91480",
+    "samples.jsonl": "ba11080e75e786f68413f996c20610f9059078c1555422089d49a357f2a3094f",
+    "baseline.json": "63a864ca4538e13c9a93c456a94328fc10b53e1f34a70d6941dbaa076da26a28",
+    "rollback.json": "e54dd2ab967e7e80907bfdddfd5f548c98b8068def85b6d8041311a4fe4f5676",
+    "post-rollback.json": "623843c41aa88e3eac240b8ddbefb77955fad25d6272772ee7849be4ea98bb4b"
+  }
+}

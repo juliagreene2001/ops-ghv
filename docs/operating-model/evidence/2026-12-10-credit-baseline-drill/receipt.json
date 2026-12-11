@@ -1,0 +1,211 @@
+{
+  "kind": "ops-ghv-credit-baseline-level3-drill-v1",
+  "recorded_date": "2026-12-10",
+  "project": "ops-ghv-l03-baseline",
+  "source_commit": "400414178990b847684656d30f862d2da3fcb8af",
+  "image_id": "sha256:0b48a5ec4ffdc488d39c31bdaabafe33a3aefa6ae946ef3bb94f1666866dc5f5",
+  "ports": {
+    "gateway": "127.0.0.1:8402",
+    "prometheus": "127.0.0.1:9092",
+    "grafana": "127.0.0.1:3400"
+  },
+  "warmup": {
+    "observed_utc": "2026-12-10T20:08:23.289869+00:00",
+    "sample_count": 73,
+    "elapsed_since_warmup_seconds": 1208.7494251728058,
+    "queue": 0.0,
+    "level": 1.0,
+    "arrivals": 1.9636720667648504,
+    "audit_failed": 0.0,
+    "pipeline_errors": 0.0,
+    "observer_gaps_over_30_seconds": [],
+    "level3_performed": false,
+    "complete": true,
+    "history_checks": [
+      {
+        "instance": "batch:9100",
+        "samples": 240,
+        "all_up": true,
+        "max_gap_seconds": 5.00600004196167,
+        "first_epoch": 1796932103.376,
+        "last_epoch": 1796933298.379
+      },
+      {
+        "instance": "decider:9100",
+        "samples": 240,
+        "all_up": true,
+        "max_gap_seconds": 5.008999824523926,
+        "first_epoch": 1796932107.144,
+        "last_epoch": 1796933302.147
+      },
+      {
+        "instance": "gateway:8000",
+        "samples": 240,
+        "all_up": true,
+        "max_gap_seconds": 5.00600004196167,
+        "first_epoch": 1796932106.713,
+        "last_epoch": 1796933301.716
+      },
+      {
+        "instance": "loadgen:9100",
+        "samples": 240,
+        "all_up": true,
+        "max_gap_seconds": 5.009000062942505,
+        "first_epoch": 1796932103.972,
+        "last_epoch": 1796933298.975
+      },
+      {
+        "instance": "scorer:8000",
+        "samples": 240,
+        "all_up": true,
+        "max_gap_seconds": 5.006999969482422,
+        "first_epoch": 1796932103.908,
+        "last_epoch": 1796933298.912
+      }
+    ],
+    "historical_up_check": true,
+    "all_faults_off_level1": true,
+    "drill_authorized_by_this_observer": false
+  },
+  "runtime_scope": "Existing baseline with generated traffic; only level1 to3 then1; no injected fault, candidate promotion or database erasure.",
+  "control": {
+    "started_utc": "2026-12-10T20:08:47.767608+00:00",
+    "completed_nominal_window": true,
+    "rollback_verified": true,
+    "abort_reason": null,
+    "postchecks_complete": true,
+    "finished_control_utc": "2026-12-10T20:09:48.337497+00:00",
+    "request_to_restore_request_seconds": 60.001068,
+    "acknowledgement_to_restore_acknowledgement_seconds": 60.022043,
+    "served_interval_note": "Command bounds, not exact first/last scorecard use; each process caches controls independently.",
+    "incomplete": false,
+    "finished_evidence_utc": "2026-12-10T20:09:55.126496+00:00"
+  },
+  "level3_requested_utc": "2026-12-10T20:08:47.770938+00:00",
+  "level3_acknowledged_utc": "2026-12-10T20:08:48.051417+00:00",
+  "level1_restore_requested_utc": "2026-12-10T20:09:47.772006+00:00",
+  "level1_restore_acknowledged_utc": "2026-12-10T20:09:48.073460+00:00",
+  "controls_verified_utc": "2026-12-10T20:09:48.335959+00:00",
+  "watchdog": {
+    "trigger": {
+      "observed_utc": "2026-12-10T20:09:47.837749+00:00",
+      "reason": "60-second maximum reached"
+    },
+    "cleanup_verified": {
+      "observed_utc": "2026-12-10T20:09:48.113648+00:00",
+      "reason": "60-second maximum reached"
+    },
+    "normal_deadline_cleanup_not_early_abort": true,
+    "heartbeat_limit_seconds": 10
+  },
+  "observations": {
+    "samples_including_preflight_and_postrollback": 15,
+    "sampled_queue_peak": 0.0,
+    "max_sample_completion_gap_seconds": 6.008476972579956,
+    "all_sampled_targets_up": true,
+    "minimum_arrival_rate_per_second": 1.6544552115339166,
+    "audit_failed_counter_before": 0.0,
+    "audit_failed_counter_after": 0.0,
+    "pipeline_error_counter_before": 0.0,
+    "pipeline_error_counter_after": 0.0,
+    "firing_alerts_observed": 0
+  },
+  "model_use": {
+    "scorecard_counter_before": 0,
+    "scorecard_counter_after": 113.0,
+    "scorecard_counter_increment": 113.0,
+    "scorecard_audit_rows_after": 113,
+    "new_gbm_counter_increment_after_rollback": 11.0
+  },
+  "dated_inventory_after": {
+    "observed_utc": "2026-12-10T20:09:54.431342+00:00",
+    "gbm": {
+      "model_version": "gbm-2026.11.0",
+      "retained_rows": 2485,
+      "approve_share_rounded": 0.645,
+      "refer_share_rounded": 0.155,
+      "decline_share_rounded": 0.2,
+      "first_recorded_utc": "2026-12-10T19:48:10.505415+00:00",
+      "last_recorded_utc": "2026-12-10T20:09:54.133738+00:00"
+    },
+    "scorecard": {
+      "model_version": "scorecard-2026.11.0",
+      "retained_rows": 113,
+      "approve_share_rounded": 0.593,
+      "refer_share_rounded": 0.407,
+      "decline_share_rounded": 0.0,
+      "first_recorded_utc": "2026-12-10T20:08:50.075348+00:00",
+      "last_recorded_utc": "2026-12-10T20:09:46.364191+00:00",
+      "exact_decisions": {
+        "approve": 67,
+        "refer": 46,
+        "decline": 0
+      },
+      "exact_decisions_checked_utc": "2026-12-10T20:11:01.284347+00:00",
+      "referrals_citing_personal_status_and_sex": 16
+    }
+  },
+  "raw_scorer_counter_after": {
+    "scorecard-2026.11.0": {
+      "approve": 67,
+      "refer": 22,
+      "decline": 24
+    }
+  },
+  "audit_chain_after": {
+    "intact": true,
+    "decisions": 2598,
+    "erased": 0,
+    "stdout_file": "audit-verify-after.json"
+  },
+  "guardrails": {
+    "maximum_seconds_from_arm_to_cleanup_request": 60,
+    "sample_interval_seconds": 5,
+    "queue_abort_at": 50,
+    "abort_conditions": [
+      "missing/down/stale essential telemetry",
+      "nonpositive observed arrival rate",
+      "new audit failure or pipeline error or counter reset",
+      "unexpected degradation level",
+      "host heartbeat stale over 10 seconds",
+      "operator cancellation"
+    ],
+    "cleanup": "finally and independent caffeinated watchdog both restore only level1"
+  },
+  "limitations": [
+    "Command acknowledgement bounds are not exact first/last scorecard service times; controls cache independently.",
+    "The unfiltered SQL counts all retained baseline audit rows, not submissions in the command interval.",
+    "No scorecard rows existed before this drill; this evidence remains distinct from the separate eight-application exclusion-candidate runtime.",
+    "The raw scorer made 24 declines; the baseline decider converted them to referrals, explaining audit 46 referrals versus raw 22.",
+    "Fifteen sampled snapshots do not prove continuously zero queue or that every accepted application completed.",
+    "No matured-loan quality, SLO attainment, human reviewer participation or independent approval follows from this short drill.",
+    "The exclusion candidate was not promoted; the baseline remains level1 with traffic after this evidence."
+  ],
+  "runner_sha256": "77a475379e0a6f86beec6e91bfdfff928872b67edc7f4e044113a5b7580cedca",
+  "external_evidence_directory_name": "baseline-level3-20261210T200846Z-a98007d2",
+  "external_evidence_file_sha256": {
+    "armed.json": "6e5d71f04f055a7ba9e796b87587976d0211131745c875a876ca7194b58b9e16",
+    "audit-head-after.json": "d439eef304ab536702b6174367ac0d6bf0c34c35cd8d62232dfb74b39142ebbd",
+    "audit-verify-after.json": "e681e3bf7feb5fbbc609253f81be1f6ad6837b9ca0e336b3796d8d719efb028c",
+    "audit-verify-before.json": "fb404e4f67fe9a222887e185fd5ff65e4e6843e22dddd7285dc5f062ca276833",
+    "cleanup-verified.json": "6d9f7d9821fdc4837c0fbf1df1ed3b682d0730efface04e084b34d12bc8f988f",
+    "controls-after.json": "853c8a7e8e2518f9a3e32d8cce214859593d3529253df3ce8fb37c62c32f6d70",
+    "controls-before.json": "2d134d87a66cf880099185fc87385c07aaa49bad3d80f17074ae0711dcdb6ec1",
+    "heartbeat.json": "6300bac916b75646e14a652877bd22e409974673f1a714b989abcc998b95a77a",
+    "inventory-after.json": "e18efbf4bc6e04d17fe2c0d7817624b872c3566a4b6f8e5cb9baec1950f1251e",
+    "inventory-before.json": "688760b09eea5a0111ebd4e174917f4886589c5ae2baf0fc93d4325625eda2cc",
+    "latest.json": "288e4cc363f33991a7d48957fe0c1496ddd966b31bb3a1a475cf40b5d83ada28",
+    "level3.json": "1ed057f450dd82bfffbd28d2bacebd5787c2bba80324bc6745ab94efc99344fa",
+    "plan.json": "f0c088071c35020ce3d1ac9a7072d09a39ea46bc4710be2a119fcd93130a6cab",
+    "processes.json": "33e8f224e9815cb3fc83289a4993a73f21d78fc3a0d2320de21e88a9ac7385a7",
+    "restore-level1.json": "003dfc07b330adea47e4a2274feeaa4f5b786298f1871356f70effba2e87f0d8",
+    "result.json": "81ed24e6ba8f40517fbede8fab1686435fa31d40ed20802bd9296fcb1d6aba9b",
+    "samples.jsonl": "aade4ee8397d0e37bc25316cd6237349737168f68408eedb0bd93e3c394c41a8",
+    "scorecard-audit-count.json": "59f7046e5bc794699bae194ef7d4962365d5c1737e4da685c89822d6b468afb8",
+    "scorecard-exact-decisions.json": "6c74fd8d4710defe63f0191bb4368e7a11eaf3ff7d147bab4cade877661a4bfd",
+    "watchdog-cleanup-verified.json": "7a890031d0ea2ed8255638be2773a26345100aebd6648b8c4cc41486999cb211",
+    "watchdog-level1-0.json": "747cfee6fff0c94dad732833ee6449b614da02fb0d56ded1f6ea70506c6a7c1c",
+    "watchdog-trigger.json": "ff7efb5eb39754f07b949fe10300ef4c3cd194ed1c53d4690046407e64a28338",
+    "watchdog.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
