@@ -1,8 +1,6 @@
 # Service level objectives
 
-*One section per headline service level indicator (SLI), four in all, one per
-family. The lab starts with the lecture's four: keep each one or change it,
-with a reason either way. `slo/slos.py` must say the same thing.*
+The four headline service level indicators (SLIs) are defined in `slo/slos.py`, one per family.
 
 Decision history and alternatives: [ADR 0001](adr/0001-slo-objectives.md).
 
@@ -34,9 +32,6 @@ from this traffic sample. Their exact observation times and windows were
 not all preserved; they are contextual observations, not proof of sustained
 performance or the source of the event-budget calculation.
 
-*How many complaints, LLM attempts and deadlines per second, measured on
-which date, over how long. Every budget below is computed from these.*
-
 ## Infrastructure: is it up and fast?
 
 - **SLI (good events / total events):** `triaged-in-time`.
@@ -59,7 +54,9 @@ which date, over how long. Every budget below is computed from these.*
 - Measuring from receipt includes time spent waiting in the queue.
 - Using arrivals as the denominator exposes work that never finishes.
 - A 60-second threshold provides an early indication of processing delays.
-limitation: routing quickly does not guarantee routing correctly.
+
+Routing quickly does not guarantee routing correctly.
+
 ## Input validity: is what reaches and leaves the model in the expected shape?
 
 - **SLI (good events / total events):** `valid-triage`.
@@ -76,7 +73,9 @@ limitation: routing quickly does not guarantee routing correctly.
   over a rolling 30-day window.
 
 - **Kept or changed, and why:** We kept the 99% target. Ali's earlier dashboard showed 100% validity during baseline operation. We measure attempts so malformed responses are visible even when retries eventually succeed.
-limitation : provider connection failures are not counted as invalid responses by this counter.
+
+Provider connection failures are not counted as invalid responses by this counter.
+
 ## Output quality: is what comes out still right?
 
 - **SLI (good events / total events):** `reached-a-team`.
@@ -112,9 +111,10 @@ limitation : provider connection failures are not counted as invalid responses b
 - Immediate monitoring can detect a mismatch between the model’s vocabulary and the routing table.
 - Delayed feedback is still necessary because a recognized team can be the wrong team.
 - Ali's earlier baseline showed 100% reaching a team, which supports trying a strict initial target. 99.9% means at most one unassigned outcome per 1,000 eligible outcomes within that target.
-- The secondary 98% target needs justification too: We initially retain the secondary 98% target to limit the extra work created by incorrect assignments. Ali observed approximately 98.83% at baseline. We will reassess it after measuring the effects of failures and recovery.
+- We initially retain the secondary 98% target to limit the extra work created by incorrect assignments. Ali observed approximately 98.83% at baseline. We will reassess it after measuring the effects of failures and recovery.
 
 ## Business outcome: is the business getting what the AI is for?
+
 - **SLI (good events / total events):** `answered-in-time`.
   Payment-product complaints answered by their deadline, divided by
   all payment-product complaints whose deadline has been reached.
@@ -158,6 +158,7 @@ limitation : provider connection failures are not counted as invalid responses b
   needed to detect problems before customer deadlines are missed.
 
 ## One error budget, in events per 30 days
+
 We selected `answered-in-time` and used Ali's baseline measurement.
 Objective: 96% over 30 days
 Measured eligible-event rate: 1.0338877909716173 deadlines/second
@@ -176,11 +177,8 @@ deadlines per second remains constant for 30 real days. It is an estimate
 from a five-minute rate, not a measured 30-day event count or permission
 to miss individual deadlines.
 
-
-*Pick one SLO and show the arithmetic: events in 30 days, times one minus the
-objective.*
-
 ## What pages, and what opens a ticket
+
 Burn rate is the observed bad-event fraction divided by
 (1 - the SLO objective).
 
