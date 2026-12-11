@@ -1,8 +1,8 @@
 # 0002: Keep all lab traces and the inputs and outputs of both LLM calls
 
-- **Status:** Proposed — policy selected, intake/slow-trace evidence measured and store policies activated; expiry verification and peer review pending
-- **Date:** 2026-12-10 (draft; peer review pending)
-- **Author:** Ali Vakof, for group review
+- **Status:** accepted
+- **Date:** 2026-12-10
+- **Author:** Ali Vakof
 - **Lesson:** L02
 
 ## Context
@@ -32,7 +32,7 @@ Access and storage duration are separate criteria. Loopback access limits networ
 
 ## Decision
 
-Keep all locally generated complaint traces, with the full LLM inputs and outputs for **both triage and drafting**, using the default collector pipeline rather than the tail-sampling configuration. Ali approved 24-hour local raw trace/log retention, seven days for raw diagnostic exports, and keeping reviewed hand-in evidence. Keep the LLM stand-in and attended interfaces local; complete the remaining verification and group review before accepting this ADR.
+Keep all locally generated complaint traces, with the full LLM inputs and outputs for **both triage and drafting**, using the default collector pipeline rather than the tail-sampling configuration. Ali approved 24-hour local raw trace/log retention, seven days for raw diagnostic exports, and keeping reviewed hand-in evidence. Keep the LLM stand-in and attended interfaces local; verify expiry and record independent review of any deployment.
 
 ### Configuration and access boundary
 
@@ -56,11 +56,17 @@ Keep all locally generated complaint traces, with the full LLM inputs and output
 
 The [retention procedure](../retention.md) records exact-version sources, cold-copy checks, the successful activation and the Docker-log limitation. The active storage layout is now in the base Compose file. Existing ephemeral installations still need a separately verified migration; volume declarations alone do not copy their data. Container shutdown is not evidence that every copy was deleted. Scheduled expiry and remaining copies require separate verification.
 
+### Cost of collecting complaint text
+
+A prompt or reply can identify a customer through the account details or events it describes. Before using real complaints, the controller must document the purpose and lawful basis, justify which fields it needs, and set a retention period for each copy. Our 24-hour local and seven-day export settings are lab choices. A production starting point is to retain timing, errors and model versions and redact complaint text before export. On-call could still locate a slow call but would lose the exact wording needed to reproduce a bad classification. [GDPR Articles 5, 6 and 25](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/)
+
+An applicable erasure request can span traces in Tempo and Phoenix, logs in Loki or Docker, and exported files. These stores have different deletion mechanisms. The lab has no verified procedure for locating and selectively erasing every copy, including restored backups. Before production, map the copies, test erasure and expiry, document any applicable exception, replace anonymous access with authenticated roles, and audit who reads or exports full text. Bring those results and the access policy to the privacy and risk review. [GDPR Articles 17 and 32](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/)
+
 ## Consequences
 
 We can investigate actual prompts and answers and connect metrics, logs and traces without deliberate trace sampling. We also retain more data. Collection queues, memory limits, exporter failures, process exit and broken trace propagation can still leave missing or incomplete traces; “keep all” is an intended collection policy, not a measured 100% success claim.
 
-Complete the following with dated evidence before acceptance:
+Evidence for the policy and outstanding operational checks:
 
 | Required measurement | Evidence to record | Current result |
 |---|---|---|

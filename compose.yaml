@@ -9,7 +9,7 @@
 #       the gateway's API http://localhost:8400/docs
 #
 # A port already used on your machine? Set another in a `.env` file next to
-# this one, e.g. GRAFANA_PORT=3300, then `docker compose up -d` again.
+# this one, e.g. GRAFANA_PORT=127.0.0.1:3300 (see .env.example), then `docker compose up -d` again.
 
 # Every Python service is built from the same image and differs only by its
 # command. The `x-` block is not a service: it is reused below with `<<: *python`.

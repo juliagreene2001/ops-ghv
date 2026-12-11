@@ -1,6 +1,6 @@
 # How a change reaches service
 
-Status: **proposed operating procedure, 10 December 2026**. It uses the role mapping selected by Ali in [team.md](team.md) and [raci.md](raci.md). It does not record Julia's or Marouane's acceptance or approval of a particular change. The two incident records below distinguish observed events from the controls we would require before a future release.
+Group operating procedure for the fictional company. Ali Vakof is the portfolio decision author. Ali Vakof and Julia Greene are authorised to review the project through the [committee](team.md). For individual changes, the applicable [RACI](raci.md) role records the independent approval and the actual reviewer.
 
 A prompt, routing table, form, unit, threshold, model, fallback or retention setting is a change when it can alter system behaviour. We follow the course's six verbs: **recorded, tested, assessed, approved, implemented, verified**. DORA Article 9(4)(e) requires controlled change management; Regulation (EU) 2024/1774 Article 17 adds independent approval, documented scope and recovery, and retrospective assessment/approval of emergency changes. [DORA](https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng), [technical standard, Article 17](https://eur-lex.europa.eu/eli/reg_del/2024/1774/oj/eng)
 

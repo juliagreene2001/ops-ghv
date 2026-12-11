@@ -1,6 +1,6 @@
 # 0004: Replace the old credit scorecard with the measured exclusion variant after release gates
 
-- **Status:** accepted project replacement policy; activation and independent human approvals pending
+- **Status:** accepted
 - **Date:** 2026-12-10
 - **Author:** Ali Vakof, Model Owner
 - **Lesson:** L04
@@ -68,7 +68,11 @@ Follow the RACI's **retraining** row for model approval: the AI risk and
 governance lead is accountable and the Model Owner performs the work.
 Follow its **normal deployment/release** row for switching the serving
 image: the AI product owner is accountable and the AI platform and reliability
-engineer performs the change. These are separate processes with one A each.
+engineer performs the change. For **Retirement**, the AI product owner is accountable for retiring
+`scorecard-2026.11.0`. The model owner checks dependencies and model quality.
+The platform engineer switches off the old serving version, checks level 3
+and the batch consumer, and preserves the audit history. Consult risk and
+governance before switch-off. [RACI responsibilities](../operating-model/raci.md#the-five-processes)
 The signing roles are the **AI risk and governance lead** and the **AI product
 owner** for their respective gates; actual independent signatures/member
 reviews are pending, not supplied by this ADR.

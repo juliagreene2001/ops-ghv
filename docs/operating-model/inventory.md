@@ -4,7 +4,7 @@ Inventory prepared **10 December 2026**. It combines source inspection, our comp
 
 Ali selected the **project policy** excluding `age`, `personal_status_sex` and `foreign_worker` from scoring in both credit models, with those fields retained separately for audit. The candidate versions are `gbm-2026.11.1-no-sensitive` and `scorecard-2026.11.1-no-sensitive`. Both served controlled applications in the isolated check below; neither has replaced the baseline serving project or received recorded independent human approval. The old scorecard is to be replaced after the release gates and independent review; preserve baseline artifacts and audit history.
 
-The [team arrangement](team.md) assigns responsibility for the proposed operating model; it does not erase historical ownership gaps or establish member acceptance. Here, *product owner* means the specific product function, represented by the common AI product-owner role. Model quality and platform operation retain their own responsibilities in the [RACI](raci.md).
+The [team record](team.md) distinguishes actual contributions from scenario ownership. Ali authorised the portfolio dispositions on 11 December. Ali and Julia form the project review committee. Product owners in the inventory are accountable for the specific business system.
 
 | ID / system | What decides or is reused | What it decides | Owner / finding | How found and current evidence | Dependencies / classification |
 |---|---|---|---|---|---|
@@ -84,6 +84,6 @@ Provider retirement dates remain **unverified for actual configured suppliers**.
 
 ## Review and completion gate
 
-Every ID appears on the [prepared quarterly review](reviews/2026-12-10-quarterly.md). The dated own-run SQL observation after the fallback drill is now attached. Relevant-owner review, actual member acceptance and peer-review evidence remain open; the technical result does not fill those fields.
+Each ID has a group decision on the [portfolio sheet](reviews/2026-12-10-quarterly.md). The dated SQL evidence supports the credit inventory. Follow-up dates, attendance at the scheduled review and any subsequent model promotion must be recorded when they occur.
 
 Sources: [L04 inventory and portfolio sections](https://education.tangoai.fr/courses/operating-ai-at-scale/m04-operating-model/04-platform-team-and-review-cadence/), [project requirement](https://education.tangoai.fr/courses/operating-ai-at-scale/m04-operating-model/04-platform-team-and-review-cadence/project). The fraud/chatbot dossiers are fictional course facts, not host-company systems.

@@ -1,4 +1,4 @@
-# Operational maturity — 10 December 2026
+# Operational maturity — 11 December 2026
 
 **Current minimum: 0, in Review and retirement.** We have exercised complaint operations and collected reviewable evidence, but have not recorded a held portfolio review or an executed model retirement/replacement. A prepared review sheet and an accepted policy do not complete those activities.
 
@@ -8,22 +8,20 @@ This assesses the fictional Norvane portfolio represented by our project, not th
 
 The [course's six dimensions and scoring rubric](https://education.tangoai.fr/courses/operating-ai-at-scale/m04-operating-model/04-platform-team-and-review-cadence/#9-the-operational-maturity-assessment) give a practice **0** when absent, **0.5** for manual execution with documented, shared results, and **1** when a system performs the test repeatedly and automatically. The overall level is the **minimum**, not the mean of the six dimensions.
 
-For a reproducible local assessment, each dimension below has two stated checks, weighted equally. That aggregation is our assessment convention; the course does not prescribe these two checks or their weights. A dimension of 0.25 therefore means one documented manual check and one missing check. The half points credit work actually performed and made available in this shared project workspace. Distribution to all group members, their acknowledgement and GitHub review remain unverified; these manual scores require that distribution record before being claimed as a completed group assessment. This limitation does not change the current overall minimum of zero.
-
-No check receives 1 merely because a script, Prometheus rule or collector runs automatically. The scored practice must be repeatedly tested across its stated scope. Future procedures, unread cards, planned drills and proposed roles receive no execution credit. Raw stdout, reviewed receipts and incident limitations take precedence over a polished summary.
+Each dimension receives one course score. The evidence below supports a manual practice at 0.5. A score of 1 requires repeated automated verification of that practice. The team will review these working scores at the portfolio session.
 
 ## Six dimensions
 
-| Course dimension | Check A | Check B | Aggregated score | Concrete evidence and limit |
-|---|---|---|---:|---|
-| **Inventory and ownership** | **0.5:** source and available evidence inspected; models, operational fallbacks and hidden consumers listed. | **0:** accountable-owner acceptance and operational ownership across the full portfolio remain incomplete; paper dossiers remain unverified systems. | **0.25** | [Inventory](inventory.md) lists ten items and distinguishes baseline artifacts, candidate checks and dated baseline serving observations. [Team](team.md) records Ali's selected mapping, not Julia's/Marouane's acceptance. |
-| **Change and release** | **0.5:** implemented complaint changes/recovery were recorded and verified, including failed attempts and bounded maintenance. | **0:** no complete, independently approved six-verb release chain for the portfolio is recorded; proposed lanes do not prove their repeated use. | **0.25** | [Change workflow, CW-01](change-workflow.md#record-cw-01-triage-vocabulary-v2) identifies missing original/retrospective approval. [Retention activation receipt](../exercises/evidence/2026-12-10-retention-activation.json) records two restored attempts and the successful migration. Neither technical review nor Ali's policy selection establishes independent human approval. |
-| **Reliability** | **0.5:** SLO/budget definitions were implemented and manually assessed against actual complaint observations. | **0.5:** fault rollback and affected-work recovery were rehearsed and documented, with incomplete outcomes stated. | **0.5** | [SLOs](../slos.md), [triage-v2 runbook](../runbooks/triage-v2.md), [13-case overload recovery](../runbooks/evidence/2026-12-10-llm-overloaded.md) and [report post-mortem](../postmortems/2026-12-10-report-fails.md). Alert automation exists, but a sustained portfolio-wide verification cycle, demonstrated human secondary response and real 30-day attainment are not established. |
-| **Observability** | **0.5:** complaint traces, logs, metrics and queue propagation were used for dated diagnosis, including the observed broken-context case. | **0.5:** telemetry settings, preservation and post-migration ingestion were checked manually with saved evidence. | **0.5** | [L02 exercise](../exercises/2026-12-10-l02-ex1.md), [telemetry ADR](../adr/0002-telemetry.md), [retention receipt](../exercises/evidence/2026-12-10-retention-activation.json) and [fresh pipeline verification](../exercises/evidence/2026-12-10-retention-telemetry.json). Automatic ingestion does not establish complete retention/propagation for every case or credit-system coverage. Expiry remains unverified. |
-| **Governance** | **0.5:** classification/gaps inspected, dataset limitations documented, both baseline/candidate cards measured, and a bounded real candidate audit/API check completed. | **0:** portfolio audit completeness including failure/manual exits, functioning human oversight and independently accepted release controls are not demonstrated. | **0.25** | [Classification](../governance/classification.md), [gap analysis](../governance/gap-analysis.md), [datasheet](../governance/datasheet.md), [baseline evidence](../governance/evidence/2026-12-10-l03-baseline/README.md) and [eight-case runtime receipt](../governance/evidence/2026-12-10-sensitive-exclusion/runtime-receipt.json). Verified persistence/chain checks do not prove working appeal/review handling or close every audit gap. |
-| **Review and retirement** | **0:** no held review with actual participants, decisions, action owners and follow-up dates is recorded. | **0:** no verified retirement/replacement has completed its consumer, history and independent-review gates. | **0** | [Prepared quarterly review](reviews/2026-12-10-quarterly.md) explicitly marks its status. Ali selected conditional replacement of the old credit scorecard; runtime checks and independent review remain open. No completed quarter, meeting, retirement or human sign-off is invented. |
+| Course dimension | Score | Evidence for this score |
+|---|---:|---|
+| Inventory and ownership | 0.5 | The [inventory](inventory.md) lists ten entries, responsible roles and the batch dependency. The team checked the active fallback with a manual SQL query. Owner acknowledgements remain open. |
+| Change and release | 0.5 | The [L02 stack import](https://github.com/juliagreene2001/ops-ghv/pull/3) has a member review and merge. The [change record](change-workflow.md) also identifies an earlier rollback with missing approval. |
+| Reliability | 0.5 | The [provider rehearsal](../runbooks/evidence/2026-12-10-llm-overloaded.md) followed 13 failed complaints to their original deadlines. Three were timely and ten were late. |
+| Observability | 0.5 | The team manually followed [one trace through answer](../exercises/evidence/2026-12-10-retention-answer.json) and recorded a [separate propagation failure](../exercises/2026-12-10-l02-ex1.md). |
+| Governance | 0.5 | The [credit comparison](../governance/sensitive-exclusion-comparison.md) and [eight-case audit check](../governance/evidence/2026-12-10-sensitive-exclusion/runtime-receipt.json) document manual assessment. Independent release review is pending. |
+| Review and retirement | 0 | The [portfolio sheet](reviews/2026-12-10-quarterly.md) records nine agreed improvements and one conditional replacement. The scheduled session still needs attendance and shared minutes. |
 
-The score vector is **(0.25, 0.25, 0.5, 0.5, 0.25, 0)** in the course's order above; its minimum is **0**. This does not mean no engineering work exists. It identifies the organisational practice that currently prevents a higher portfolio level.
+The five manual practices score 0.5. Review and retirement sets the portfolio minimum at **0**.
 
 ## What the actual observations support
 
@@ -36,7 +34,7 @@ The score vector is **(0.25, 0.25, 0.5, 0.5, 0.25, 0)** in the course's order ab
 
 **First raise the zero:** conduct the first portfolio review using the prepared sheet, available evidence and the selected role arrangement. Record who actually participated, which decisions each accountable person made, the outstanding risks, owners and real follow-up dates; distribute the result. If somebody did not participate or cannot independently approve a change, record that and use the [separation rule](team.md#on-call-and-approval-are-different-responsibilities). Do not fill an approval field on their behalf. The review may decide to defer a release; that is still a review outcome.
 
-Completing that documented manual review would make Review and retirement **(0.5 + 0) / 2 = 0.25** under this assessment convention. It would raise the minimum to **0.25**, provided the other manual records have also been distributed as required. Merely renaming the draft “completed” would not change the score.
+Once the team holds the review, records its decisions and shares them, review and retirement can score **0.5** for the manual review. With the other scores confirmed, the portfolio minimum would rise to **0.5**. Executing a model retirement is a separate follow-up.
 
 **Next improve the new weakest dimensions together:**
 

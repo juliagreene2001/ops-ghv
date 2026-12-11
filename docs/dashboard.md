@@ -1,6 +1,6 @@
 # Observability dashboard
 
-Open **Complaint platform: observability** in Grafana's **Lab** folder (`/d/platform-observability`; the isolated L02 stack uses port 3300). Grafana provisions [the JSON](../grafana/dashboards/observability.json) from disk. Changes made in the UI must be exported back to this file. The report-freshness panel addresses the observed reporting incident on 10 December 2026.
+Open **Complaint platform: observability** in Grafana's **Lab** folder (`/d/platform-observability`; default `http://127.0.0.1:3000`; override with `GRAFANA_PORT`, for example `127.0.0.1:3300` for the isolated L02 stack). Grafana provisions [the JSON](../grafana/dashboards/observability.json) from disk. Changes made in the UI must be exported back to this file. The report-freshness panel addresses the observed reporting incident on 10 December 2026.
 
 The five rows follow the incident investigation order. Queries below use the existing Prometheus datasource. Short windows describe current behaviour; they do not prove attainment over the SLO's 30-day period. An empty result, undefined ratio or unavailable scrape is not a successful outcome.
 

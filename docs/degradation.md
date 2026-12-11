@@ -218,12 +218,12 @@ independent human approvals and the actual serving switch remain separate
 gates. The baseline runtime is unchanged. See the [runtime receipt](governance/evidence/2026-12-10-sensitive-exclusion/runtime-receipt.json). The baseline image is retained for the L04 inventory
 exercise; a policy choice is not evidence that it has already been replaced.
 
-| Credit level | Selected behavior after the release gates | What it loses or still needs |
-|---|---|---|
-| 1 · Full service | The seventeen-input GBM scores; validated forms still collect twenty fields; every released decision is audited | Group disparities, proxies and historical-data limitations remain; monitor measured quality, not just latency |
-| 2 · No automatic refusal | The same GBM scores, but declines become referrals before the letter and audit/release | Automatic refusal is lost; a referral is not evidence of completed human review |
-| 3 · Reviewed scorecard fallback | The seventeen-input scorecard replaces the GBM; declines still become referrals | Measured pooled OOF AUC is 0.776 versus its old baseline 0.782; group costs remain. Both models share the scorer service and other dependencies, so this is not protection against every platform outage |
-| 4 · Manual review | The decider releases no automated credit decision and marks the application for manual review | No model decision or actual human staffing is supplied by the switch; the latency SLI counts prompt manual referral without proving that a human resolved the application |
+| Credit level | Selected behavior after the release gates | What it loses or still needs | Who decides |
+|---|---|---| --- |
+| 1 · Full service | The seventeen-input GBM scores; validated forms still collect twenty fields; every released decision is audited | Group disparities, proxies and historical-data limitations remain; monitor measured quality, not just latency | Product owner approves the normal release. Platform verifies the restored model. |
+| 2 · No automatic refusal | The same GBM scores, but declines become referrals before the letter and audit/release | Automatic refusal is lost; a referral is not evidence of completed human review | On-call platform engineer invokes the incident fallback and consults risk on customer impact. |
+| 3 · Reviewed scorecard fallback | The seventeen-input scorecard replaces the GBM; declines still become referrals | Measured pooled OOF AUC is 0.776 versus its old baseline 0.782; group costs remain. Both models share the scorer service and other dependencies, so this is not protection against every platform outage | On-call platform engineer invokes the approved fallback. Deploying a new scorecard requires the separate retraining and release approvals. |
+| 4 · Manual review | The decider releases no automated credit decision and marks the application for manual review | No model decision or actual human staffing is supplied by the switch; the latency SLI counts prompt manual referral without proving that a human resolved the application | On-call platform engineer directs the incident. Product owner confirms a staffed manual path with risk and governance. |
 
 Nightly re-scoring consumes the active credit model, so its image and
 seventeen-field book contract must change with the scorer/decider. The

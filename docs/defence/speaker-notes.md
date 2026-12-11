@@ -1,6 +1,6 @@
 # Defence speaking plan and evidence notes
 
-This is a **proposed** allocation for Ali Vakof, Julia Greene and Marouane Housni. It does not record their acceptance, attendance or a completed rehearsal. Confirm the allocation together and time the handovers. Target **9 minutes**, leaving one minute before the course's ten-minute cutoff. Each member revises all four lessons, because the subsequent individual questions are not allocated by presentation role.
+Ali and Julia plan to rehearse on 11 December 2026 at 15:00 CET. Julia presents the SLOs, her review findings and the group’s portfolio decisions. Ali presents the incidents, trace, model comparison and implementation. Record actual speakers, handovers and elapsed time after the run. The two-person rehearsal leaves the registered group’s participation requirement open.
 
 The presentation uses the saved PDF only. The optional [local exploration guide](live-demo.md) is preparation, not a live defence segment. The ten-slide deck is a rehearsal draft until the remaining runtime evidence and human reviews are reconciled.
 
@@ -13,10 +13,10 @@ The presentation uses the saved PDF only. The optional [local exploration guide]
 | 3 — Four SLOs | Julia | 55 | 1:50 |
 | 4 — Burn and recovery | Julia | 55 | 2:45 |
 | 5 — Real trace | Ali | 75 | 4:00 |
-| 6 — Model comparison | Marouane | 55 | 4:55 |
-| 7 — Groups and classification | Marouane | 60 | 5:55 |
-| 8 — Operating model | Marouane | 65 | 7:00 |
-| 9 — Maturity | Ali | 50 | 7:50 |
+| 6 — Model comparison | Ali | 55 | 4:55 |
+| 7 — Groups and classification | Ali | 60 | 5:55 |
+| 8 — Operating model | Ali | 65 | 7:00 |
+| 9 — Maturity | Julia | 50 | 7:50 |
 | 10 — Next action | Julia | 30 | 8:20 |
 
 The planned content totals **8 minutes 20 seconds**, leaving 40 seconds for handovers within a nine-minute rehearsal target and one minute spare. These are planned timings, not measured rehearsal results.
@@ -65,9 +65,7 @@ Handover: “A queue and a deadline tell us the consequence. Ali will now show o
 
 ## 5 — Read the real waterfall
 
-This is a native vector rendering of the actual **11 recorded Tempo spans**, not an architecture illustration. The timestamps, durations, names and parent identifiers come from the [reviewed answer receipt](../exercises/evidence/2026-12-10-retention-answer.json). The builder checks its complete-through-answer flag and all saved consistency checks. [build-manifest.json](build-manifest.json) preserves input hashes and derived chart data.
-
-**Explain the broken scale before reading it:** the three column windows cover 0–0.5 seconds, 35.5–36.1 seconds and 563.85–563.95 seconds relative to the root span start. Blank gaps between columns are omitted time, not missing spans. Short events have visible hairlines; their printed durations preserve their actual magnitude. Blue marks are the two `messages.create` LLM spans; teal marks are the complaint and transport spans.
+Show the Grafana Explore screenshot of the eleven recorded Tempo spans. The horizontal axis runs continuously from receipt to answer. Point to the early triage call, the later drafting call and the far-right answer. The receipt gives exact timings for the short spans. [Trace receipt](../exercises/evidence/2026-12-10-retention-answer.json)
 
 The complaint was received at **20:39:52.627 CET / 19:39:52.627 UTC**. Routing took 0.455 seconds. The agent opened the case around +35.6 seconds and the drafter finished at +36.013 seconds. The answer arrived around +563.892 seconds relative to the root start, at **20:49:16.517 CET / 19:49:16.517 UTC**, and was within the original deadline. The long interval is workflow waiting, not a nine-minute LLM call.
 
@@ -75,13 +73,13 @@ All four stage logs carry the same trace ID, their span IDs exist in Tempo, and 
 
 The light observation window closed at **20:42:49.985 CET**. The answer follow-up continued afterward; background credit work may overlap, so it is not an unloaded latency benchmark. The retention policy was configured and read back; this case does not prove a 24-hour expiry sweep or Docker stdout age deletion. For questions on the collection choice: [ADR 0002](../adr/0002-telemetry.md) keeps all traces and both LLM calls' full inputs/outputs for local diagnosis. The fixed 19:14:52.916–19:29:52.916 CET mystery window measured 20,700,140 incoming Tempo bytes, projecting 1.987 GB/day at that pace; this is intake, not disk size. All 1,020 qualifying slow-routing event traces were present, but every one was split from its receipt context. Keeping fragments did not guarantee a connected path. Full content also increases exposure, and loopback access is not named-user authorization.
 
-Handover: “The evidence can explain a decision without exposing its raw text. Marouane will show how the same discipline changes our credit model decision.”
+Handover: “The evidence can explain a decision without exposing its raw text. I’ll show how we checked the credit model decision.”
 
 ## 6 — Overall credit comparison
 
-Explain AUC as ranking discrimination and OOF as out-of-fold predictions. The chart uses **pooled predictions from five fixed stratified folds over all 1,000 records**. It is not the mean of fold AUCs. The same recipes, data, splits, folds, thresholds and packages were used for baseline and candidate. The selected change removes `age`, `personal_status_sex` and `foreign_worker` together from both models' scoring inputs; it does not isolate each field's causal effect.
+Explain AUC as ranking discrimination and OOF as out-of-fold predictions. The table uses **pooled predictions from five fixed stratified folds over all 1,000 records**. It is not the mean of fold AUCs. The same recipes, data, splits, folds, thresholds and packages were used for baseline and candidate. The selected change removes `age`, `personal_status_sex` and `foreign_worker` together from both models' scoring inputs; it does not isolate each field's causal effect.
 
-The GBM improves from .787 to .796 (+.009), while the scorecard decreases from .782 to .776 (-.006). The separate 200-row holdout decreases for both (.826→.808 and .810→.800). These mixed observations are the cost, not a significance or fairness finding. The plot's axis deliberately zooms to .75–.81; read the printed values, not the physical distance alone.
+The GBM improves from .787 to .796 (+.009), while the scorecard decreases from .782 to .776 (-.006). The separate 200-row holdout decreases for both (.826→.808 and .810→.800). These mixed observations are the cost, not a significance or fairness finding. Point to the two OOF columns for the comparison and to the final column for the separate holdout results.
 
 Both candidates accept 17 model inputs. The full 20-field form remains, and the three removed values live in a separate audit-only JSON group. That is a logical separation, not independent database permissions. All-row decision and reason tables include 800 training rows and must not be described as unseen-data estimates.
 
@@ -99,7 +97,7 @@ Sources: [classification](../governance/classification.md), [measured groups](..
 
 ## 8 — Ownership and replacement
 
-The selected arrangement separates business accountability, technical work and independent challenge. Julia is selected product owner; Ali covers model and platform functions; Marouane is selected governance lead. Their acknowledgements and actual reviews must be recorded. One person covering two functions does not create independent approval. Check actual involvement, including whether the proposed approver requested or implemented the change; appoint an authorized independent substitute or defer a normal release.
+The selected arrangement separates business accountability, technical work and independent challenge. Julia is selected product owner; Ali covers model and platform functions; the risk role was proposed for Marouane. Ali and Julia form the authorised project review committee. Record the actual eligible independent reviewer before release. One person covering two functions does not create independent approval. Check actual involvement, including whether the proposed approver requested or implemented the change; appoint an authorized independent substitute or defer a normal release.
 
 The selected action replaces the old scorecard with `scorecard-2026.11.1-no-sensitive`. Its work remains necessary at credit level 3 and for the loan-book batch consumer. Preserve historical artifact/audit meaning and verify both consumers before considering retirement complete. The policy also selects the corresponding GBM exclusion candidate. The isolated candidate runtime passed **63/63 assertions on eight manual applications** at **20:56:50–20:57:08 CET** on 10 December 2026. It verified strict input examples, actual PostgreSQL append/read/chain checks, both model versions and manual batch re-scoring of the non-empty seventeen-field book. These eight transport/persistence cases are not accuracy or SLO estimates. See the [runtime receipt](../governance/evidence/2026-12-10-sensitive-exclusion/runtime-receipt.json). Baseline promotion and independent human approval remain pending; successful candidate checks are not deployment approval.
 
@@ -107,22 +105,18 @@ A **separate baseline** level-3 drill on 10 December ran for a 60.022-second ack
 
 Sources: [team](../operating-model/team.md), [RACI](../operating-model/raci.md), [inventory](../operating-model/inventory.md), [prepared review](../operating-model/reviews/2026-12-10-quarterly.md), [replacement ADR](../adr/0004-replace-credit-scorecard.md). Do not say the group held the review or completed a retirement before a dated record exists.
 
-Handover: “This makes the remaining approval visible. Ali will show why we still score our weakest operating practice at zero.”
+Handover: “This makes the remaining approval visible. Julia will show how we used the course scale to score our weakest operating practice.”
 
 ## 9 — Maturity
 
-The course uses the minimum across six dimensions, not the average. Our assessment uses two explicit equally weighted checks per dimension. Each documented manual check receives .5; a missing check receives 0. Thus one manual and one absent check gives .25. This two-check aggregation is our convention, not a prescribed course scoring formula.
+Read the six scores from the slide. Five dimensions have documented manual evidence, including Julia’s review of the L02 change in PR #3. Review and retirement scores zero because the team has prepared the sheet and has yet to record a held review. The minimum is zero. Once a manual review is held, documented and shared, confirm the scores and update this slide. A later model release still needs its own independent approval.
 
-The vector is (.25, .25, .5, .5, .25, 0), so the minimum is 0. There is real complaint operation and reviewable measurement evidence. But a prepared review sheet is not a held review, and conditional replacement is not an executed retirement. Distribution and member acknowledgement are needed before describing this as a completed group assessment. Scripts running automatically do not earn score 1 for an organisational practice that has not been repeatedly verified.
-
-Source: [maturity assessment](../operating-model/maturity.md), which preserves evidence and limitations for each check. Candidate runtime results can close technical subchecks when reconciled, but cannot create human participation or approval.
-
-Handover: “The next step should raise that weakest practice. Julia will close with the decision we need to make together.”
+Handover: “The next step should raise that weakest practice. I’ll close with the decision for our review.”
 
 ## 10 — Next action
 
-Hold the prepared portfolio review with actual participants. Compare the incident evidence, subgroup costs and downstream consumers. Record the accountable person's decision, including a legitimate deferral if approval or evidence is missing. Name owners and real follow-up dates, preserve audit history and verify served versions after any authorized release.
+Ali approved nine improvements and the conditional scorecard replacement. Ali and Julia will check follow-up at the 15:00 session on 11 December. Compare the incident evidence, subgroup costs and downstream consumers. Record the accountable person's decision, including a legitimate deferral if approval or evidence is missing. Name owners and real follow-up dates, preserve audit history and verify served versions after any authorized release.
 
-Under our assessment convention, one documented manual review would turn Review/retirement from (0+0)/2 to (.5+0)/2=.25. The minimum would then reach .25 only if the other manual records are distributed as required. The point is to complete the practice, not change its label.
+Once the team has held and documented the review and shared its results, that dimension can reach 0.5. If the other manual scores hold, the minimum becomes 0.5.
 
-Source: [maturity next action](../operating-model/maturity.md), [prepared quarterly review](../operating-model/reviews/2026-12-10-quarterly.md). End here; save technical detail for questions. Do not invent a meeting date, completed handover, human sign-off or runtime outcome.
+Source: [maturity next action](../operating-model/maturity.md), [prepared quarterly review](../operating-model/reviews/2026-12-10-quarterly.md). End here; save technical detail for questions. Enter actual handovers and elapsed time after the rehearsal.

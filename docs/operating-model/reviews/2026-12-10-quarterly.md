@@ -1,8 +1,10 @@
-# Norvane portfolio review — 10 December 2026
+# Norvane quarterly portfolio decisions
 
-Status: **prepared review and recommendations, not a held or approved meeting**. This is the first review sheet for the fictional portfolio, using the evidence available on 10 December; it does not claim that a full quarter elapsed. Every [inventory](../inventory.md) row is covered and retirement is considered for each. Recommended dispositions below require the actual accountable role's decision and independent change approval before implementation.
+**Prepared 10 December 2026. Group decisions recorded 11 December 2026.**
 
-Ali selected the [role arrangement](../team.md): product owner represented by Julia, model owner/platform engineer by Ali, risk/governance lead by Marouane. This is not evidence of Julia's or Marouane's attendance, acceptance, review or approval. No real bank's management-body/internal-audit sign-off is claimed.
+**Author and group decision-maker:** Ali Vakof. **Authorised project review committee:** Ali Vakof and Julia Greene. Julia’s PR review requested a record of the portfolio decisions and raised no objection to any of the nine improvement recommendations. Ali approved all nine for the group and confirmed conditional replacement of the credit scorecard. Each row below names its owner, decision and follow-up. [Julia’s review](https://github.com/juliagreene2001/ops-ghv/pull/4#pullrequestreview-6296652290)
+
+The committee reviews the evidence. A member who requested or implemented a change steps aside from its independent approval. The credit switch still requires an eligible independent reviewer’s recorded decision under the [RACI](../raci.md).
 
 ## Evidence boundary
 
@@ -11,9 +13,13 @@ Ali selected the [role arrangement](../team.md): product owner represented by Ju
 - Fraud, collections and chatbot entries are [paper-only course dossiers](https://education.tangoai.fr/courses/operating-ai-at-scale/m04-operating-model/04-platform-team-and-review-cadence/demo-guide). Their actual cost, use, validation and provider versions are unknown.
 - Ali selected the project policy excluding age, combined status/sex and foreign-worker fields from scoring in both credit models while retaining separate audit fields. Candidate versions are `gbm-2026.11.1-no-sensitive` and `scorecard-2026.11.1-no-sensitive`. He selected replacement of the old scorecard after runtime checks and independent review. Policy selection is distinct from deployment, a held portfolio meeting or independent human approval; the unchanged baseline comparison below does not evaluate those candidates.
 
+## Planned session
+
+Ali and Julia will review this sheet on **11 December 2026 at 15:00 CET (Paris)** and time the defence. Julia brings the L01 measurements and her findings from the PR reviews. Ali brings the incident, model and inventory evidence. At the session, record actual attendees, any changes to the agreed decisions, action owners, next dates and any separate approval. Record the timed run and handovers in the [speaker notes](../../defence/speaker-notes.md).
+
 ## Review sheet
 
-“Decision” means **recommended disposition for this prepared review**, except where Ali's selected project policy or conditional scorecard replacement is explicitly recorded. Those selections do not establish the accountable roles' independent approval. Keep/improve does not authorise real lending or provider deployment. Cost is unmeasured unless explicitly stated; a stub's model-labelled cost metric is not a paid-provider invoice.
+The decision column records the group’s agreed direction for each inventory item. The owner and next step sit on the same row. The three paper dossiers describe scenario work. The group’s improvement decisions do not establish that those systems run in the lab.
 
 | System | Model and version | Owner (role) | Classification | SLOs and budget | Incidents / cost | Last validation | Card | External dates | Decision | Why / next gate |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -58,14 +64,14 @@ Both cards ran from source `400414178990b847684656d30f862d2da3fcb8af`, in the is
 
 The pooled AUC gap is **not** a significance finding. Loaded-model all-row decisions include training rows; reason counts can overlap and are not counts of distinct people refused because of a legally established cause. The fallback's displayed raw decline percentage is not its live level-3 decline share: the decider converts declines to referrals. Historical sampling, ambiguous combined labels and small groups limit conclusions; read the [model card](../../governance/model-card.md) and [datasheet](../../governance/datasheet.md).
 
-## Decisions and evidence needed to close this review
+## Follow-up and implementation evidence
 
 1. **Runtime evidence recorded:** candidate API/audit/batch checks and the longer baseline drill/SQL are attached. Review them with their population limits: the baseline had 113 scorecard audit rows, the deliberately selected candidate set had eight applications, and neither is a general quality or SLO estimate. Preserve the baseline/candidate distinction before release review.
-2. **Selected policy, pending release checks:** verify the chosen exclusion candidates for both models, including groups, explanations, proxies and retained audit-field handling. Record the policy in ADR 0003 and obtain the appropriate independent approvals under the RACI. Selection by Ali does not replace those approvals.
+2. **Selected policy, pending release checks:** verify the chosen exclusion candidates for both models, including groups, explanations, proxies and retained audit-field handling. [ADR 0003](../../adr/0003-sensitive-attributes.md) records the policy. Obtain independent approval for the serving change under the RACI. Authorisation of the project policy is recorded above.
 3. **Conditional scorecard replacement:** ADR 0004 records the selected replacement of the old credit fallback, the new version, downstream batch dependency, rollback/record preservation and credit level-3 behaviour. Carry forward the passed isolated checks, complete the remaining release gates and independent review before claiming replacement. Fraud/collections remain ownership and dependency findings, not the chosen retirement action.
 4. **Human review:** record actual attendance, decisions, consulted findings, independent approvals and next review dates. The course also requires review by another group member and each member's own contribution; prepared text does not fulfil those participation requirements.
 
-Until these gates close, this is a substantive **prepared review**, not completion evidence for the L04 quarterly review or retirement deliverables. The [change workflow](../change-workflow.md) defines the 24-hour, 7-day, 30-day and quarterly follow-up; those events are not claimed as performed or scheduled.
+Group dispositions are recorded. The scheduled session still needs its attendance, timing and follow-up dates recorded. Model promotion and independent sign-off stay open in the [change workflow](../change-workflow.md).
 
 Source: [L04 review sheet and retirement discussion](https://education.tangoai.fr/courses/operating-ai-at-scale/m04-operating-model/04-platform-team-and-review-cadence/), [project requirements](https://education.tangoai.fr/courses/operating-ai-at-scale/m04-operating-model/04-platform-team-and-review-cadence/project).
 

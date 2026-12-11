@@ -1,6 +1,6 @@
 # 0003: Exclude age, status/sex and foreign-worker fields from scoring, retain them for audit and measurement
 
-- **Status:** accepted project policy; activation and independent human approvals pending
+- **Status:** accepted
 - **Date:** 2026-12-10
 - **Author:** Ali Vakof, Model Owner
 - **Lesson:** L03
@@ -31,6 +31,12 @@ changes:
 | Declines/referrals citing excluded fields | 129/363 → 0/352 | 131/364 → 0/358 |
 | Ages 18–24: OOF approval | 47.3% → 52.0% | 50.0% → 49.3% |
 | Ages 18–24: bad among OOF approved | 22.5% → 24.4% | 25.3% → 28.4% |
+| Ages 25–34: OOF approval | 62.2% → 61.5% | 60.2% → 60.7% |
+| Ages 25–34: bad among OOF approved | 18.2% → 16.0% | 17.6% → 17.4% |
+| Ages 35–49: OOF approval | 75.2% → 74.8% | 71.8% → 70.0% |
+| Ages 35–49: bad among OOF approved | 12.9% → 12.6% | 11.8% → 11.7% |
+| Ages 50+: OOF approval | 71.5% → 69.9% | 74.0% → 71.5% |
+| Ages 50+: bad among OOF approved | 14.8% → 15.1% | 14.3% → 14.8% |
 | Foreign-worker group: OOF approval (n=37) | 86.5% → 78.4% | 97.3% → 67.6% |
 
 No confidence interval or significance test was computed. The all-row
@@ -73,9 +79,8 @@ The Model Owner implements and maintains this policy. The **AI risk and
 governance lead** signs retraining approval; the **AI product owner** signs
 normal release approval, under the separate RACI rows. Each must be
 independent of the relevant request/implementation, or an authorized
-independent substitute must be recorded. Ali's project-policy choice is
-recorded; Julia's/Marouane's actual approvals and the required member PR review
-are not inferred from their assigned roles.
+independent substitute must be recorded. Independent retraining approval,
+release approval and the member PR review are still pending.
 
 ## Consequences
 

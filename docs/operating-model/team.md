@@ -1,10 +1,14 @@
 # Norvane's AI team
 
-Status: Ali selected this arrangement on 10 December 2026. Julia's and
-Marouane's acceptance and their actual reviews remain to be recorded.
-This document describes our proposed operating model for the fictional
-Norvane Finance. It does not claim that these functions already operate
-in a real bank.
+Ali Vakof is the author of the project’s portfolio decisions. Ali Vakof and Julia Greene are the authorised project review committee as of 11 December 2026. Julia owns product review and Ali owns implementation and evidence. A committee member steps aside from independent approval of a change they requested or implemented. The change record names the eligible reviewer and records their actual decision. The risk/governance function remains necessary for credit retraining.
+
+## Contributions and the 11 December rehearsal
+
+Julia authored [PR #1](https://github.com/juliagreene2001/ops-ghv/pull/1), including the first baseline, degradation measurements, incident runbooks, on-call charter and SLO decision. She reviewed the recovery changes in [PR #2](https://github.com/juliagreene2001/ops-ghv/pull/2), approved the separate [L02 import](https://github.com/juliagreene2001/ops-ghv/pull/3), and reviewed the evidence in [PR #4](https://github.com/juliagreene2001/ops-ghv/pull/4).
+
+Ali measured the second baseline, followed failed complaints through recovery, and integrated the L01 changes. His later work covers the tracing stack, dashboard, experiments, report post-mortem, credit comparisons and audit checks, operating model and defence build. Marouane has no recorded project commit or ADR in these PRs. The risk role below was proposed, and independent retraining approval is still open.
+
+Ali and Julia plan to hold the portfolio review and time the defence on **11 December 2026 at 15:00 CET**. Julia will cover the reliability work and review questions. Ali will cover the measured incidents, tracing, credit comparisons and implementation. They will record attendance, follow-up actions and elapsed rehearsal time. The ten portfolio decisions are already recorded.
 
 ## The four roles
 
@@ -13,7 +17,7 @@ in a real bank.
 | AI product owner | The system's purpose, what it may decide, customer outcomes, and the business decision to release or retire it | First | Julia Greene |
 | Model owner | Quality throughout the model's life: cards, evaluations, prompts, features, rules, templates, retraining and fallback quality | First | Ali Vakof |
 | AI platform and reliability engineer | The shared platform, SLOs, on-call, dashboards, traces, deployment and recovery | First-line support | Ali Vakof |
-| AI risk and governance lead | Classification, independent governance challenge, oversight requirements and retraining approval | Second | Marouane Housni |
+| AI risk and governance lead | Classification, independent governance challenge, oversight requirements and retraining approval | Second | Marouane Housni (proposed, participation unconfirmed) |
 
 Our real group members are listed in the [README](../../README.md).
 One student covers two first-line technical roles because we are three
@@ -52,8 +56,9 @@ We still need the secondary's actual acknowledgement and availability
 for each attended exercise. Naming a secondary does not prove that the
 secondary attended, answered a page or reviewed a change.
 
-The [RACI](raci.md) gives Julia normal release accountability and Marouane
-retraining accountability, while Ali performs the technical work. For
+The [RACI](raci.md) assigns normal release accountability to Julia and
+retraining accountability to the independent risk role. Ali performs the
+technical work. Marouane was proposed for the risk role. For
 each change, check the people who requested, authored and implemented it.
 Julia cannot independently approve a change she implemented as secondary;
 Marouane cannot approve his own requested or implemented retraining. A

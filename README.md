@@ -20,13 +20,10 @@ the morning.
 | Name | GitHub | Role |
 |---|---|---|
 | Julia Greene | [juliagreene2001](https://github.com/juliagreene2001) | Product owner; normal-release approval |
-| Marouane Housni | [Marone1hooss](https://github.com/Marone1hooss) | Risk and governance; retraining approval |
+| Marouane Housni | [Marone1hooss](https://github.com/Marone1hooss) | Proposed risk and governance role. Participation and retraining approval remain open. |
 | Ali Vakof | [avakof](https://github.com/avakof) | Model owner; platform and reliability |
 
-Ali selected this proposed arrangement on 10 December 2026. Member
-acceptance and actual reviews are recorded separately. See the
-[team proposal](docs/operating-model/team.md) and
-[RACI](docs/operating-model/raci.md).
+Ali Vakof authors the portfolio decisions. The authorised project review committee is Ali Vakof and Julia Greene. See the [contributions and role assignments](docs/operating-model/team.md) and [approval responsibilities](docs/operating-model/raci.md).
 
 ## How this repo grows
 
@@ -107,7 +104,14 @@ docs/
   runbooks/                one runbook per failure, and why these three
   degradation.md           the four levels, and what each loses
   on-call-charter.md       who is woken, for what, and what happens after
-  adr/                     one decision record per decision
+  adr/                     decisions about objectives, telemetry, scoring and retirement
+  dashboard.md, retention.md  L02 dashboard queries and trace/log retention checks
+  exercises/, chaos/       L02 mystery diagnosis, experiment plans and measured outcomes
+  postmortems/             L02 report failure, recovery timeline and follow-up
+  governance/              L03 classification, gap analysis, model cards and credit evidence
+  operating-model/         L04 inventory, responsibilities, change records and portfolio review
+  defence/                 L05 slides, speaker notes and reproducible PDF build
+  project-completion.md    hand-in checklist and items still awaiting the group
 LAB.md                     how to run, break and degrade the lab
 ```
 
