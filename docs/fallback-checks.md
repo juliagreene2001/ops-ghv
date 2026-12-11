@@ -23,11 +23,11 @@ growth leaves less time than that plus the time needed to intervene.
 Neither the scrape cadence nor manual checks guarantee catching every
 brief excursion. Do not start a planned drill without enough headroom.
 
-In Prometheus, run the following separately. Confirm all four expected
+In Prometheus, run the following separately. Confirm all five expected
 targets are present with `up=1`, and that traffic is actually arriving:
 
 ```promql
-up{instance=~"world:9100|triage:9100|gateway:8000|drafter:8000"}
+up{instance=~"world:9100|triage:9100|gateway:8000|drafter:8000|report:9100"}
 ```
 
 ```promql

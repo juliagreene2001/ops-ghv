@@ -72,9 +72,7 @@ Manifest payload SHA-256:
 
 ## Saved recovery evidence and limits
 
-The saved snapshot directory is snapshot-20261210T162407Z.LBJHrA, under
-rehearsal-evidence/llm-overload-20261210-164636 alongside the group repository.
-It includes baseline.json, manifest.json, llm_recovery.py, replay.json,
+The saved snapshot includes baseline.json, manifest.json, llm_recovery.py, replay.json,
 status.json and observation timestamps. The final observation timestamp is
 2026-12-10T16:24:12Z, equivalent to 17:24:12 CET.
 
