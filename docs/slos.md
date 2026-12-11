@@ -151,16 +151,16 @@ The validator accepted the new category names, but the routing table still used 
   on time. Fast processing, valid model responses and successful
   routing do not guarantee that this outcome is achieved.
 
-  We initially retain the 96% target while gathering evidence about
-  fault impact and recovery. On 10 December 2026, Ali observed a five-minute
+  On 10 December 2026, Ali observed a five-minute
   result of approximately 99.01%, which exceeded this target, but a short baseline
   does not establish sustained performance.
 
   This target provides a 4% operational error budget. It is more
   tolerant than a 98% target, which would halve that budget.
-  We will review whether this tolerance remains justified after
-  the fault experiments, considering missed deadlines and the
-  effort required to recover affected complaints.
+
+  We ran the test. Of the 13 complaints we followed, 3 were answered on time
+  and 10 were late. We’re keeping our 96% target for now.
+  [Provider-overload rehearsal results](runbooks/evidence/2026-12-10-llm-overloaded.md)
 
   This SLO is delayed: results appear when deadlines are reached.
   Earlier infrastructure and quality indicators are therefore
