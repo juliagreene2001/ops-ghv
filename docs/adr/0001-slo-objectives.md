@@ -1,6 +1,6 @@
 # 0001: Keep the lecture's four headline SLIs, one per family
 
-- **Status:** proposed
+- **Status:** accepted
 - **Date:** 2026-12-09
 - **Author:** Julia Greene
 - **Lesson:** L01
@@ -37,11 +37,10 @@ These were the options and evidence available at the first draft.
 
 ## Decision
 
-Our initial proposal was to keep all four headline SLIs and objectives as
-shipped, pending a first measured traffic run. For output quality, keep
-`reached-a-team` (known at once) as headline and `routed-right` (known later, when a team sends a
-complaint back) as the secondary that catches what it misses — state this
-pairing explicitly in `docs/slos.md`.
+We agreed to keep all four headline SLIs and their existing objectives.
+For output quality, `reached-a-team` tells us immediately whether a complaint
+reached a recognized team. We also track `routed-right` because a team can
+later send back a complaint that was routed to it by mistake. [SLO definitions](../slos.md)
 
 ## Consequences
 
@@ -52,7 +51,7 @@ pairing explicitly in `docs/slos.md`.
   sustained performance against these objectives. If a longer normal run
   shows one already missed, this needs a follow-up ADR.
 - **To watch:** the dated traffic measurements (`docs/slos.md`) and fault
-  rehearsals test this proposal. Rehearsing `llm-overloaded` (2026-12-09,
+  rehearsals test how well these indicators detect failures. Rehearsing `llm-overloaded` (2026-12-09,
   `docs/runbooks/llm-overloaded.md`) found a real gap: neither
   `valid-triage` nor `reached-a-team` moves when the LLM is unreachable —
   `reached-a-team`'s denominator excludes the `failed` outcomes
@@ -82,7 +81,5 @@ their original deadlines and ten late, with receipt and deadline timestamps
 preserved. Recovery completes that captured work; it does not undo missed
 deadlines or establish the platform-wide SLI from this selected cohort.
 
-This update removes the lack of a first measurement as an open item. It
-does not accept or change the objectives: the record remains **proposed**
-for group review, with longer-term performance and the provider-failure
-monitoring gap still to consider.
+Longer-term performance and the gap in how we detect provider failures
+remain open for follow-up.
