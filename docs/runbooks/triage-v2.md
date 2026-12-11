@@ -131,17 +131,18 @@ mismatch.
 
 ## Degradation
 
-For this vocabulary mismatch, stay at level 1 and roll back
-the incompatible prompt:
+During the incident, the model called a complaint **“Credit card,”** while the router expected **“Credit card or prepaid card.”** Because the names didn’t match, the complaint went to dispatch. Rolling back restores the category name the router recognizes, so new complaints can reach the cards team again.
+
+Level 3 would switch routing to keyword rules. That would leave the naming mismatch in place for when level 1 returns, and those rules chose the right team only **62.7% of the time on the dataset**. That’s why we suggest explaining the rollback in those practical terms.
+
+Stay at level 1 and roll back the prompt so its category names match the routing table again. Level 3 bypasses the mismatch and leaves it in place. Its keyword rules chose the correct team for only 62.7% of complaints in the lab dataset.
 
 ```bash
 docker compose exec gateway python -m lab.faults off triage-v2
 ```
 
 Level 2 changes drafts only, so it does not fix this routing
-problem. Do not use level 3 for this fault. The course reserves
-keyword triage for provider outages; its routing quality can
-be worse than the vocabulary incident.
+problem.
 
 The primary on-call performs the rollback and checks recovery.
 If rollback is unavailable or
