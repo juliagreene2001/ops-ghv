@@ -189,23 +189,23 @@ still needs to be tested. We keep the 15-minute deadline and its existing
 
 ## One error budget, in events per 30 days
 
-We selected `answered-in-time` and used Ali's baseline measurement.
-Objective: 96% over 30 days
-Measured eligible-event rate: 1.0338877909716173 deadlines/second
+Our main estimate for the 30-day `answered-in-time` error budget is
+**107,193 missed deadlines**. We use Ali’s 10 December sample because the
+lab had run continuously for about 25 minutes and we know the five-minute
+measurement window. At the observed rate, 1.0338877909716173 eligible
+deadlines per second × 86,400 seconds × 30 days gives about 2,679,837
+eligible deadlines. Our 96% target leaves a 4% budget, or about 107,193.
 
-Projected events in 30 days:
-1.0338877909716173 × 86,400 × 30 ≈ 2,679,837.15 events
+For comparison, Julia observed 0.361 eligible deadlines per second. At
+that rate, the same 4% gives **37,428**. Incoming traffic was similar in
+both samples, but fewer payment complaints reached their deadlines each
+second in Julia’s sample. Deadlines are counted 15 lab minutes after
+receipt, so the shorter warm-up may have contributed. [Julia’s baseline](#julias-separate-baseline-and-budget-observation)
 
-Error-budget fraction:
-1 − 0.96 = 0.04 = 4%
-
-Projected error budget:
-2,679,837.15 × 0.04 ≈ 107,193 missed deadlines
-
-This projection assumes the sampled rate of 1.0338877909716173 eligible
-deadlines per second remains constant for 30 real days. It is an estimate
-from a five-minute rate, not a measured 30-day event count or permission
-to miss individual deadlines.
+Each estimate assumes its sampled rate continues for 30 days. To find
+how many deadlines were actually missed, count the `complaint_deadlines_total`
+events labelled `psd2="yes"` and `result="breached"` over that period.
+Each complaint still has its own deadline.
 
 ## What pages, and what opens a ticket
 
@@ -270,8 +270,5 @@ Projected events = 0.361 × 86,400 × 30 = 935,712
 Projected 4% budget = 935,712 × 0.04 = 37,428.48 events
 ```
 
-This projection assumes her sampled rate remains constant for 30 real
-days. The two samples produce different projected event counts; neither
-is a full 30-day observation, and their rates must not be mixed into one
-calculation. The 96% objective is an internal operational target, not a
-legal allowance to miss 4% of deadlines.
+We keep this calculation for comparison. We use [Ali’s projection](#one-error-budget-in-events-per-30-days)
+for the group’s 30-day error budget.
