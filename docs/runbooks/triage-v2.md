@@ -2,17 +2,17 @@
 
 ## Detection
 
-Watch out the output-quality SLO `reached-a-team`. Its fast-page alert is:
+Watch the output-quality SLO `reached-a-team`. Use this query to check its fast-page alert.
 
 ```promql
 ALERTS{alertname="SLOBurn14_4x",slo="reached-a-team",alertstate="firing"}
 ```
 
-It fires BANG BANG when the burn rate exceeds 14.4 in both the one-hour
+It fires when the burn rate exceeds 14.4 in both the one-hour
 and five-minute windows.
 
-In my 2026-12-10 rehearsal, the fault started at 13:07:47 CET. and i was eating lunch . The alert was observed firing around 13:15 BOOOOM! The exact first firing
-time was not recorded, so precise detection latency is unknown. becasue it sounds wierd if for exact time i refresh and aexecute query each second! 
+In my 2026-12-10 rehearsal, the fault started at 13:07:47 CET.
+I saw the alert firing around 13:15. I didn't record exactly when it first fired.
 
 Supporting symptoms:
 - `reached-a-team` falls and unassigned outcomes increase.
@@ -85,15 +85,16 @@ The queue was first observed empty around 13:44.
 
 Turning the fault OFF restores normal routing for new complaints.
 Complaints already waiting at dispatch still need to be handled.
-The simulated dispatch worker automatically assigns them to the appropriate team and it's better than being unappropriate , which then handles the answer.
+The simulated dispatch worker automatically assigns them to the appropriate team,
+which then handles the answer.
 They do not all go to the cards team, and we should not submit
 duplicate complaints to restart the process.
 
-Haj Ali is responsible for checking recovery through to completion. Becasue he's our hero whay better than Batman!
+Haj Ali is responsible for checking recovery through to completion.
 This includes watching the dispatch backlog, following affected
 complaint IDs, and checking `status`, `answered_at` and
 `within_deadline`. Complaints that remain unfinished need
-investigation and escalation to the secondary on-call. if you pay enough he will cook for you too.
+investigation and escalation to the secondary on-call.
 
 An empty dispatch queue only means nobody is waiting at dispatch.
 Some complaints may still be with a team. An answer received late
