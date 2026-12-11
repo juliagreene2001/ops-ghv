@@ -134,8 +134,15 @@ Provider connection failures are not counted as invalid responses by this counte
 
 - **Objective and window:** At least 96% of eligible complaints
   answered by their deadline, evaluated over a rolling 30-day window.
-  The lab's deadline is 15 simulated business days, equivalent to
-  15 real minutes under the default configuration.
+  The lab models 15 business days as 15 real minutes. The 96% is our
+  internal service target. Each eligible complaint still has its own deadline.
+
+  For payment-service complaints covered by PSD2, the usual reply deadline
+  is 15 business days from receipt. If exceptional circumstances beyond the
+  provider's control prevent a final answer by then, the provider must send
+  an interim reply explaining the delay and giving the final deadline.
+  The customer must receive the final reply within 35 business days of the
+  original receipt. [PSD2 Article 101(2)](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32015L2366#page=74)
 
 - **Kept or changed, and why:** We propose keeping this indicator
   because it measures the customer outcome: receiving an answer
@@ -156,6 +163,27 @@ Provider connection failures are not counted as invalid responses by this counte
   This SLO is delayed: results appear when deadlines are reached.
   Earlier infrastructure and quality indicators are therefore
   needed to detect problems before customer deadlines are missed.
+
+### Would a 12-minute checkpoint give us time to intervene?
+
+We checked all L01 complaints received from 11:00 up to 12:00 CET on
+11 December 2026. Of 7,071 receipts, 3,758 had a payment product in the
+simulator's ground truth (cards, accounts or payments). At 12:25 CET every
+case had passed both checkpoints. For each eligible receipt we compared
+`answered_at - received_at` with 720 and 900 seconds, keeping every eligible
+receipt in the denominator, including cases still open at each checkpoint.
+
+| Time since receipt | Answered by then | Still open then |
+| --- | ---: | ---: |
+| 12 minutes | 3,697 / 3,758 (98.38%) | 61 |
+| 15 minutes | 3,702 / 3,758 (98.51%) | 56 |
+
+Five of the 61 still open at minute 12 received an answer within the next
+three minutes. The other 56 were answered after minute 15. This makes minute
+12 worth testing as an internal follow-up point. This one-hour sample
+measures existing performance. The effect of intervening at minute 12
+still needs to be tested. We keep the 15-minute deadline and its existing
+30-day SLO.
 
 ## One error budget, in events per 30 days
 
