@@ -1,6 +1,6 @@
 # Who does the work and who approves it
 
-The group uses the role mapping below for the fictional company. For the project, Ali Vakof authors the portfolio decisions and Ali Vakof and Julia Greene form the authorised review committee. The committee records one eligible approver for each change. An author or implementer can present evidence and must recuse from independent approval of that work. Julia can independently review Ali’s work for the committee when she has the authority for that decision and took no part in requesting or implementing the change. Retraining needs a qualified risk reviewer, and release needs the product owner or an authorised substitute. [Team and contribution record](team.md)
+The group uses the role mapping below for the fictional company. Ali Vakof and Julia Greene are the two active group members (the professor was notified on 11 December 2026 that the third registered member is not participating) and form the authorised review committee. The committee records one eligible approver for each change. An author or implementer can present evidence and must recuse from independent approval of that work. Julia accepts the AI product owner role and can independently review and approve Ali's work for the committee when she has the authority for that decision and took no part in requesting or implementing the change. Retraining remains gated on an independent second-line risk reviewer, and release needs the product owner or an authorised substitute. [Team and contribution record](team.md)
 
 R means responsible for doing the work. A means accountable for the
 outcome and sign-off. C means consulted before the relevant decision.
@@ -9,7 +9,7 @@ than one R when the work has distinct parts.
 
 ## The five processes
 
-| Process | Product owner — Julia | Model owner — Ali | Platform engineer — Ali | Risk/governance — proposed role | Norvane management body | Norvane internal audit |
+| Process | Product owner — Julia | Model owner — Ali | Platform engineer — Ali | Risk/governance — second-line role (unfilled dedicated seat) | Norvane management body | Norvane internal audit |
 |---|---|---|---|---|---|---|
 | Release | A | R: model, prompt or configuration change | C: SLO and rollback impact; R when deploying | C: effects on people, deadlines and controls | — | — |
 | Incident | I | C: model diagnosis | A/R: on-call response | I; C when a person or deadline is affected | I if major | — |
@@ -80,9 +80,10 @@ with risk/governance C; that keeps a simpler product chain but provides
 less direct control over that tradeoff. We chose the course's stronger
 independent sign-off structure; the exclusion policy and measured model results are recorded in [ADR 0003](../adr/0003-sensitive-attributes.md).
 
-These are design choices, not a claim that the three students have
-already debated or approved a specific retraining. Member acceptance
-and actual reviews remain separately evidenced.
+These are the two active members' confirmed governance design choices as of
+11 December 2026, not a claim that a specific credit retraining has already
+received independent second-line approval. Actual release and retraining
+approvals remain separately evidenced in the [change workflow](change-workflow.md).
 
 ## Source
 

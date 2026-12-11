@@ -1,6 +1,6 @@
 # Project defence
 
-The [ten-slide PDF](defence.pdf) is ready for Ali and Julia’s timed rehearsal on 11 December 2026 at 15:00 CET. Ali has recorded the group’s nine improvement decisions and conditional scorecard replacement. The [speaker notes](speaker-notes.md) allocate 8 minutes 20 seconds to content and 40 seconds to handovers, leaving one minute in the 10-minute presentation slot. Questions have a further 5 minutes, for a 15-minute defence maximum.
+The [ten-slide PDF](defence.pdf) is the final submission deck presented by Ali Vakof and Julia Greene, the repository's two active group members. Both completed and shared the first quarterly portfolio review on 11 December 2026: nine improvement decisions and one conditional scorecard replacement, recorded in [the review](../operating-model/reviews/2026-12-10-quarterly.md) and [ADR 0004](../adr/0004-replace-credit-scorecard.md). The [speaker notes](speaker-notes.md) allocate 8 minutes 20 seconds to content and 40 seconds to handovers, leaving one minute in the 10-minute presentation slot. Questions have a further 5 minutes, for a 15-minute defence maximum.
 
 ## Dated screenshots
 

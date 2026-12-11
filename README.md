@@ -19,11 +19,11 @@ the morning.
 
 | Name | GitHub | Role |
 |---|---|---|
-| Julia Greene | [juliagreene2001](https://github.com/juliagreene2001) | Product owner; normal-release approval |
-| Marouane Housni | [Marone1hooss](https://github.com/Marone1hooss) | Proposed risk and governance role. Participation and retraining approval remain open. |
-| Ali Vakof | [avakof](https://github.com/avakof) | Model owner; platform and reliability |
+| Julia Greene | [juliagreene2001](https://github.com/juliagreene2001) | AI product owner; normal-release, data-change and retirement approval; secondary on-call; independent review on Ali-authored changes |
+| Ali Vakof | [avakof](https://github.com/avakof) | Model owner; AI platform and reliability engineer; primary on-call |
+| Marouane Housni | [Marone1hooss](https://github.com/Marone1hooss) | Not participating (professor notified 11 December 2026); originally proposed for risk and governance |
 
-Ali Vakof authors the portfolio decisions. The authorised project review committee is Ali Vakof and Julia Greene. See the [contributions and role assignments](docs/operating-model/team.md) and [approval responsibilities](docs/operating-model/raci.md).
+Ali Vakof and Julia Greene are the two active members delivering this repository and slide deck, and form the authorised project review committee. See the [contributions and role assignments](docs/operating-model/team.md) and [approval responsibilities](docs/operating-model/raci.md).
 
 ## How this repo grows
 

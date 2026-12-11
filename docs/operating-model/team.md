@@ -1,32 +1,30 @@
 # Norvane's AI team
 
-Ali Vakof is the author of the project’s portfolio decisions. Ali Vakof and Julia Greene are the authorised project review committee as of 11 December 2026. Julia owns product review and Ali owns implementation and evidence. A committee member steps aside from independent approval of a change they requested or implemented. The change record names the eligible reviewer and records their actual decision. The risk/governance function remains necessary for credit retraining.
+Ali Vakof and Julia Greene are the two active group members delivering this repository and slide deck, and form the authorised project review committee as of 11 December 2026. On **11 December 2026**, the group notified the professor that the third registered member, Marouane Housni, is not participating. Julia Greene confirms and accepts her assigned roles as **AI product owner** and **secondary on-call**, and acts as independent reviewer for work Ali authored or implemented when she took no part in requesting or implementing it. Ali Vakof accepts and holds the **model owner**, **AI platform and reliability engineer**, and **primary on-call** roles. A committee member steps aside from independent approval of any change they requested or implemented; formal credit retraining sign-off remains gated on an independent second-line risk reviewer.
 
-## Contributions and the 11 December rehearsal
+## Contributions and two-person team arrangement
 
-Julia authored [PR #1](https://github.com/juliagreene2001/ops-ghv/pull/1), including the first baseline, degradation measurements, incident runbooks, on-call charter and SLO decision. She reviewed the recovery changes in [PR #2](https://github.com/juliagreene2001/ops-ghv/pull/2), approved the separate [L02 import](https://github.com/juliagreene2001/ops-ghv/pull/3), and reviewed the evidence in [PR #4](https://github.com/juliagreene2001/ops-ghv/pull/4).
+Julia authored [PR #1](https://github.com/juliagreene2001/ops-ghv/pull/1), including the first baseline, degradation measurements, incident runbooks, on-call charter and SLO decision (`ADR 0001`). She reviewed the recovery changes in [PR #2](https://github.com/juliagreene2001/ops-ghv/pull/2), approved the separate [L02 import](https://github.com/juliagreene2001/ops-ghv/pull/3), reviewed the Step 2–4 evidence in [PR #4](https://github.com/juliagreene2001/ops-ghv/pull/4), and completed the 11 December portfolio review sign-off, maturity assessment finalisation and Step 5 submission checks.
 
-Ali measured the second baseline, followed failed complaints through recovery, and integrated the L01 changes. His later work covers the tracing stack, dashboard, experiments, report post-mortem, credit comparisons and audit checks, operating model and defence build. Marouane has no recorded project commit or ADR in these PRs. The risk role below was proposed, and independent retraining approval is still open.
+Ali measured the second baseline, followed failed complaints through recovery, and integrated the L01 changes. His later work covers the tracing stack, dashboard, experiments, report post-mortem, credit comparisons and audit checks, operating model drafts (`ADRs 0002–0004`) and defence build infrastructure.
 
-Julia requested commits from each member across Steps 1–5 through reviewed PRs and at least one decision record (ADR) authored by each member. For the later steps she suggested that she contribute to observability, the operating model and defence preparation, and that Marouane contribute to credit governance and the defence slides. These suggestions remain open for the members to take up. [Julia’s PR review](https://github.com/juliagreene2001/ops-ghv/pull/4#pullrequestreview-6296652290)
-
-Ali and Julia will present the defence. They plan to hold the portfolio review and timed rehearsal on **11 December 2026 at 15:00 CET**, with a maximum of **15 minutes for the defence including questions**. Julia will cover the reliability work and review questions. Ali will cover the measured incidents, tracing, credit comparisons and implementation. They will record attendance, follow-up actions and elapsed rehearsal time. The ten portfolio decisions are already recorded.
+Marouane Housni has no commits or ADRs in this repository; the professor was notified on **11 December 2026** that he is not participating. The group is submitting the repository and final slide deck as a two-person team (Ali Vakof and Julia Greene), with no live rehearsal required for this submission.
 
 ## The four roles
 
 | Norvane role | What this role owns | Line of defence | Student playing the role |
 |---|---|---|---|
-| AI product owner | The system's purpose, what it may decide, customer outcomes, and the business decision to release or retire it | First | Julia Greene |
-| Model owner | Quality throughout the model's life: cards, evaluations, prompts, features, rules, templates, retraining and fallback quality | First | Ali Vakof |
-| AI platform and reliability engineer | The shared platform, SLOs, on-call, dashboards, traces, deployment and recovery | First-line support | Ali Vakof |
-| AI risk and governance lead | Classification, independent governance challenge, oversight requirements and retraining approval | Second | Marouane Housni (proposed, participation unconfirmed) |
+| AI product owner | The system's purpose, what it may decide, customer outcomes, and the business decision to release or retire it | First | Julia Greene (accepted 11 December 2026) |
+| Model owner | Quality throughout the model's life: cards, evaluations, prompts, features, rules, templates, retraining and fallback quality | First | Ali Vakof (accepted) |
+| AI platform and reliability engineer | The shared platform, SLOs, on-call, dashboards, traces, deployment and recovery | First-line support | Ali Vakof (accepted) |
+| AI risk and governance lead | Classification, independent governance challenge, oversight requirements and retraining approval | Second | Dedicated seat unfilled (Marouane Housni not participating; professor notified 11 December 2026). Julia Greene provides independent review/challenge on Ali-authored changes where she did not request or implement; formal second-line retraining approval remains gated. |
 
 Our real group members are listed in the [README](../../README.md).
-One student covers two first-line technical roles because we are three
-people representing four functions. That does not make those functions
+Two active students map onto four Norvane functions because our active
+group has two members. That does not make shared functions
 independent. Norvane's management body remains responsible for the firm's
 direction and ICT risk; internal audit is a separate third-line function.
-We do not claim that our three-person exercise provides a real bank's
+We do not claim that our two-person exercise provides a real bank's
 complete governance or internal-audit organisation.
 
 The product-owner role represents the complaints, credit and digital
@@ -53,18 +51,22 @@ every product change.
 
 ## On-call and approval are different responsibilities
 
-Ali is the primary on-call and Julia is the secondary selected by Ali.
-We still need the secondary's actual acknowledgement and availability
-for each attended exercise. Naming a secondary does not prove that the
-secondary attended, answered a page or reviewed a change.
+Ali Vakof is the primary on-call and Julia Greene is the accepted secondary
+on-call (confirmed 11 December 2026). Naming a secondary still does not
+retroactively prove that the secondary attended earlier single-operator
+drills; each attended exercise records who actually watched the lab.
 
-The [RACI](raci.md) assigns normal release accountability to Julia and
-retraining accountability to the independent risk role. Ali performs the
-technical work. Marouane was proposed for the risk role. For
-each change, check the people who requested, authored and implemented it.
-Julia cannot independently approve a change she implemented as secondary;
-Marouane cannot approve his own requested or implemented retraining. A
-different title does not remove that conflict.
+The [RACI](raci.md) assigns normal release, data-source-change and
+retirement accountability to Julia (AI product owner) and retraining
+accountability to the second-line AI risk and governance lead. Ali performs
+the technical work. Because Marouane Housni is not participating (professor
+notified 11 December 2026), the dedicated second-line seat is unfilled in
+this two-person team: Julia provides independent governance challenge on
+work Ali authored or implemented, while formal second-line retraining
+sign-off remains gated on an independent risk reviewer. For each change,
+check the people who requested, authored and implemented it. Julia cannot
+independently approve a change she requested or implemented, and Ali cannot
+approve his own technical work by changing role title.
 
 When the usual approver is involved in implementation or request, the
 change record must identify an independent substitute with the relevant
@@ -95,6 +97,9 @@ follow [L04, sections 3–4](https://education.tangoai.fr/courses/operating-ai-a
 The [project instructions](https://education.tangoai.fr/courses/operating-ai-at-scale/m04-operating-model/04-platform-team-and-review-cadence/project)
 require the role mapping and two ownership gaps to be explained.
 
-The mapping is selected; member acceptance, independent peer reviews and
-stage contributions require their own dated evidence. No L03 performance,
-audit or drill outcome is established by this document.
+The role mapping is confirmed by both active group members (Ali Vakof and
+Julia Greene) as of 11 December 2026, following notification to the
+professor that Marouane Housni is not participating. Independent credit
+retraining approval remains gated until a qualified second-line risk
+reviewer signs off. No L03 performance, audit or drill outcome is
+established by this document.

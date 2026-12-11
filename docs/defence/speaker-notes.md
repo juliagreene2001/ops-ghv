@@ -1,8 +1,8 @@
 # Defence speaking plan and evidence notes
 
-Ali Vakof and Julia Greene will present the defence. Their portfolio review and timed rehearsal are scheduled for 11 December 2026 at 15:00 CET. Julia presents the SLOs, her review findings and the group’s portfolio decisions. Ali presents the incidents, trace, model comparison and implementation. Record actual speakers, handovers and elapsed time after the run. The two-person rehearsal leaves the registered group’s participation requirement open.
+Ali Vakof and Julia Greene present the defence as the repository's two active group members. Both completed and shared the first quarterly portfolio review on 11 December 2026. Julia presents the SLOs, her review findings and the group's portfolio decisions. Ali presents the incidents, trace, model comparison and implementation. Record actual speakers, handovers and elapsed time after the run.
 
-The presentation uses the saved PDF only. The optional [local exploration guide](live-demo.md) is preparation, not a live defence segment. The ten-slide deck is a rehearsal draft until the remaining runtime evidence and human reviews are reconciled.
+The presentation uses the saved PDF only. The optional [local exploration guide](live-demo.md) is preparation, not a live defence segment.
 
 ## Timing
 
@@ -23,7 +23,7 @@ The presentation uses the saved PDF only. The optional [local exploration guide]
 
 ## Individual preparation
 
-Julia asked every registered member to be ready to explain the recovery tool. Replay puts a selected failed complaint back into triage with its original ID and deadline. During a scheduled or active mystery exercise, the tool blocks replay because requeuing complaints would change the queue and outcomes that the group is trying to diagnose. Each member should be able to explain that check, walk through a decision record they authored and answer a question from any of the four lessons. [Recovery tool](../../scripts/llm_recovery.py) · [Julia’s review](https://github.com/juliagreene2001/ops-ghv/pull/2#pullrequestreview-6296650198)
+Each active member should be ready to explain the recovery tool. Replay puts a selected failed complaint back into triage with its original ID and deadline. During a scheduled or active mystery exercise, the tool blocks replay because requeuing complaints would change the queue and outcomes that the group is trying to diagnose. Ali and Julia should each be able to explain that check, walk through a decision record they authored and answer a question from any of the four lessons. [Recovery tool](../../scripts/llm_recovery.py) · [Julia’s review](https://github.com/juliagreene2001/ops-ghv/pull/2#pullrequestreview-6296650198)
 
 ## 1 — Opening
 
@@ -101,7 +101,7 @@ Sources: [classification](../governance/classification.md), [measured groups](..
 
 ## 8 — Ownership and replacement
 
-The selected arrangement separates business accountability, technical work and independent challenge. Julia is selected product owner; Ali covers model and platform functions; the risk role was proposed for Marouane. Ali and Julia form the authorised project review committee. Record the actual eligible independent reviewer before release. One person covering two functions does not create independent approval. Check actual involvement, including whether the proposed approver requested or implemented the change; appoint an authorized independent substitute or defer a normal release.
+The confirmed arrangement separates business accountability, technical work and independent challenge. Julia holds AI product owner (normal-release, data-change and retirement approval) and secondary on-call; Ali holds model owner, AI platform/reliability engineer and primary on-call. Ali and Julia form the authorised project review committee, confirmed 11 December 2026. Marouane Housni is not participating (professor notified 11 December 2026), so the dedicated second-line risk seat is unfilled: Julia provides independent governance challenge on work Ali authored or implemented, but formal second-line credit retraining sign-off stays gated on an independent risk reviewer — neither active member self-approves work they requested or implemented.
 
 The selected action replaces the old scorecard with `scorecard-2026.11.1-no-sensitive`. Its work remains necessary at credit level 3 and for the loan-book batch consumer. Preserve historical artifact/audit meaning and verify both consumers before considering retirement complete. The policy also selects the corresponding GBM exclusion candidate. The isolated candidate runtime passed **63/63 assertions on eight manual applications** at **20:56:50–20:57:08 CET** on 10 December 2026. It verified strict input examples, actual PostgreSQL append/read/chain checks, both model versions and manual batch re-scoring of the non-empty seventeen-field book. These eight transport/persistence cases are not accuracy or SLO estimates. See the [runtime receipt](../governance/evidence/2026-12-10-sensitive-exclusion/runtime-receipt.json). Baseline promotion and independent human approval remain pending; successful candidate checks are not deployment approval.
 
@@ -113,14 +113,12 @@ Handover: “This makes the remaining approval visible. Julia will show how we u
 
 ## 9 — Maturity
 
-Read the six scores from the slide. Five dimensions have documented manual evidence, including Julia’s review of the L02 change in PR #3. Review and retirement scores zero because the team has prepared the sheet and has yet to record a held review. The minimum is zero. Once a manual review is held, documented and shared, confirm the scores and update this slide. A later model release still needs its own independent approval.
+Read the six scores from the slide. All six dimensions now sit at 0.5: manual, documented evidence, confirmed by both active members. Review and retirement held the portfolio minimum at zero until the 11 December review was completed, recorded and shared across all ten inventory rows, closing that gap and raising the overall minimum from 0 to 0.5. No dimension claims 1: no control is yet repeatedly and automatically verified.
 
-Handover: “The next step should raise that weakest practice. I’ll close with the decision for our review.”
+Handover: “The next step raises those scores further. I’ll close with what we do next, and why first.”
 
 ## 10 — Next action
 
-Ali approved nine improvements and the conditional scorecard replacement. Ali and Julia will check follow-up at the 15:00 session on 11 December. Compare the incident evidence, subgroup costs and downstream consumers. Record the accountable person's decision, including a legitimate deferral if approval or evidence is missing. Name owners and real follow-up dates, preserve audit history and verify served versions after any authorized release.
+Ali and Julia confirmed nine improvements and the conditional scorecard replacement on 11 December. The next action is the prioritised roadmap on the slide: first, obtain independent second-line sign-off and execute the `scorecard-2026.11.0` → `scorecard-2026.11.1-no-sensitive` cutover, verifying level-3 serving, `/score_batch` compatibility and preserved audit history — the highest regulatory and fairness impact. Second, close orphaned ownership on the fraud model (`INV-08`) and declare the collections consumer (`INV-09`). Third, move all six maturity dimensions from 0.5 toward 1.0 by automating the checks that are currently manual.
 
-Once the team has held and documented the review and shared its results, that dimension can reach 0.5. If the other manual scores hold, the minimum becomes 0.5.
-
-Source: [maturity next action](../operating-model/maturity.md), [prepared quarterly review](../operating-model/reviews/2026-12-10-quarterly.md). End here; save technical detail for questions. Enter actual handovers and elapsed time after the rehearsal.
+Source: [maturity assessment](../operating-model/maturity.md), [completed quarterly review](../operating-model/reviews/2026-12-10-quarterly.md). End here; save technical detail for questions.

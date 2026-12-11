@@ -104,7 +104,7 @@ text(46,160,'Choices, measured consequences,',34,INK,True)
 text(46,208,'and the evidence still needed',34,INK,True)
 para(46,286,'Complaint reliability and observability<br/>Credit scoring and operational governance',720,23,maxh=70)
 text(46,402,'Presenters: Ali Vakof and Julia Greene',18)
-text(46,441,'Rehearsal draft · 15 minutes maximum: 10 minutes presenting and 5 minutes for questions',14,MUTED)
+text(46,441,'15 minutes maximum: 10 minutes presenting and 5 minutes for questions',14,MUTED)
 end()
 
 # 2
@@ -192,7 +192,7 @@ end()
 # 8
 start('Replace the fallback without losing its consumers','Operating model','10 Dec 2026 baseline drill · 11 Dec 2026 audit query · ADR 0004 and the Retirement row in the RACI')
 text(46,138,'Retire the old scorecard after independent approval',23,INK,True)
-para(46,195,'Product owner decides retirement. Model owner checks quality and dependencies. Platform engineer switches the version and verifies level 3 and loan-book re-scoring.',408,17,maxh=128)
+para(46,195,'Julia (product owner) decides retirement. Ali (model owner, platform engineer) checks quality, switches the version and verifies level 3 and batch re-scoring. Retraining sign-off stays gated on an independent second-line reviewer; neither self-approves.',408,16,maxh=140)
 para(46,323,'Candidate: 63/63 checks on eight applications. Keep the old audit history and verify both consumers before retiring the old version.',408,16,maxh=112)
 text(482,200,'Baseline audit · 10 December drill',17,BLUE,True)
 screenshot('scorecard-inventory.png',482,240,425,104)
@@ -201,34 +201,32 @@ para(482,355,'113 baseline scorecard decisions. Of 46 referrals, 16 cited status
 end()
 
 # 9
-start('Portfolio review holds the maturity score at zero','Operating model','docs/operating-model/maturity.md · 11 Dec 2026 · course scale applied to the evidence on this branch')
-names=['Inventory / ownership','Change / release','Reliability','Observability','Governance','Review / retirement'];scores=[.5,.5,.5,.5,.5,0]
+start('The 11 December review raised the minimum to 0.5','Operating model','docs/operating-model/maturity.md · 11 Dec 2026 · course scale applied to the completed and shared review')
+names=['Inventory / ownership','Change / release','Reliability','Observability','Governance','Review / retirement'];scores=[.5,.5,.5,.5,.5,.5]
 for i,(name,score) in enumerate(zip(names,scores)):
     y=151+i*43
     text(46,y,name,18)
     rect(308,y-1,400,20,LIGHT)
-    if score:rect(308,y-1,400*score,20,TEAL)
-    else:line(308,y-3,308,y+21,RED,3)
-    text(731,y-1,f'{score:g}',20,RED if score==0 else TEAL,True)
-text(815,155,'MIN',13,MUTED,True);text(815,183,'0',55,RED,True)
+    rect(308,y-1,400*score,20,TEAL)
+    text(731,y-1,f'{score:g}',20,TEAL,True)
+text(815,155,'MIN',13,MUTED,True);text(815,183,'0.5',55,TEAL,True)
 text(46,413,'Scale: 0 absent · 0.5 manual and documented · 1 repeatedly automated',12,MUTED)
-para(46,439,'Manual evidence is available. A held portfolio review, owner acknowledgement, independent approval and verified replacement are still missing. Distribution is needed before a completed group assessment.',864,16,maxh=50)
+para(46,439,'All six dimensions are manual and documented now that the 11 Dec review closed review/retirement. No dimension claims 1: next is the gated cutover, then repeated automated checks.',864,16,maxh=50)
 end()
 
 # 10
-start('Nine improvements and one conditional replacement','Next action','Portfolio decisions recorded 11 Dec 2026 · ADR 0004 · independent credit approval pending')
-text(46,148,'Ali and Julia review the portfolio at 15:00 CET',28,INK,True)
-items=[('Review the evidence','Actual participants compare incident recovery, group outcomes and consumer dependencies.'),('Check the credit replacement','Identify who can review the model independently and what evidence they need before the switch.'),('Verify and follow up','Confirm served versions and consumers, preserve audit history, assign owners and real dates.')]
+start('What we do next, and why first','Next action','Portfolio decisions recorded 11 Dec 2026 · ADR 0004 · independent credit approval pending')
+text(46,148,'Three steps, in priority order',28,INK,True)
+items=[('Execute the gated credit cutover','Get independent second-line sign-off, then switch scorecard-2026.11.0 to -2026.11.1-no-sensitive, verifying level-3 serving, /score_batch compatibility and preserved audit history. Highest regulatory and fairness impact.'),('Close orphaned ownership','Assign an owner to the fraud model (INV-08), declare the collections consumer (INV-09), and add automated audit-trail inventory reconciliation.'),('Automate the remaining checks','Move all six maturity dimensions from 0.5 toward 1.0 with CI compatibility gates, scheduled recovery/retention checks and manual-exit audit tests.')]
 for i,(head,body) in enumerate(items):
-    y=212+i*79
-    text(46,y,f'0{i+1}',22,TEAL,True);text(101,y,head,21,INK,True);para(101,y+30,body,793,17,maxh=45)
-text(46,470,'A documented, shared review can raise the minimum from 0 to 0.5.',17,BLUE,True)
+    y=206+i*86
+    text(46,y,f'0{i+1}',22,TEAL,True);text(101,y,head,19,INK,True);para(101,y+27,body,793,14,maxh=52)
 end()
 c.save()
 assert page==10
-manifest={'kind':'ops-ghv-defence-build','pages':page,'page_size_pt':[W,H], 'inputs':{},'pdf_sha256':hashlib.sha256((HERE/'defence.pdf').read_bytes()).hexdigest(),'trace_id':trace['trace_id'],'limitations':['11 December rehearsal scheduled for Ali and Julia; actual time and attendance pending.','Isolated candidate runtime checks passed; baseline promotion and independent human release approval remain pending.','No live-service query or raw prompt/complaint content is used by this build.']}
+manifest={'kind':'ops-ghv-defence-build','pages':page,'page_size_pt':[W,H], 'inputs':{},'pdf_sha256':hashlib.sha256((HERE/'defence.pdf').read_bytes()).hexdigest(),'trace_id':trace['trace_id'],'limitations':['Isolated candidate runtime checks passed; baseline promotion and independent human release approval remain pending.','No live-service query or raw prompt/complaint content is used by this build.']}
 source_paths=[trace_path,comparison_path,HERE/'build_deck.py',HERE/'speaker-notes.md',HERE/'requirements.txt']+[REPO/p for p in ['docs/postmortems/evidence/2026-12-10-report-fails.json','docs/slos.md','slo/slos.py','docs/runbooks/triage-v2.md','docs/governance/model-card.md','docs/governance/datasheet.md','docs/governance/classification.md','docs/governance/sensitive-exclusion-comparison.md','docs/governance/evidence/2026-12-10-sensitive-exclusion/runtime-receipt.json','docs/adr/0003-sensitive-attributes.md','docs/adr/0004-replace-credit-scorecard.md','docs/operating-model/team.md','docs/operating-model/raci.md','docs/operating-model/inventory.md','docs/operating-model/maturity.md','docs/operating-model/reviews/2026-12-10-quarterly.md','docs/operating-model/evidence/2026-12-10-credit-baseline-drill/receipt.json','docs/operating-model/evidence/2026-12-10-credit-baseline-drill/inventory-after.txt','docs/operating-model/evidence/2026-12-10-credit-baseline-drill/inventory.sql']]
 source_paths.extend(sorted((HERE / 'screenshots').glob('*.png')))
-for p in source_paths:manifest['inputs'][str(p.relative_to(REPO))]=hashlib.sha256(p.read_bytes()).hexdigest()
+for p in source_paths:manifest['inputs'][p.relative_to(REPO).as_posix()]=hashlib.sha256(p.read_bytes()).hexdigest()
 (HERE/'build-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 print(f'Built {page} pages: {HERE / "defence.pdf"}')

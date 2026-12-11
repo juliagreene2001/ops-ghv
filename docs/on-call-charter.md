@@ -31,7 +31,10 @@ lab incident unattended or wait while its deadline approaches.
 ## The rota
 
 For the company scenario, primary and secondary rotate weekly among the
-group's three members.
+active on-call members. In this two-person project team (following
+notification to the professor on 11 December 2026 that the third registered
+member is not participating), Ali Vakof holds primary on-call and Julia
+Greene holds accepted secondary on-call.
 Handover: a short written note at a fixed weekly time — open incidents,
 anything degraded and why, any switch left on from testing. Secondary
 takes over if primary doesn't respond to a page within 15 minutes.
