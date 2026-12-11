@@ -6,28 +6,35 @@ identified separately.*
 
 Policy update, 2026-12-10: use the fault diagnosis to choose a fallback, then
 review it at the earliest budget, queue, deadline, telemetry or time guard.
-Ali agreed this approach; group review is still part of PR #2. It is a
-manual operating policy, not an automatic level-switching controller.
+The on-call team switches levels manually.
 
 | Level | What runs | What is lost (measured) | Go down to it when | Never use it for | Who decides | How long at most |
 |---|---|---|---|---|---|---|
 | 1 · Full service | LLM triage, LLM drafts | nothing | — | — | — | — |
-| 2 · Template drafts | LLM triage; fixed-template drafts | draft personalisation; measured 2026-12-09 (2 min, level 2, normal traffic): `drafts-fast` read 100% because templates are instant, so the latency SLI stops distinguishing draft quality at this level | A drafter-only latency or failure problem (`drafts-fast` burning) that does not touch triage | An LLM-provider outage affecting triage (`llm-overloaded`) or a triage vocabulary mismatch (`triage-v2`) — level 2 still calls the LLM for triage | Primary on-call | The lab review limit below, or an earlier guard. Exit after drafter health is verified; inspect template usefulness as well as latency. |
-| 3 · Keyword rules | Rule-based triage (62.7% right against the dataset's true label, `lab/rules.py`); fixed-template drafts (`lab/drafter.py` uses templates at every level ≥ 2) | draft personalisation plus routing accuracy — measured 2026-12-09 (3 min, level 3, normal traffic): `routed-right` dropped from 100% to 92.9%; this short window mixes routing populations and delayed sendbacks, so it is not dataset accuracy; `reached-a-team` stayed 100% | A confirmed LLM-provider availability failure that cannot promptly be rolled back | A vocabulary/routing-table mismatch (`triage-v2`) — roll back the prompt at level 1; rules introduce a different quality loss | Primary on-call | The lab review limit below, or an earlier guard. Verify provider health before returning to level 1; follow existing failed records separately. |
-| 4 · Everything to the desk | No automated classification (the triage worker sends every complaint to the dispatch desk); fixed-template drafts (`lab/drafter.py` at level ≥ 2) | all routing automation and draft personalisation — measured 2026-12-09 (2.5 min, level 4, normal traffic): desk queue jumped from 43 (baseline) to 368 (`dispatch` outcome rate ~1.0/s, `desk-queue-short` failing throughout) | LLM and rules routing are unusable, but the worker's dispatch path is working; the group has checked a staffed desk and a recovery plan | A stopped triage worker, a dispatch capacity problem (`dispatch-short`), or an attempt to improve routing quality — the level switch neither restores a worker nor adds desk capacity | Whole group; the scenario's operations lead owns capacity decisions | The lab review limit below, or an earlier guard. Watch queue growth continuously; restore a verified routing path as soon as possible. |
+| 2 · Template drafts | LLM triage; fixed-template drafts | draft personalisation; measured 2026-12-09 (2 min, level 2, normal traffic): `drafts-fast` read 100% because templates are instant, so the latency SLI stops distinguishing draft quality at this level | A drafter-only latency or failure problem (`drafts-fast` burning) that does not touch triage | An LLM-provider outage affecting triage (`llm-overloaded`) or a triage vocabulary mismatch (`triage-v2`) — level 2 still calls the LLM for triage | Primary on-call | See [fallback time limits](#fallback-time-limits-and-earlier-intervention). Exit after drafter health is verified; inspect template usefulness as well as latency. |
+| 3 · Keyword rules | Rule-based triage (62.7% right against the dataset's true label, `lab/rules.py`); fixed-template drafts (`lab/drafter.py` uses templates at every level ≥ 2) | draft personalisation plus routing accuracy — measured 2026-12-09 (3 min, level 3, normal traffic): `routed-right` dropped from 100% to 92.9%; this short window mixes routing populations and delayed sendbacks, so it is not dataset accuracy; `reached-a-team` stayed 100% | A confirmed LLM-provider availability failure that cannot promptly be rolled back | A vocabulary/routing-table mismatch (`triage-v2`) — roll back the prompt at level 1; rules introduce a different quality loss | Primary on-call | See [fallback time limits](#fallback-time-limits-and-earlier-intervention). Verify provider health before returning to level 1; follow existing failed records separately. |
+| 4 · Everything to the desk | No automated classification (the triage worker sends every complaint to the dispatch desk); fixed-template drafts (`lab/drafter.py` at level ≥ 2) | all routing automation and draft personalisation — measured 2026-12-09 (2.5 min, level 4, normal traffic): desk queue jumped from 43 (baseline) to 368 (`dispatch` outcome rate ~1.0/s, `desk-queue-short` failing throughout) | LLM and rules routing are unusable, but the worker's dispatch path is working; the group has checked a staffed desk and a recovery plan | A stopped triage worker, a dispatch capacity problem (`dispatch-short`), or an attempt to improve routing quality — the level switch neither restores a worker nor adds desk capacity | Whole group; the scenario's operations lead owns capacity decisions | See [fallback time limits](#fallback-time-limits-and-earlier-intervention). Watch queue growth continuously; restore a verified routing path as soon as possible. |
 
-## Lab review limits and earlier intervention
+## Fallback time limits and earlier intervention
 
-Ali selected these provisional lab limits on 2026-12-10. They replace the
-previous 24-hour, 4/12-hour and 30-minute permissions for the compressed
-lab. They are initial policy choices to validate, not measured safe
-durations or numbers prescribed by the teacher.
+We set these lab drill limits on 10 December 2026. They’re provisional.
 
-| Level | Maximum planned exposure / interval before mandatory review | What the time limit does not cover |
+In a planned drill,
+the lab limit ends the exposure. In the company scenario, the times below
+tell the team when it must review the fallback or get approval to continue.
+Start the clock when the system enters the fallback. Act sooner if complaints
+are at risk.
+
+| Fallback | Maximum planned lab drill | Company scenario |
 |---|---|---|
-| 2 | **5 real minutes** | Template quality needs inspection even if latency stays green. |
-| 3 | **2 real minutes** | Delayed sendbacks and existing failed complaints still need follow-up. |
-| 4 | **30 real seconds** | Queue growth can require action sooner; observe it continuously. |
+| 2 · Template drafts | **5 real minutes** | Get group approval before continuing past **24 hours**. Check draft quality even when drafts arrive on time. |
+| 3 · Keyword routing | **2 real minutes** | Review with the group by **4 hours**. If still using keywords by **12 hours**, start a formal incident review or switch providers. Follow up on complaints that failed or were sent back. |
+| 4 · Manual dispatch | **30 real seconds** | The whole group authorizes entry and reviews the desk within **30 minutes**. Watch the queue continuously and act sooner if the desk cannot keep up. |
+
+The [on-call charter](on-call-charter.md#escalation) still calls for the
+secondary after 15 minutes without acknowledgement or 30 minutes without
+resolution in the company scenario. Involve them even if the group review
+for the fallback is due later.
 
 These short initial intervals keep a review within the lab's 15-minute
 complaint promise and make it progressively more frequent as routing
@@ -48,7 +55,7 @@ the appropriate healthy level. Recover sooner whenever possible. A timer
 does not prove the provider is healthy and does not authorize resetting
 complaint deadlines or re-submitting work.
 
-For an unresolved outage, a guard or elapsed review interval requires the
+During an unresolved lab outage, a guard or elapsed review interval requires the
 secondary immediately and a recorded recovery or continuation decision.
 Do not blindly restore a broken dependency or automatically go to the next
 level. Continuation requires group authorization, an owner, evidence of

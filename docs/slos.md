@@ -1,14 +1,12 @@
 # Service level objectives
 
-*One section per headline service level indicator (SLI), four in all, one per
-family. The lab starts with the lecture's four: keep each one or change it,
-with a reason either way. `slo/slos.py` must say the same thing.*
+The four headline service level indicators (SLIs) are defined in `slo/slos.py`, one per family.
 
 Decision history and alternatives: [ADR 0001](adr/0001-slo-objectives.md).
 
 ## Traffic measured on our lab
 
-### Haj Ali's baseline measurement
+### Ali's baseline measurement
 
 - Measurement date and time: 2026-12-10, 10:34 CET (Europe/Paris).
 - Operating conditions: degradation level 1, all six fault switches OFF,  laptop and lab running continuously without sleep for approximately 25 minutes before measurement.
@@ -34,9 +32,6 @@ from this traffic sample. Their exact observation times and windows were
 not all preserved; they are contextual observations, not proof of sustained
 performance or the source of the event-budget calculation.
 
-*How many complaints, LLM attempts and deadlines per second, measured on
-which date, over how long. Every budget below is computed from these.*
-
 ## Infrastructure: is it up and fast?
 
 - **SLI (good events / total events):** `triaged-in-time`.
@@ -55,11 +50,13 @@ which date, over how long. Every budget below is computed from these.*
 - **Objective and window:** At least 99% within 60 seconds,
   evaluated over a rolling 30-day window.
 
-- **Kept or changed, and why:** i retain 99% as an initial target because our earlier dashboard readings of 99.72% and 99.85% exceeded it. These observations do not prove 30-day performance. We will reassess the target using evidence from sustained operation and fault recovery:
+- **Kept or changed, and why:** We kept 99% as our initial target. On 10 December 2026, Ali saw two dashboard readings above it, 99.72% and 99.85%. These observations do not prove 30-day performance. We will reassess the target using evidence from sustained operation and fault recovery.
 - Measuring from receipt includes time spent waiting in the queue.
 - Using arrivals as the denominator exposes work that never finishes.
 - A 60-second threshold provides an early indication of processing delays.
-limitation: routing quickly does not guarantee routing correctly.
+
+Routing quickly does not guarantee routing correctly.
+
 ## Input validity: is what reaches and leaves the model in the expected shape?
 
 - **SLI (good events / total events):** `valid-triage`.
@@ -75,8 +72,12 @@ limitation: routing quickly does not guarantee routing correctly.
 - **Objective and window:** At least 99% valid recorded attempts
   over a rolling 30-day window.
 
-- **Kept or changed, and why:** i agree with keeping the current 99% target. my earlier dashboard showed 100% validity during baseline operation, and i think measuring attempts exposes malformed responses even when retries eventually succeed.
-limitation : provider connection failures are not counted as invalid responses by this counter.
+- **Kept or changed, and why:** We kept the 99% target. Ali's earlier dashboard showed 100% validity during baseline operation. We measure attempts so malformed responses are visible even when retries eventually succeed.
+
+Provider connection failures are not counted as invalid responses by this counter.
+
+The validator accepted the new category names, but the routing table still used the old names. That’s why `valid-triage` stayed at 100% while `reached-a-team` fell to 74.39%. [Triage rehearsal, 10 December, around 13:15 CET](runbooks/triage-v2.md)
+
 ## Output quality: is what comes out still right?
 
 - **SLI (good events / total events):** `reached-a-team`.
@@ -107,14 +108,15 @@ limitation : provider connection failures are not counted as invalid responses b
   The existing secondary `routed-right` objective is 98% over
   a rolling 30-day window.
 
-- **Kept or changed, and why:** i keep the current setting:
+- **Kept or changed, and why:** We kept the current routing target.
 - A product that cannot map to a team creates work requiring recovery.
 - Immediate monitoring can detect a mismatch between the model’s vocabulary and the routing table.
 - Delayed feedback is still necessary because a recognized team can be the wrong team.
-- my earlier baseline showed 100% reaching a team, which supports trying a strict initial target. 99.9% means at most one unassigned outcome per 1,000 eligible outcomes within that target.
-- The secondary 98% target needs justification too: We initially retain the secondary 98% target to limit the extra work created by incorrect assignments. Our observed baseline of approximately 98.83% exceeded this target. We will reassess it after measuring the effects of failures and recovery.
+- Ali's earlier baseline showed 100% reaching a team, which supports trying a strict initial target. 99.9% means at most one unassigned outcome per 1,000 eligible outcomes within that target.
+- We initially retain the secondary 98% target to limit the extra work created by incorrect assignments. Ali observed approximately 98.83% at baseline on 10 December 2026. We will reassess it after measuring the effects of failures and recovery.
 
 ## Business outcome: is the business getting what the AI is for?
+
 - **SLI (good events / total events):** `answered-in-time`.
   Payment-product complaints answered by their deadline, divided by
   all payment-product complaints whose deadline has been reached.
@@ -134,53 +136,79 @@ limitation : provider connection failures are not counted as invalid responses b
 
 - **Objective and window:** At least 96% of eligible complaints
   answered by their deadline, evaluated over a rolling 30-day window.
-  The lab's deadline is 15 simulated business days, equivalent to
-  15 real minutes under the default configuration.
+  The lab models 15 business days as 15 real minutes. The 96% is our
+  internal service target. Each eligible complaint still has its own deadline.
+
+  For payment-service complaints covered by PSD2, the usual reply deadline
+  is 15 business days from receipt. If exceptional circumstances beyond the
+  provider's control prevent a final answer by then, the provider must send
+  an interim reply explaining the delay and giving the final deadline.
+  The customer must receive the final reply within 35 business days of the
+  original receipt. [PSD2 Article 101(2)](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32015L2366#page=74)
 
 - **Kept or changed, and why:** We propose keeping this indicator
   because it measures the customer outcome: receiving an answer
   on time. Fast processing, valid model responses and successful
   routing do not guarantee that this outcome is achieved.
 
-  We initially retain the 96% target while gathering evidence about
-  fault impact and recovery. Our observed five-minute result of
-  approximately 99.01% exceeded this target, but a short baseline
+  On 10 December 2026, Ali observed a five-minute
+  result of approximately 99.01%, which exceeded this target, but a short baseline
   does not establish sustained performance.
 
   This target provides a 4% operational error budget. It is more
   tolerant than a 98% target, which would halve that budget.
-  We will review whether this tolerance remains justified after
-  the fault experiments, considering missed deadlines and the
-  effort required to recover affected complaints.
+
+  We ran the test. Of the 13 complaints we followed, 3 were answered on time
+  and 10 were late. We’re keeping our 96% target for now.
+  [Provider-overload rehearsal results](runbooks/evidence/2026-12-10-llm-overloaded.md)
 
   This SLO is delayed: results appear when deadlines are reached.
   Earlier infrastructure and quality indicators are therefore
   needed to detect problems before customer deadlines are missed.
 
+### Would a 12-minute checkpoint give us time to intervene?
+
+We checked all L01 complaints received from 11:00 up to 12:00 CET on
+11 December 2026. Of 7,071 receipts, 3,758 had a payment product in the
+simulator's ground truth (cards, accounts or payments). At 12:25 CET every
+case had passed both checkpoints. For each eligible receipt we compared
+`answered_at - received_at` with 720 and 900 seconds, keeping every eligible
+receipt in the denominator, including cases still open at each checkpoint.
+
+| Time since receipt | Answered by then | Still open then |
+| --- | ---: | ---: |
+| 12 minutes | 3,697 / 3,758 (98.38%) | 61 |
+| 15 minutes | 3,702 / 3,758 (98.51%) | 56 |
+
+Five of the 61 still open at minute 12 received an answer within the next
+three minutes. The other 56 were answered after minute 15. This makes minute
+12 worth testing as an internal follow-up point. This one-hour sample
+measures existing performance. The effect of intervening at minute 12
+still needs to be tested. We keep the 15-minute deadline and its existing
+30-day SLO.
+
 ## One error budget, in events per 30 days
-[HAJ ALi] Selected SLO: answered-in-time
-Objective: 96% over 30 days
-Measured eligible-event rate: 1.0338877909716173 deadlines/second
 
-Projected events in 30 days:
-1.0338877909716173 × 86,400 × 30 ≈ 2,679,837.15 events
+Our main estimate for the 30-day `answered-in-time` error budget is
+**107,193 missed deadlines**. We use Ali’s 10 December sample because the
+lab had run continuously for about 25 minutes and we know the five-minute
+measurement window. At the observed rate, 1.0338877909716173 eligible
+deadlines per second × 86,400 seconds × 30 days gives about 2,679,837
+eligible deadlines. Our 96% target leaves a 4% budget, or about 107,193.
 
-Error-budget fraction:
-1 − 0.96 = 0.04 = 4%
+For comparison, Julia observed 0.361 eligible deadlines per second. At
+that rate, the same 4% gives **37,428**. Incoming traffic was similar in
+both samples, but fewer payment complaints reached their deadlines each
+second in Julia’s sample. Deadlines are counted 15 lab minutes after
+receipt, so the shorter warm-up may have contributed. [Julia’s baseline](#julias-separate-baseline-and-budget-observation)
 
-Projected error budget:
-2,679,837.15 × 0.04 ≈ 107,193 missed deadlines
-
-This projection assumes the sampled rate of 1.0338877909716173 eligible
-deadlines per second remains constant for 30 real days. It is an estimate
-from a five-minute rate, not a measured 30-day event count or permission
-to miss individual deadlines.
-
-
-*Pick one SLO and show the arithmetic: events in 30 days, times one minus the
-objective.*
+Each estimate assumes its sampled rate continues for 30 days. To find
+how many deadlines were actually missed, count the `complaint_deadlines_total`
+events labelled `psd2="yes"` and `result="breached"` over that period.
+Each complaint still has its own deadline.
 
 ## What pages, and what opens a ticket
+
 Burn rate is the observed bad-event fraction divided by
 (1 - the SLO objective).
 
@@ -242,8 +270,5 @@ Projected events = 0.361 × 86,400 × 30 = 935,712
 Projected 4% budget = 935,712 × 0.04 = 37,428.48 events
 ```
 
-This projection assumes her sampled rate remains constant for 30 real
-days. The two samples produce different projected event counts; neither
-is a full 30-day observation, and their rates must not be mixed into one
-calculation. The 96% objective is an internal operational target, not a
-legal allowance to miss 4% of deadlines.
+We keep this calculation for comparison. We use [Ali’s projection](#one-error-budget-in-events-per-30-days)
+for the group’s 30-day error budget.

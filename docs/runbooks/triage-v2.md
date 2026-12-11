@@ -2,17 +2,17 @@
 
 ## Detection
 
-Watch out the output-quality SLO `reached-a-team`. Its fast-page alert is:
+Watch the output-quality SLO `reached-a-team`. Use this query to check its fast-page alert.
 
 ```promql
 ALERTS{alertname="SLOBurn14_4x",slo="reached-a-team",alertstate="firing"}
 ```
 
-It fires BANG BANG when the burn rate exceeds 14.4 in both the one-hour
+It fires when the burn rate exceeds 14.4 in both the one-hour
 and five-minute windows.
 
-In my 2026-12-10 rehearsal, the fault started at 13:07:47 CET. and i was eating lunch . The alert was observed firing around 13:15 BOOOOM! The exact first firing
-time was not recorded, so precise detection latency is unknown. becasue it sounds wierd if for exact time i refresh and aexecute query each second! 
+In my 2026-12-10 rehearsal, the fault started at 13:07:47 CET.
+I saw the alert firing around 13:15. I didn't record exactly when it first fired.
 
 Supporting symptoms:
 - `reached-a-team` falls and unassigned outcomes increase.
@@ -85,15 +85,15 @@ The queue was first observed empty around 13:44.
 
 Turning the fault OFF restores normal routing for new complaints.
 Complaints already waiting at dispatch still need to be handled.
-The simulated dispatch worker automatically assigns them to the appropriate team and it's better than being unappropriate , which then handles the answer.
+The simulated dispatch worker automatically assigns them to the appropriate team,
+which then handles the answer.
 They do not all go to the cards team, and we should not submit
 duplicate complaints to restart the process.
 
-Haj Ali is responsible for checking recovery through to completion. Becasue he's our hero whay better than Batman!
-This includes watching the dispatch backlog, following affected
-complaint IDs, and checking `status`, `answered_at` and
-`within_deadline`. Complaints that remain unfinished need
-investigation and escalation to the secondary on-call. if you pay enough he will cook for you too.
+The primary on-call follows affected complaints through to completion and
+escalates unresolved cases to the secondary on-call. To check recovery,
+watch the dispatch backlog and check `status`, `answered_at` and
+`within_deadline` for each affected complaint ID.
 
 An empty dispatch queue only means nobody is waiting at dispatch.
 Some complaints may still be with a team. An answer received late
@@ -131,20 +131,21 @@ mismatch.
 
 ## Degradation
 
-For this vocabulary mismatch, stay at level 1 and roll back
-the incompatible prompt:
+During the incident, the model called a complaint **“Credit card,”** while the router expected **“Credit card or prepaid card.”** Because the names didn’t match, the complaint went to dispatch. Rolling back restores the category name the router recognizes, so new complaints can reach the cards team again.
+
+Level 3 would switch routing to keyword rules. That would leave the naming mismatch in place for when level 1 returns, and those rules chose the right team only **62.7% of the time on the dataset**. That’s why we suggest explaining the rollback in those practical terms.
+
+Stay at level 1 and roll back the prompt so its category names match the routing table again. Level 3 bypasses the mismatch and leaves it in place. Its keyword rules chose the correct team for only 62.7% of complaints in the lab dataset.
 
 ```bash
 docker compose exec gateway python -m lab.faults off triage-v2
 ```
 
 Level 2 changes drafts only, so it does not fix this routing
-problem. Do not use level 3 for this fault. The course reserves
-keyword triage for provider outages; its routing quality can
-be worse than the vocabulary incident.
+problem.
 
-Proposed responsibility: the primary on-call performs the
-rollback and checks recovery. If rollback is unavailable or
+The primary on-call performs the rollback and checks recovery.
+If rollback is unavailable or
 routing does not recover, involve the secondary on-call and
 investigate the prompt, validation vocabulary and routing
 table. A permanent compatibility fix must go through review
