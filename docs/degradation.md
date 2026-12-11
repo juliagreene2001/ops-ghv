@@ -6,8 +6,7 @@ identified separately.*
 
 Policy update, 2026-12-10: use the fault diagnosis to choose a fallback, then
 review it at the earliest budget, queue, deadline, telemetry or time guard.
-Ali agreed this approach; group review is still part of PR #2. It is a
-manual operating policy, not an automatic level-switching controller.
+The on-call team switches levels manually.
 
 | Level | What runs | What is lost (measured) | Go down to it when | Never use it for | Who decides | How long at most |
 |---|---|---|---|---|---|---|
@@ -18,7 +17,9 @@ manual operating policy, not an automatic level-switching controller.
 
 ## Fallback time limits and earlier intervention
 
-Ali selected the provisional lab limits on 2026-12-10. In a planned drill,
+We set these lab drill limits on 10 December 2026. They’re provisional.
+
+In a planned drill,
 the lab limit ends the exposure. In the company scenario, the times below
 tell the team when it must review the fallback or get approval to continue.
 Start the clock when the system enters the fallback. Act sooner if complaints
