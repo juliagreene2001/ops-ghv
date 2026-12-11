@@ -90,11 +90,10 @@ which then handles the answer.
 They do not all go to the cards team, and we should not submit
 duplicate complaints to restart the process.
 
-Haj Ali is responsible for checking recovery through to completion.
-This includes watching the dispatch backlog, following affected
-complaint IDs, and checking `status`, `answered_at` and
-`within_deadline`. Complaints that remain unfinished need
-investigation and escalation to the secondary on-call.
+The primary on-call follows affected complaints through to completion and
+escalates unresolved cases to the secondary on-call. To check recovery,
+watch the dispatch backlog and check `status`, `answered_at` and
+`within_deadline` for each affected complaint ID.
 
 An empty dispatch queue only means nobody is waiting at dispatch.
 Some complaints may still be with a team. An answer received late
@@ -144,8 +143,8 @@ problem. Do not use level 3 for this fault. The course reserves
 keyword triage for provider outages; its routing quality can
 be worse than the vocabulary incident.
 
-Proposed responsibility: the primary on-call performs the
-rollback and checks recovery. If rollback is unavailable or
+The primary on-call performs the rollback and checks recovery.
+If rollback is unavailable or
 routing does not recover, involve the secondary on-call and
 investigate the prompt, validation vocabulary and routing
 table. A permanent compatibility fix must go through review
