@@ -50,7 +50,7 @@ performance or the source of the event-budget calculation.
 - **Objective and window:** At least 99% within 60 seconds,
   evaluated over a rolling 30-day window.
 
-- **Kept or changed, and why:** We kept 99% as our initial target. Ali's earlier dashboard readings of 99.72% and 99.85% exceeded it. These observations do not prove 30-day performance. We will reassess the target using evidence from sustained operation and fault recovery.
+- **Kept or changed, and why:** We kept 99% as our initial target. On 10 December 2026, Ali saw two dashboard readings above it, 99.72% and 99.85%. These observations do not prove 30-day performance. We will reassess the target using evidence from sustained operation and fault recovery.
 - Measuring from receipt includes time spent waiting in the queue.
 - Using arrivals as the denominator exposes work that never finishes.
 - A 60-second threshold provides an early indication of processing delays.
@@ -113,7 +113,7 @@ The validator accepted the new category names, but the routing table still used 
 - Immediate monitoring can detect a mismatch between the model’s vocabulary and the routing table.
 - Delayed feedback is still necessary because a recognized team can be the wrong team.
 - Ali's earlier baseline showed 100% reaching a team, which supports trying a strict initial target. 99.9% means at most one unassigned outcome per 1,000 eligible outcomes within that target.
-- We initially retain the secondary 98% target to limit the extra work created by incorrect assignments. Ali observed approximately 98.83% at baseline. We will reassess it after measuring the effects of failures and recovery.
+- We initially retain the secondary 98% target to limit the extra work created by incorrect assignments. Ali observed approximately 98.83% at baseline on 10 December 2026. We will reassess it after measuring the effects of failures and recovery.
 
 ## Business outcome: is the business getting what the AI is for?
 
@@ -152,8 +152,8 @@ The validator accepted the new category names, but the routing table still used 
   routing do not guarantee that this outcome is achieved.
 
   We initially retain the 96% target while gathering evidence about
-  fault impact and recovery. Ali's observed five-minute result of
-  approximately 99.01% exceeded this target, but a short baseline
+  fault impact and recovery. On 10 December 2026, Ali observed a five-minute
+  result of approximately 99.01%, which exceeded this target, but a short baseline
   does not establish sustained performance.
 
   This target provides a 4% operational error budget. It is more
