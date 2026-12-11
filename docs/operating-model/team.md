@@ -8,7 +8,9 @@ Julia authored [PR #1](https://github.com/juliagreene2001/ops-ghv/pull/1), inclu
 
 Ali measured the second baseline, followed failed complaints through recovery, and integrated the L01 changes. His later work covers the tracing stack, dashboard, experiments, report post-mortem, credit comparisons and audit checks, operating model and defence build. Marouane has no recorded project commit or ADR in these PRs. The risk role below was proposed, and independent retraining approval is still open.
 
-Ali and Julia plan to hold the portfolio review and time the defence on **11 December 2026 at 15:00 CET**. Julia will cover the reliability work and review questions. Ali will cover the measured incidents, tracing, credit comparisons and implementation. They will record attendance, follow-up actions and elapsed rehearsal time. The ten portfolio decisions are already recorded.
+Julia requested commits from each member across Steps 1–5 through reviewed PRs and at least one decision record (ADR) authored by each member. For the later steps she suggested that she contribute to observability, the operating model and defence preparation, and that Marouane contribute to credit governance and the defence slides. These suggestions remain open for the members to take up. [Julia’s PR review](https://github.com/juliagreene2001/ops-ghv/pull/4#pullrequestreview-6296652290)
+
+Ali and Julia will present the defence. They plan to hold the portfolio review and timed rehearsal on **11 December 2026 at 15:00 CET**, with a maximum of **15 minutes for the defence including questions**. Julia will cover the reliability work and review questions. Ali will cover the measured incidents, tracing, credit comparisons and implementation. They will record attendance, follow-up actions and elapsed rehearsal time. The ten portfolio decisions are already recorded.
 
 ## The four roles
 

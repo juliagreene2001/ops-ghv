@@ -1,6 +1,6 @@
 # Defence speaking plan and evidence notes
 
-Ali and Julia plan to rehearse on 11 December 2026 at 15:00 CET. Julia presents the SLOs, her review findings and the group’s portfolio decisions. Ali presents the incidents, trace, model comparison and implementation. Record actual speakers, handovers and elapsed time after the run. The two-person rehearsal leaves the registered group’s participation requirement open.
+Ali Vakof and Julia Greene will present the defence. Their portfolio review and timed rehearsal are scheduled for 11 December 2026 at 15:00 CET. Julia presents the SLOs, her review findings and the group’s portfolio decisions. Ali presents the incidents, trace, model comparison and implementation. Record actual speakers, handovers and elapsed time after the run. The two-person rehearsal leaves the registered group’s participation requirement open.
 
 The presentation uses the saved PDF only. The optional [local exploration guide](live-demo.md) is preparation, not a live defence segment. The ten-slide deck is a rehearsal draft until the remaining runtime evidence and human reviews are reconciled.
 
@@ -19,7 +19,11 @@ The presentation uses the saved PDF only. The optional [local exploration guide]
 | 9 — Maturity | Julia | 50 | 7:50 |
 | 10 — Next action | Julia | 30 | 8:20 |
 
-The planned content totals **8 minutes 20 seconds**, leaving 40 seconds for handovers within a nine-minute rehearsal target and one minute spare. These are planned timings, not measured rehearsal results.
+**Defence limit: 15 minutes total.** Allow up to 10 minutes for the presentation and 5 minutes for questions. The slides use 8 minutes 20 seconds, with 40 seconds for handovers and one minute spare in the presentation slot.
+
+## Individual preparation
+
+Julia asked every registered member to be ready to explain the recovery tool. Replay puts a selected failed complaint back into triage with its original ID and deadline. During a scheduled or active mystery exercise, the tool blocks replay because requeuing complaints would change the queue and outcomes that the group is trying to diagnose. Each member should be able to explain that check, walk through a decision record they authored and answer a question from any of the four lessons. [Recovery tool](../../scripts/llm_recovery.py) · [Julia’s review](https://github.com/juliagreene2001/ops-ghv/pull/2#pullrequestreview-6296650198)
 
 ## 1 — Opening
 

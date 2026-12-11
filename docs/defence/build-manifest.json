@@ -8,8 +8,8 @@
   "inputs": {
     "docs/exercises/evidence/2026-12-10-retention-answer.json": "42882c8e3456c309a410ab78dff2f2a42ae0f405462b4ecb33d56c036d7d5fef",
     "docs/governance/evidence/2026-12-10-sensitive-exclusion/comparison.json": "62fc477be8cbabf4415bc9dc7138b2d4627d62b60593645c445e4921df46fdf5",
-    "docs/defence/build_deck.py": "902eee990c3488befe103c4429db782ffbb848f48ff53a80a46a0d7f8dbe48ac",
-    "docs/defence/speaker-notes.md": "afbb6fb1c1078f71cd644ed02a418fd72256f97aba305882b6b2a4b05f766321",
+    "docs/defence/build_deck.py": "350daa335ef1eeb837c8c1e07c01a37027acbc6b320ad2bfe10c76313cfd4aef",
+    "docs/defence/speaker-notes.md": "b022174a6cb60fce6c6c155b3b8b7461573b36716216b5b05824526c38ff29de",
     "docs/defence/requirements.txt": "8d50e42e6ec304800387f328d07b4064de93ba8b829a9d0090399928f4ea2620",
     "docs/postmortems/evidence/2026-12-10-report-fails.json": "3c28caddbbc1060385c65390ed6ca81914eb7bbe8a5abf43f5c7b58183a632ab",
     "docs/slos.md": "6a4e6f52d0581779034fe25245311467ab05afee28ca52aa2c837df7059ff948",
@@ -22,11 +22,11 @@
     "docs/governance/evidence/2026-12-10-sensitive-exclusion/runtime-receipt.json": "36310106384ffaeb17e13d081769e93e2f64f4c27551663c22dbcd47bf21bcc4",
     "docs/adr/0003-sensitive-attributes.md": "cb90f8dafcd22a15240cdcc312feec25b5bad5945d07b577f77f77172dbe11f6",
     "docs/adr/0004-replace-credit-scorecard.md": "0242b7abe6ae51273b22d90d9dbdee1472e79d792061763e1a96dbd59a9eaaea",
-    "docs/operating-model/team.md": "9236015a85f454a7ffa2cb2b2c6c68b83d9d1c4436851f0574e1225882cd2852",
+    "docs/operating-model/team.md": "f0fda511ba2caf5b09bb77f4f683b0553b044b91fb91e907a86f666a23fd4811",
     "docs/operating-model/raci.md": "dc65ebe8aa818badea9804c0920523a9bb07e3ec4dd26176757576f69afeeee2",
     "docs/operating-model/inventory.md": "d0cdefec2fb52144ad81f4677df5fee26d240e1be1984e61ec301c1bed636945",
     "docs/operating-model/maturity.md": "3edc88891825f86ee6a567cda6a72ae29579ff2b0f8738dd8090326f2af0db01",
-    "docs/operating-model/reviews/2026-12-10-quarterly.md": "5c3b9145f146ce5b673954116be3af550ff2a0ee25ac26db1d17f5362b83191d",
+    "docs/operating-model/reviews/2026-12-10-quarterly.md": "d956137c1b9de3eb9996d18908bdbb6b4bae10b9db84778030c221ca7aa595bd",
     "docs/operating-model/evidence/2026-12-10-credit-baseline-drill/receipt.json": "13cd769f49d3a39233a1b4faee409a6f1e192fbb02e1bdaf5a2a3c6d69f3b34c",
     "docs/operating-model/evidence/2026-12-10-credit-baseline-drill/inventory-after.txt": "f0b30aeeb92dbde74672f19ff14822186a7b18d9d493d189afe684128de0d77b",
     "docs/operating-model/evidence/2026-12-10-credit-baseline-drill/inventory.sql": "a3c191ddf6d6630f51e57a69a46e452c3b01e340ec1ceac48c7c03a1ab45012f",
@@ -35,7 +35,7 @@
     "docs/defence/screenshots/scorecard-inventory.png": "c30f468554f7bb867656b336119c0954a9a020048befda7706a3463fe225e596",
     "docs/defence/screenshots/scorecard.png": "f21c8e1994399f6dd5ab848a72027626909ce8334e8278ac84a8ae4866df5739"
   },
-  "pdf_sha256": "d1c00743571762f9c0c1940ba0b274e01a3790a6b2ca079ae31a909ec3a632fb",
+  "pdf_sha256": "1999c8ed51c7b43174ce6f33c30f29199f93e89f0c0601def013ac4e905cb115",
   "trace_id": "397dcdc3805f4719c3f86681ffa739dd",
   "limitations": [
     "11 December rehearsal scheduled for Ali and Julia; actual time and attendance pending.",

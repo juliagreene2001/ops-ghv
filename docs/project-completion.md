@@ -30,17 +30,17 @@ The candidate runtime, longer baseline drill/SQL and presentation are now linked
 
 ## Human review, participation and submission
 
-Ali and Julia plan the portfolio review and timed defence for **11 December 2026 at 15:00 CET**. Ali Vakof recorded the group’s nine improvement decisions and conditional scorecard replacement. Ali Vakof and Julia Greene form the authorised project review committee. The [team record](operating-model/team.md#contributions-and-the-11-december-rehearsal) describes their contributions. The per-member commit, ADR and speaking requirements remain open for the registered group. Record the outcome or the teacher’s agreed arrangement here.
+Ali Vakof and Julia Greene are the two planned defence presenters. Their portfolio review and timed rehearsal are scheduled for **11 December 2026 at 15:00 CET**. The defence is capped at **15 minutes**, including up to 10 minutes presenting and 5 minutes for questions. Ali Vakof recorded the group’s nine improvement decisions and conditional scorecard replacement. Ali Vakof and Julia Greene form the authorised project review committee. The [team record](operating-model/team.md#contributions-and-the-11-december-rehearsal) describes their contributions. The per-member commit, ADR and speaking requirements remain open for the registered group. Record the outcome or the teacher’s agreed arrangement here.
 
 - [ ] Each relevant PR is actually reviewed by another group member before merge; retain the review and commit history, including the L02 upgrade. Technical/automated review is supporting evidence, not that member's review.
 - [x] Record group decision authority and committee membership. Ali authors portfolio decisions. Ali and Julia form the authorised committee.
 - [ ] Record actual on-call participation and any independent credit approvals.
 - [x] Record a disposition for each of the ten portfolio entries.
 - [ ] Hold the scheduled review and record follow-up. For each normal release/retraining/replacement, identify the appropriate independent approver and their actual decision under the RACI; an implementer cannot approve their own work by changing role title.
-- [ ] Verify each member's own commits across the course steps and at least one decision record each that they wrote and can defend. Do not assign authorship or backfill participation on somebody's behalf.
+- [ ] Verify each member’s own commits across Steps 1–5 through reviewed PRs and at least one ADR each can defend. Julia requested her own later-stage commits and Marouane’s own commits and ADR. [Contribution record and Julia’s suggestions](operating-model/team.md#contributions-and-the-11-december-rehearsal)
 - [ ] Confirm the teacher's repository access and the required repository/team submission have been completed. No submission email or accepted invitation is claimed by this document.
 - [ ] Put the completed, linked checklist in the final PR; verify required files, source/evidence references, document/code consistency, and absence of secrets or host-company material before the final reviewed merge.
-- [ ] Rehearse the ten-minute presentation with every member speaking and clear handovers. Every member should explain all four lessons and the group's choices; the five-minute question period includes an unprepared question per member.
+- [ ] Rehearse the ten-minute presentation with every member speaking and clear handovers. Julia asked all three registered members to explain why the recovery tool blocks replay during a mystery exercise. Each member should also be ready for an individual question on any of the four lessons. [Defence preparation](defence/speaker-notes.md#individual-preparation)
 - [ ] During the defence session, attend the other presentations and submit the course's peer-review forms based on what each member actually observed.
 
 The [course defence page](https://education.tangoai.fr/courses/operating-ai-at-scale/m05-review-and-defence/06-project-defence) specifies ten minutes presenting, five minutes of questions and no live lab. These future activities are not represented as completed project evidence.

@@ -103,8 +103,8 @@ start('Operating AI at Norvane Finance','Project defence','Evidence recorded 10 
 text(46,160,'Choices, measured consequences,',34,INK,True)
 text(46,208,'and the evidence still needed',34,INK,True)
 para(46,286,'Complaint reliability and observability<br/>Credit scoring and operational governance',720,23,maxh=70)
-text(46,402,'11 December rehearsal: Ali Vakof and Julia Greene',18)
-text(46,441,'Rehearsal draft · proposed speaking plan · 9 minutes + 1 minute spare',14,MUTED)
+text(46,402,'Presenters: Ali Vakof and Julia Greene',18)
+text(46,441,'Rehearsal draft · 15 minutes maximum: 10 minutes presenting and 5 minutes for questions',14,MUTED)
 end()
 
 # 2

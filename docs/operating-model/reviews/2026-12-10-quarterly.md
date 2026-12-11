@@ -15,7 +15,7 @@ The committee reviews the evidence. A member who requested or implemented a chan
 
 ## Planned session
 
-Ali and Julia will review this sheet on **11 December 2026 at 15:00 CET (Paris)** and time the defence. Julia brings the L01 measurements and her findings from the PR reviews. Ali brings the incident, model and inventory evidence. At the session, record actual attendees, any changes to the agreed decisions, action owners, next dates and any separate approval. Record the timed run and handovers in the [speaker notes](../../defence/speaker-notes.md).
+Ali Vakof and Julia Greene are the two planned participants for the portfolio review and timed defence rehearsal on **11 December 2026 at 15:00 CET (Paris)**. The defence has a **15-minute maximum**, with up to 10 minutes for the presentation and 5 minutes for questions. The portfolio discussion is separate from that timer. Julia brings the L01 measurements and her findings from the PR reviews. Ali brings the incident, model and inventory evidence. At the session, record actual attendees, any changes to the agreed decisions, action owners, next dates and any separate approval. Record the timed run and handovers in the [speaker notes](../../defence/speaker-notes.md).
 
 ## Review sheet
 
